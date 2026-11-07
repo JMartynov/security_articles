@@ -32,3 +32,9 @@ This tracking registry records publication progress, platform targets, editorial
 | 24 | **Static AST Extraction: Inspecting Untrusted MCP Repositories Without Running Code** | `mcp-fingerprints/` | Dev.to / InfoSec Writeups | Planned | - | - |
 | 25 | **Step-by-Step: Adding an MCP Security Drift Gate to GitHub Actions** | `mcp-vulnerabilities/` | DevSecOps / Medium | Planned | - | - |
 | 26 | **Generating AI Toolchain SBOMs: A Practical Guide to CycloneDX and SPDX for MCP** | `mcp-fingerprints/` | Enterprise Security / Substack | Planned | - | - |
+| 27 | **Detecting MCP Rug Pulls: How to Catch Poisoned Tool Descriptions Before Your Agent Runs** | `mcp-vulnerabilities/` | InfoSec Writeups / Hacker News | Planned | - | - |
+| 28 | **Child Process Secrets Leak: How to Sandbox Stdio MCP Servers to Protect AWS and SSH Keys** | `mcp-vulnerabilities/` | Cloud Security / Dev.to | Planned | - | - |
+| 29 | **Neutralizing Invisible Prompt Injections: Stripping C0 Control Bytes in MCP Tool Schemas** | `mcp-vulnerabilities/` | AI Safety Blog / Substack | Planned | - | - |
+| 30 | **Hardening JSON-RPC 2.0: Defending MCP Against ID Reflection Spoofing and Out-of-Order Handshakes** | `mcp-vulnerabilities/` | AppSec Magazine / Personal Blog | Planned | - | - |
+| 31 | **Preventing Stdio DoS: Managing Buffer Ceilings and Zombie Processes in AI Agent Workstations** | `mcp-vulnerabilities/` | Systems Programming / Dev.to | Planned | - | - |
+| 32 | **Implementing Zero-Trust Tooling in Cursor and Claude: An Out-of-Band Verification Blueprint** | `mcp-vulnerabilities/` | CISO Magazine / Substack | Planned | - | - |
