@@ -7,3 +7,8 @@ Repository for drafting, reviewing, and publishing security research articles, a
 - `mcp-vulnerabilities/`: Research, case studies, and drafts focusing on Model Context Protocol (MCP) vulnerability surfaces, attack vectors, and mitigations.
 - `mcp-fingerprints/`: Articles, analysis, and detection methodologies regarding MCP server/client fingerprinting and telemetry identification.
 - `reports/`: Publishing metrics, platform submission logs, editorial checklists, and publication metadata.
+
+## Key Files
+
+- [`ARTICLE_PLAN.md`](ARTICLE_PLAN.md): Idea, hook, outline, references, and soft tool tie-in for all 32 planned articles.
+- [`AGENT.md`](AGENT.md): Instructions for the article writer (voice, template, promotion rules, fact-checking, ethics).
