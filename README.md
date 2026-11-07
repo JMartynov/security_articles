@@ -1,15 +1,40 @@
-# security_articles
+# `security_articles`
 
-Repository for drafting, reviewing, and publishing security research articles, along with publication tracking reports and metadata.
+Repository for drafting, reviewing, and publishing technical security research articles on the **Model Context Protocol (MCP)**, along with per-article plans, competitive comparisons, and publication tracking metadata.
 
-## Structure
+## Promoted Open-Source Projects (Strict Scope)
 
-- `mcp-vulnerabilities/`: Research, case studies, and drafts focusing on Model Context Protocol (MCP) vulnerability surfaces, attack vectors, and mitigations.
-- `mcp-fingerprints/`: Articles, analysis, and detection methodologies regarding MCP server/client fingerprinting and telemetry identification.
-- `reports/`: Publishing metrics, platform submission logs, editorial checklists, and publication metadata.
+1. **[`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints)** — Open-Source MCP Server Passport & Tool Signature Knowledge Base.
+2. **[`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)** — Open-Source OSV 1.6 Model Context Protocol Vulnerability Advisory Database & Defense Toolkit.
 
-## Key Files
+## Repository Structure
 
-- [`ARTICLE_PLAN.md`](ARTICLE_PLAN.md): Idea, hook, outline, references, and soft tool tie-in for all 32 planned articles.
-- [`COMPARISONS.md`](COMPARISONS.md): Multi-angle comparison matrices highlighting `mcp-fingerprints` and `mcp-vulnerabilities` alongside parallel ecosystem tools.
-- [`AGENT.md`](AGENT.md): Instructions for the article writer (voice, template, promotion rules, fact-checking, ethics).
+Each article has its own self-contained folder inside the appropriate thematic directory:
+
+```text
+security_articles/
+├── AGENT.md                         # Instructions & rules for the article writer
+├── mcp-fingerprints/                # 15 articles on detection, hashing, AST & SBOM
+│   ├── README.md
+│   └── <NN-article-slug>/
+│       ├── plan.md                  # Idea, hook, outline, references & soft tool tie-in
+│       ├── comparison.md            # Topic-specific comparison table vs parallel tools
+│       ├── article.md               # Pre-populated article template ready for writing
+│       └── publishing.md            # Target platforms, URLs, status & checklist
+├── mcp-vulnerabilities/             # 17 articles on rug pulls, exploits, drift & defense
+│   ├── README.md
+│   └── <NN-article-slug>/
+│       ├── plan.md
+│       ├── comparison.md
+│       ├── article.md
+│       └── publishing.md
+└── reports/
+    └── README.md                    # Master publishing status table linking all 32 folders
+```
+
+## Quick Links
+
+- [`AGENT.md`](AGENT.md): Writer workflow, voice, soft-promotion rules, and fact-checking standards.
+- [`mcp-fingerprints/README.md`](mcp-fingerprints/README.md): Index of all 15 fingerprinting & attribution article folders.
+- [`mcp-vulnerabilities/README.md`](mcp-vulnerabilities/README.md): Index of all 17 vulnerability & defense article folders.
+- [`reports/README.md`](reports/README.md): Master 32-article publishing tracker.
