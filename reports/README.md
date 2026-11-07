@@ -26,3 +26,9 @@ This tracking registry records publication progress, platform targets, editorial
 | 18 | **Unicode Control Byte Scrubbing: Preventing Prompt Injection Obfuscation in MCP Markdown Tables** | `mcp-vulnerabilities/` | AI Safety Blog / Substack | Planned | - | - |
 | 19 | **Lossless Configuration Injection: Hardening JSONC Agent Configs Against Malicious Overwrites** | `mcp-vulnerabilities/` | Developer Tooling / Blog | Planned | - | - |
 | 20 | **Zero-Trust Agent Architecture: Designing an Out-of-Band Tool Integrity Verification Layer** | `mcp-vulnerabilities/` | CISO Magazine / Substack | Planned | - | - |
+| 21 | **The Developer's Guide to MCP Security: How to Safely Audit and Manage Your AI Tools** | `mcp-fingerprints/` | Medium / Dev.to / FreeCodeCamp | Planned | - | - |
+| 22 | **Architecture Deep Dive: Why Out-of-Band Integrity Beats Inline Proxies for AI Agents** | `mcp-fingerprints/` | Hacker News / Substack | Planned | - | - |
+| 23 | **Deterministic Canonical Hashing: Proving an MCP Server Hasn't Been Tampered With** | `mcp-fingerprints/` | Personal Blog / Hackernoon | Planned | - | - |
+| 24 | **Static AST Extraction: Inspecting Untrusted MCP Repositories Without Running Code** | `mcp-fingerprints/` | Dev.to / InfoSec Writeups | Planned | - | - |
+| 25 | **Step-by-Step: Adding an MCP Security Drift Gate to GitHub Actions** | `mcp-vulnerabilities/` | DevSecOps / Medium | Planned | - | - |
+| 26 | **Generating AI Toolchain SBOMs: A Practical Guide to CycloneDX and SPDX for MCP** | `mcp-fingerprints/` | Enterprise Security / Substack | Planned | - | - |
