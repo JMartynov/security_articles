@@ -11,4 +11,5 @@ Repository for drafting, reviewing, and publishing security research articles, a
 ## Key Files
 
 - [`ARTICLE_PLAN.md`](ARTICLE_PLAN.md): Idea, hook, outline, references, and soft tool tie-in for all 32 planned articles.
+- [`COMPARISONS.md`](COMPARISONS.md): Multi-angle comparison matrices highlighting `mcp-fingerprints` and `mcp-vulnerabilities` alongside parallel ecosystem tools.
 - [`AGENT.md`](AGENT.md): Instructions for the article writer (voice, template, promotion rules, fact-checking, ethics).

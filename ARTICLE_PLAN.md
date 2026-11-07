@@ -8,15 +8,15 @@ The editorial plan for all 32 articles in the [publishing tracker](reports/READM
 
 ## 0. Reference Index
 
-### Author's tools (promote softly)
+### Promoted tools: only these two, softly
+
+> Promote **only** `mcp-fingerprints` and `mcp-vulnerabilities`. Every other tool named in this plan is a reference or comparison point and must never be promoted. Comparison tables live in [COMPARISONS.md](COMPARISONS.md).
+
 
 | Tool | Repo | What it's for | CLI |
 |---|---|---|---|
 | **mcp-fingerprints** | [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints) · [web catalog](https://jmartynov.github.io/mcp-fingerprints/) | MCP server passports, canonical tool hashes, drift detection, AST extraction, workstation scanning, SBOM | `mcp-fingerprints` (`scan-configs`, `probe`, `detect`, `detect-drift`, `match`, `export-sbom`, `export-config`, `validate-protocol`, `interactive`) |
 | **mcp-vulnerabilities** | [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities) · [explorer](https://jmartynov.github.io/mcp-vulnerabilities/) | OSV 1.6 MCP advisory database plus a defense toolkit | `mcp-vuln` (`audit`, `fix`, `audit-typosquat`, `network-scan`, `audit-transitive`, `proxy`, `remediate-pr`, `verify-feed`) |
-| **promptscan** | [JMartynov/promptscan](https://github.com/JMartynov/promptscan) | Prompt-injection detection | — |
-| **secret-scan** | [JMartynov/secret-scan](https://github.com/JMartynov/secret-scan) | Finds secrets in prompts, logs, and code before they reach an LLM | — |
-| **agent-sec-firewall** | [JMartynov/agent-sec-firewall](https://github.com/JMartynov/agent-sec-firewall) | Control and inspection layer between an agent and its actions | — |
 
 ### External references (all checked on GitHub, 2026-11-07)
 
@@ -25,7 +25,9 @@ The editorial plan for all 32 articles in the [publishing tracker](reports/READM
 | Spec & SDKs | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol), [python-sdk](https://github.com/modelcontextprotocol/python-sdk), [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk), [rust-sdk](https://github.com/modelcontextprotocol/rust-sdk), [csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk) |
 | Ecosystem | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers), [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry), [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector), [docker/mcp-gateway](https://github.com/docker/mcp-gateway) |
 | Frameworks | [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp), [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go), [spring-projects/spring-ai](https://github.com/spring-projects/spring-ai) |
-| Security tools in the same space | [snyk/agent-scan](https://github.com/snyk/agent-scan) (formerly `invariantlabs-ai/mcp-scan`), [punkpeye/mcp-remote](https://github.com/punkpeye/mcp-remote) (CVE-2025-6514 case study) |
+| Parallel security tools (compare only) | [snyk/agent-scan](https://github.com/snyk/agent-scan) (formerly `invariantlabs-ai/mcp-scan`), [cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), [riseandignite/mcp-shield](https://github.com/riseandignite/mcp-shield), [docker/mcp-registry](https://github.com/docker/mcp-registry) |
+| Vulnerability data (compare only) | [google/osv.dev](https://github.com/google/osv.dev), [github/advisory-database](https://github.com/github/advisory-database) |
+| Case studies | [punkpeye/mcp-remote](https://github.com/punkpeye/mcp-remote) (CVE-2025-6514) |
 | Standards | [CycloneDX/specification](https://github.com/CycloneDX/specification), [spdx/spdx-spec](https://github.com/spdx/spdx-spec), [ossf/osv-schema](https://github.com/ossf/osv-schema), [sigstore/cosign](https://github.com/sigstore/cosign), [OWASP LLM Top 10](https://github.com/OWASP/www-project-top-10-for-large-language-model-applications) |
 | Data | [duckdb/duckdb](https://github.com/duckdb/duckdb) |
 
@@ -36,7 +38,7 @@ The editorial plan for all 32 articles in the [publishing tracker](reports/READM
 | **LAB** | "Try it yourself" box: a reproducible 3-command lab | `pipx run mcp-fingerprints scan-configs --no-probe-live` |
 | **FIELD** | Field note: "How I noticed this while building X" | "While indexing 5,000 servers for mcp-fingerprints, I kept seeing…" |
 | **DATA** | Data from the author's catalog or advisory DB, with the source cited | "Of the passports in the catalog, N declare `destructiveHint`…" |
-| **COMPARE** | A fair comparison table that also lists other tools | mcp-fingerprints vs snyk/agent-scan vs MCP Inspector |
+| **COMPARE** | A fair comparison table that also lists other tools; take it from [COMPARISONS.md](COMPARISONS.md) | mcp-fingerprints vs snyk/agent-scan vs cisco mcp-scanner |
 | **SIDEBAR** | A short "Tooling" sidebar near the end | "If you'd rather not build this yourself…" |
 | **SNIPPET** | The library's function used as the reference implementation | `compare_passports_for_drift(old, new)` |
 
@@ -153,7 +155,7 @@ Several articles cover the same topic at two depths. Keep both, but give each it
 - **Hook:** "Every security proxy I added broke SSE streaming. So I stopped putting things inline."
 - **Outline:** Inline proxy pros and cons (latency, streaming, single point of failure) → out-of-band pros and cons (no runtime enforcement) → a hybrid design → decision matrix.
 - **References:** docker/mcp-gateway (inline example), snyk/agent-scan.
-- **Tool tie-in (COMPARE):** mcp-fingerprints is out-of-band; `mcp-vuln proxy` and agent-sec-firewall are inline. The author builds both kinds, which lets the article stay balanced.
+- **Tool tie-in (COMPARE):** mcp-fingerprints is out-of-band; `mcp-vuln proxy` is inline; docker/mcp-gateway is the mature inline/isolation reference. Use [COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation).
 - **Audience:** Architects · **Length:** 1,800 words.
 
 ### #23 · Deterministic Canonical Hashing: Proving an MCP Server Hasn't Been Tampered With
@@ -197,7 +199,7 @@ Several articles cover the same topic at two depths. Keep both, but give each it
 - **Hook:** "`env | wc -l` in my terminal: 84 variables. Every MCP server I start gets all of them."
 - **Outline:** Unix env inheritance → which secrets typically live in env → a harmless PoC that only reads its env → client-side mitigations (an explicit `env` block in the config) → OS sandboxing.
 - **References:** python-sdk (stdio transport), typescript-sdk.
-- **Tool tie-in (SIDEBAR):** `secret-scan` finds secrets in configs and logs; the mcp-fingerprints sandbox shows the scrubbing pattern.
+- **Tool tie-in (SIDEBAR):** The mcp-fingerprints probe sandbox shows the env-scrubbing pattern; `mcp-vuln probe-safe` adds canary-based exfiltration detection. Compare with Docker's secrets management ([COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation)).
 - **Audience:** Cloud security · **Length:** 1,400 words.
 
 ### #13 · CI/CD Drift Verification: Halting Pipeline Builds on Unauthorized MCP Tool Drift
@@ -245,7 +247,7 @@ Several articles cover the same topic at two depths. Keep both, but give each it
 - **Hook:** Two tool descriptions that render identically. One contains a hidden instruction.
 - **Outline:** C0 controls, ANSI escapes, zero-width and bidi characters → how rendering hides them → how the model sees them → detection → note that ASCII-only scrubbing misses zero-width and bidi characters.
 - **References:** OWASP LLM Top 10; Unicode TR36 (security considerations).
-- **Tool tie-in (COMPARE):** `promptscan` checks content semantics; the mcp-fingerprints sanitizer strips C0 bytes. Be clear about what each one does **not** catch.
+- **Tool tie-in (COMPARE):** The mcp-fingerprints sanitizer works at the byte level (C0 controls); snyk/agent-scan and cisco mcp-scanner do semantic detection. Be clear about what each one does **not** catch, e.g. the sanitizer misses zero-width and bidi characters.
 - **Audience:** LLM security · **Length:** 1,400 words.
 
 ### #19 · Lossless Configuration Injection: Hardening JSONC Agent Configs Against Malicious Overwrites
@@ -293,7 +295,7 @@ Several articles cover the same topic at two depths. Keep both, but give each it
 - **Hook:** "A regex that preserves CJK text, emoji, and newlines while removing everything else that's invisible and dangerous."
 - **Outline:** Character classes → the regex and its rationale → extending it to zero-width and bidi characters → tests → where to put the check in the pipeline.
 - **References:** Unicode TR36.
-- **Tool tie-in (SNIPPET + SIDEBAR):** `sanitize_tool_definition()` for the byte level, and `promptscan` for the semantic level.
+- **Tool tie-in (SNIPPET):** `sanitize_tool_definition()` for the byte level. For the semantic level, name the third-party scanners (Snyk, Cisco) but don't promote them.
 - **Audience:** LLM security · **Length:** 1,100 words.
 
 ### #30 · Hardening JSON-RPC 2.0: Defending MCP Against ID Reflection Spoofing and Out-of-Order Handshakes

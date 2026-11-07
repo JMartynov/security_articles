@@ -75,7 +75,7 @@ references_verified: <YYYY-MM-DD>
 
 ## 4. Promotion Rules (soft, honest, useful)
 
-The author's tools are listed in the Reference Index of [ARTICLE_PLAN.md](ARTICLE_PLAN.md#0-reference-index). Promotion should read like an engineer sharing what they use.
+The **only** two tools to promote are [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) and [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities). Do **not** mention or promote any other repository owned by the author. Use [COMPARISONS.md](COMPARISONS.md) for verified comparison tables against parallel tools. Promotion should read like an engineer sharing what they use.
 
 **Do**
 - Use the tie-in format from the plan (LAB, FIELD, DATA, COMPARE, SIDEBAR, SNIPPET). Rotate formats across the series.
