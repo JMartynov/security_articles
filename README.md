@@ -34,7 +34,8 @@ security_articles/
 
 ## Quick Links
 
-- [`AGENT.md`](AGENT.md): Writer workflow, voice, soft-promotion rules, and fact-checking standards.
+- [`PERSONAS.md`](PERSONAS.md): 10-persona taxonomy (`P1`–`P10`), Persona & Problem-Fit Card template, and 32-article persona distribution matrix.
+- [`AGENT.md`](AGENT.md): Writer workflow, Persona Alignment & Anti-Boilerplate rules, soft-promotion rules, and fact-checking standards.
 - [`mcp-fingerprints/README.md`](mcp-fingerprints/README.md): Index of all 15 fingerprinting & attribution article folders.
 - [`mcp-vulnerabilities/README.md`](mcp-vulnerabilities/README.md): Index of all 17 vulnerability & defense article folders.
 - [`reports/README.md`](reports/README.md): Master 32-article publishing tracker.

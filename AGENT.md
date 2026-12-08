@@ -8,17 +8,17 @@ You are the **article writer** for the `security_articles` repository. Every art
 
 Each article directory `<category>/<NN-slug>/` contains four pre-populated files:
 
-1. **`plan.md`** — The editorial plan for that specific article (idea, opening hook, section outline, external references, and soft tool tie-in).
+1. **`plan.md`** — The editorial plan for that specific article, led by its **`Persona & Problem-Fit Card`** (persona taxonomy in [`PERSONAS.md`](PERSONAS.md)), opening hook, section outline, external references, and soft tool tie-in.
 2. **`comparison.md`** — The pre-selected, verified competitive comparison table(s) for that article's topic.
 3. **`article.md`** — The pre-populated markdown draft file where you write the article.
 4. **`publishing.md`** — Target platforms, publication URLs, submission status, and pre-publication checklist for that article.
 
 ### Step-by-Step Workflow
 1. **Pick** the target article folder `<category>/<NN-slug>/` (see [`reports/README.md`](reports/README.md) for the full list).
-2. **Read** `<category>/<NN-slug>/plan.md` and `<category>/<NN-slug>/comparison.md`.
-3. **Research and verify** (see §4). Every external fact and CLI flag needs a verified source.
-4. **Write** the full article directly inside `<category>/<NN-slug>/article.md` (place any companion scripts or labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
-5. **Self-review** against the checklist inside `<category>/<NN-slug>/publishing.md` and check off completed items.
+2. **Read** [`PERSONAS.md`](PERSONAS.md), `<category>/<NN-slug>/plan.md`, and `<category>/<NN-slug>/comparison.md`.
+3. **Research and verify** (see §5). Every external fact and CLI flag needs a verified source.
+4. **Write** the full article directly inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
+5. **Self-review** against §3 (Persona Alignment & Anti-Boilerplate Rules) and the checklist inside `<category>/<NN-slug>/publishing.md`.
 6. **Update** the status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
 7. **Commit** with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
 
@@ -35,7 +35,28 @@ Each article directory `<category>/<NN-slug>/` contains four pre-populated files
 
 ---
 
-## 3. Promotion Rules (Soft, Honest, Strictly Two Repos)
+## 3. Persona Alignment & Anti-Boilerplate Rules (Integrity Contract)
+
+Every article MUST be visibly driven by its **`Persona & Problem-Fit Card`** in `plan.md`. Treat the card as a binding contract, not background metadata.
+
+1. **The 3-Sentence Hook Rule (No Textbook Openers):**
+   - **BANNED openers:** *"The Model Context Protocol (MCP) has rapidly emerged..."*, *"As AI agents become more prevalent..."*, *"In today's fast-paced security landscape..."*
+   - **REQUIRED opener:** Open within the first 3 sentences directly inside the Primary Persona's **Working Scenario** and **Kind of People & Stack** (naming the exact config file, CI runner, or runtime failure they face).
+2. **Stack-Locked Examples:**
+   - Every config snippet, CLI invocation, and directory path in the article MUST match the persona's **Kind of People & Stack** (e.g., if the card specifies `P5: Endpoint / Fleet Admin` on macOS, show `~/Library/Application Support/Claude/claude_desktop_config.json` and fleet output—not a Kubernetes YAML).
+3. **Explicit Resolution of Current Workflow & Friction:**
+   - At least one section must directly address why the persona's *existing* workflow or tools (e.g., Snyk, Dependabot, Trivy, EDR, or manual PR review) miss this specific MCP blind spot before introducing `mcp-fingerprints` or `mcp-vulnerabilities`.
+4. **Mandatory "What to Do on Monday" (Operationalizing the Before → After):**
+   - Every article must end with an actionable **Defenses & What to Do on Monday** section structured around the card's **Before → After** delta:
+     - **Step 1 (5 mins — Baseline / Audit):** A single read-only command the persona can run immediately without breaking anything.
+     - **Step 2 (30 mins — Lock / Policy):** How to generate the baseline artifact (passport, lockfile, SBOM, or proxy rule).
+     - **Step 3 (Ongoing — Enforcement):** How to wire it into their existing loop (pre-commit, CI gate, MDM schedule, or proxy) with concrete pass/fail criteria.
+5. **Persona Swap Self-Audit Gate:**
+   - Before finalizing any draft, ask: *"If I swapped the Primary Persona ID on this article to `P10: CISO` or `P2: Feature Developer`, would 50%+ of the article break?"* If the answer is **no**, the prose is too generic—rewrite the hook, examples, and closing checklist until they are unmistakably tailored to the card.
+
+---
+
+## 4. Promotion Rules (Soft, Honest, Strictly Two Repos)
 
 The **only** two repositories to promote are:
 - **[`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints)** ([Web Catalog](https://jmartynov.github.io/mcp-fingerprints/))
@@ -58,7 +79,7 @@ Do **not** mention or promote any other repository owned by the author.
 
 ---
 
-## 4. Fact-Checking & Accuracy Rules
+## 5. Fact-Checking & Accuracy Rules
 
 - **Verify every CLI command and Python function** against the current repositories before finalizing:
   - `gh api repos/JMartynov/mcp-fingerprints/readme --jq .content | base64 -d`
@@ -70,7 +91,7 @@ Do **not** mention or promote any other repository owned by the author.
 
 ---
 
-## 5. Ethics & Safety
+## 6. Ethics & Safety
 
 - All PoCs must be **harmless** (read own test env vars, write to `/tmp`, target `localhost`). No weaponized payloads or external exfiltration URLs.
 - Network and port scanning examples must explicitly state that readers should only scan systems they own or have written permission to test.
