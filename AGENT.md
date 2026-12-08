@@ -6,13 +6,14 @@ You are the **article writer** for the `security_articles` repository. Every art
 
 ## 1. Per-Article Directory Structure & Workflow (One Article per Task)
 
-Each article directory `<category>/<NN-slug>/` contains four pre-populated files:
+Each article directory `<category>/<NN-slug>/` contains five pre-populated files, plus the verified `scenario_report.md` produced during the workflow:
 
 1. **`plan.md`** — The editorial plan for that specific article, led by its **`Persona & Problem-Fit Card`** (persona taxonomy in [`PERSONAS.md`](PERSONAS.md)), opening hook, section outline, external references, and soft tool tie-in.
 2. **`technical_background.md`** — Detailed, fresh technical dossier gathered from the live repositories (`mcp-fingerprints`, `mcp-vulnerabilities`, and external reference repos) via a research subagent + DeepSeek (`aider_bridge.py`).
 3. **`comparison.md`** — The pre-selected, verified competitive comparison table(s) for that article's topic.
 4. **`article.md`** — The pre-populated markdown draft file where you write the article.
 5. **`publishing.md`** — Target platforms, publication URLs, submission status, and pre-publication checklist for that article.
+6. **`scenario_report.md`** — The verified `labrunner` execution report: the scenario script, exact commands, full/focused tool outputs, and paths to terminal SVG/PNG screenshots in `img/`.
 
 ### Step-by-Step Workflow
 1. **Pick & Read:** Select `<category>/<NN-slug>/` from [`reports/README.md`](reports/README.md) and read [`PERSONAS.md`](PERSONAS.md), `plan.md`, and `comparison.md`.
@@ -20,18 +21,24 @@ Each article directory `<category>/<NN-slug>/` contains four pre-populated files
    - Spawn a subagent to inspect the current state of the relevant repositories (`JMartynov/mcp-fingerprints`, `JMartynov/mcp-vulnerabilities`, and any external repos listed in `plan.md`).
    - Use **DeepSeek (`aider_bridge.py`)** to synthesize and save a detailed `<category>/<NN-slug>/technical_background.md` file in the article's folder (exact file paths, symbols, CLI flags, protocol details, code snippets, and verified counts with dates).
    - Commit or publish `technical_background.md` to the article's folder before starting the Gemini review.
-3. **Stop & Discuss with Gemini (Minimum 3 Structured Rounds, if available):**
+3. **Live Scenario Verification via labrunner (Subagent + DeepSeek — NEVER SKIP):**
+   - Spawn a subagent with **DeepSeek (`aider_bridge.py`)** to create a dedicated scenario (or adapt a reusable generic scenario) tailored to the article.
+   - Obtain `labrunner` by running `git clone https://github.com/JMartynov/labrunner.git` into a temporary/scratch directory (NEVER commit the cloned `labrunner` repo into `security_articles`).
+   - Inside an isolated zero-mount `labrunner` environment (`LimaSpec` with `vm_type="vz"`, `mounts=[]`), install the required libraries (`mcp-fingerprints`, `mcp-vulnerabilities` from PyPI, or article-specific packages) and execute the scenario.
+   - Capture terminal SVG/PNG screenshots into `<category>/<NN-slug>/img/` and write `<category>/<NN-slug>/scenario_report.md` containing: (a) the full scenario script, (b) the exact commands executed, and (c) the full (or clearly scoped) raw output observed from the tools.
+   - **Mandatory Cleanup:** Immediately remove temporary `labrunner` clones, scratch files, temporary directories, and ephemeral Lima VMs (`limactl delete -f <vm_name>`) once `scenario_report.md` and `img/` assets are saved—never leave garbage behind.
+4. **Stop & Discuss with Gemini (Minimum 3 Structured Rounds, if available):**
    - Check if Google Gemini is reachable via `chrome-devtools-mcp`.
    - **If not available:** Explicitly tell the user that Gemini is not available to connect and propose continuing without it.
-   - **If available:** Open the **"Mcp security"** Gemini notebook (`https://gemini.google.com/notebook/e9d7204b-0fda-4239-b8a0-e3c6c1071294`) so the discussion uses its existing task context, and provide: (a) `plan.md` (with its `Persona & Problem-Fit Card`), (b) `technical_background.md`, and (c) the writing requirements from `AGENT.md`. Run **at least 3 rounds**, each with a defined goal where Gemini researches and returns a concrete proposal:
-     - **Round 1 — Fact-Check & Technical Background Alignment:** Cross-check `technical_background.md` against `plan.md` and `comparison.md`; surface missing edge cases, outdated flags, or gaps, and lock the technical facts.
+   - **If available:** Open the **"Mcp security"** Gemini notebook (`https://gemini.google.com/notebook/e9d7204b-0fda-4239-b8a0-e3c6c1071294`) so the discussion uses its existing task context, and provide: (a) `plan.md` (with its `Persona & Problem-Fit Card`), (b) `technical_background.md`, (c) `scenario_report.md` (real observed output), and (d) the writing requirements from `AGENT.md`. Run **at least 3 rounds**, each with a defined goal where Gemini researches and returns a concrete proposal:
+     - **Round 1 — Fact-Check & Technical Background Alignment:** Cross-check `technical_background.md` and `scenario_report.md` against `plan.md` and `comparison.md`; surface missing edge cases, outdated flags, or gaps, and lock the technical facts.
      - **Round 2 — Persona Needs & Problem-Fit Adjustment:** Tune the opening hook, stack-locked examples, existing-tool friction, and "What to Do on Monday" steps to fit the Primary & Secondary Personas in the `Persona & Problem-Fit Card` (verifying the Persona Swap Test).
      - **Round 3 — Style & Structure Polish:** Refine the outline and prose into short, human-readable, clear sentences (12–20 words), cutting long expressions and tightening the structured layout (headings, lists, tables).
-4. **Research & Verify Remaining Citations (see §5):** Confirm any CVE details or external links raised during Round 1.
-5. **Write:** Draft the full article inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
-6. **Self-review:** Check against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and `<category>/<NN-slug>/publishing.md`.
-7. **Update Trackers:** Update status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
-8. **Commit:** Commit with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
+5. **Research & Verify Remaining Citations (see §5):** Confirm any CVE details or external links raised during Round 1.
+6. **Write:** Draft the full article inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
+7. **Self-review:** Check against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and `<category>/<NN-slug>/publishing.md`.
+8. **Update Trackers:** Update status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
+9. **Commit:** Commit with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
 
 ---
 
