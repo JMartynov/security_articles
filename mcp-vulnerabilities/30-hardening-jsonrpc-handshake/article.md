@@ -8,7 +8,7 @@ status: Planned
 tools_mentioned:
   - JMartynov/mcp-fingerprints
   - JMartynov/mcp-vulnerabilities
-references_verified: 2026-11-07
+references_verified: 2026-12-08
 ---
 
 # Hardening JSON-RPC 2.0: Defending MCP Against ID Reflection Spoofing and Out-of-Order Handshakes

@@ -3,7 +3,7 @@
 This file provides the verified competitive comparison table(s) tailored for **Article #23**.
 
 - **Promoted Repos (only these two):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) · [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
-- **Verification Basis:** Public READMEs as of `2026-11-07`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
+- **Verification Basis:** Public READMEs as of `2026-12-08`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
 - **Legend:** ✅ documented · 🟡 partial / different approach · ➖ not documented in README · ⚠️ caveat
 
 ---
@@ -16,7 +16,7 @@ This file provides the verified competitive comparison table(s) tailored for **A
 |---|:---:|:---:|:---:|:---:|:---:|
 | Order-invariant canonical tool hash | ✅ `canonical_hash`, `toolset_canonical_hash` | ➖ | ➖ | ➖ | ➖ |
 | Separate **description** hash (catches text-only rug pulls) | ✅ `description_hash` | ➖ | ➖ | ➖ | ➖ |
-| Public catalog of known-good hashes per version | ✅ 6,055 passports | 🟡 consumes passports (`correlate`) | ➖ | ➖ | ➖ |
+| Public catalog of known-good hashes per version | ✅ 6,666 passports | 🟡 consumes passports (`correlate`) | ➖ | ➖ | ➖ |
 | Same-version tamper severity (CRITICAL / HIGH / MEDIUM) | ✅ `detect-drift` | ➖ | ➖ | ➖ | ➖ |
 | Workstation baseline + CI fail on drift | ✅ `scan-configs --save-baseline / --diff --fail-on-drift` | ✅ `audit --save-baseline / --diff --fail-on-drift` | ➖ | ➖ | ➖ |
 | Continuous drift monitor daemon | ➖ | ✅ `monitor` | 🟡 background/fleet mode | ➖ | ➖ |

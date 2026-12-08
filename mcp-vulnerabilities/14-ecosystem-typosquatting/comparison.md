@@ -3,7 +3,7 @@
 This file provides the verified competitive comparison table(s) tailored for **Article #14**.
 
 - **Promoted Repos (only these two):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) · [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
-- **Verification Basis:** Public READMEs as of `2026-11-07`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
+- **Verification Basis:** Public READMEs as of `2026-12-08`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
 - **Legend:** ✅ documented · 🟡 partial / different approach · ➖ not documented in README · ⚠️ caveat
 
 ---
@@ -23,7 +23,7 @@ This file provides the verified competitive comparison table(s) tailored for **A
 | Per-version vuln timeline for a server | ✅ `timeline` | 🟡 | 🟡 | ➖ |
 | Reachability (is the vulnerable code reachable from a tool?) | ✅ `audit-transitive --reachable-only` | ➖ | ➖ | ➖ |
 | Air-gapped bundle + Sigstore-verified feed | ✅ | 🟡 bulk export | 🟡 git clone | ➖ |
-| Scale | MCP-focused (819 records) | very large | very large | n/a |
+| Scale | MCP-focused (973 records) | very large | very large | n/a |
 
 **Honest takeaways:**
 - Be explicit that mcp-vulnerabilities **builds on** OSV, GHSA, and NVD rather than competing with them. The value is MCP context: which tool, which client config, whether the code is reachable.

@@ -8,7 +8,7 @@ status: Planned
 tools_mentioned:
   - JMartynov/mcp-fingerprints
   - JMartynov/mcp-vulnerabilities
-references_verified: 2026-11-07
+references_verified: 2026-12-08
 ---
 
 # Passive Client Discrimination: Can an Adversarial MCP Server Tell an LLM From a Human?

@@ -8,7 +8,7 @@ status: Planned
 tools_mentioned:
   - JMartynov/mcp-fingerprints
   - JMartynov/mcp-vulnerabilities
-references_verified: 2026-11-07
+references_verified: 2026-12-08
 ---
 
 # High-Speed Snapshot Analytics: Querying 5,000+ MCP Servers Locally in Under 15 ms With DuckDB

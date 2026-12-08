@@ -8,7 +8,7 @@ status: Planned
 tools_mentioned:
   - JMartynov/mcp-fingerprints
   - JMartynov/mcp-vulnerabilities
-references_verified: 2026-11-07
+references_verified: 2026-12-08
 ---
 
 # Child Process Secrets Leak: How to Sandbox Stdio MCP Servers to Protect AWS and SSH Keys

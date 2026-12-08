@@ -3,7 +3,7 @@
 This file provides the verified competitive comparison table(s) tailored for **Article #17**.
 
 - **Promoted Repos (only these two):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) · [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
-- **Verification Basis:** Public READMEs as of `2026-11-07`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
+- **Verification Basis:** Public READMEs as of `2026-12-08`. Re-verify before publication per [`AGENT.md`](../../AGENT.md).
 - **Legend:** ✅ documented · 🟡 partial / different approach · ➖ not documented in README · ⚠️ caveat
 
 ---
