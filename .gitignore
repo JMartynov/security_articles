@@ -1,0 +1,7 @@
+.env
+.env.*
+.worktrees/
+.aider*
+__pycache__/
+*.pyc
+.DS_Store
