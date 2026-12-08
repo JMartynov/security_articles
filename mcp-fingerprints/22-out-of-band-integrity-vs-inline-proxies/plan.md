@@ -13,14 +13,14 @@
 
 - **Primary Persona:** `P9: Cloud / AI Gateway Infrastructure Engineer` *(Secondary: `P1: AI Platform / Agent Engineer`)*
 - **Kind of People & Stack:** SRE running a shared internal MCP gateway on Kubernetes with an egress proxy, OAuth 2.1 auth at the edge, and a decision to make between inline inspection (`mcp-vuln proxy --sandbox docker --canary-detection`, `docker/mcp-gateway`) and out-of-band fingerprinting for 40 internal teams.
-- **Working Scenario:** The inline proxy was rolled out to enforce tool-call policy, and the first thing it did was break SSE streaming for three agent pipelines — now the gateway is both a policy point and a single point of failure.
-- **Active Task / Goal:** Pick an architecture for the gateway that enforces what must be enforced inline while keeping streaming, latency, and blast radius acceptable.
-- **Current Workflow & Day-to-Day Progress:** Everything was pushed inline because "that's where enforcement lives," so every new agent path gets a proxy rule, every rule adds latency, and each proxy restart pages the on-call SRE.
-- **Pain Points & Core Blind Spot:** Inline inspection sees runtime behavior but pays for it in streaming compatibility and availability; out-of-band hashing sees identity and drift but cannot block a call — the team has never separated those two jobs.
-- **How This Article Resolves It:** Walks through the honest tradeoffs of both models — `--sandbox {docker,subprocess,none}` and `--canary-detection` as the inline levers, hashing and drift checks as the out-of-band layer — then lands on a hybrid design and a decision matrix.
+- **Working Scenario:** The inline proxy was rolled out to enforce tool-call policy, and the first thing it did was buffer `2026-07-28` Streamable HTTP chunked responses, drop the `Mcp-Method` / `Mcp-Name` routing headers, and serve stale `tools/list` results because it ignored `ttlMs` — now the gateway is both a policy point and a single point of failure.
+- **Active Task / Goal:** Pick an architecture for the gateway that enforces what must be enforced inline while keeping Streamable HTTP streaming, header routing, cache correctness, latency, and blast radius acceptable.
+- **Current Workflow & Day-to-Day Progress:** Everything was pushed inline because "that's where enforcement lives," so every new agent path gets a proxy rule plus a header-rewrite rule, each hop adds latency, and each proxy restart pages the on-call SRE.
+- **Pain Points & Core Blind Spot:** Inline inspection sees runtime behavior but pays for it in chunked-response buffering, `Mcp-Method` / `Mcp-Name` header re-emission, `ttlMs` cache invalidation, and availability; out-of-band hashing sees identity and drift but cannot block a call — the team has never separated those two jobs.
+- **How This Article Resolves It:** Walks through the honest tradeoffs of both models — `--sandbox {docker,subprocess,none}` and `--canary-detection` as the inline levers, hashing and drift checks as the out-of-band layer — works through the `2026-07-28` Streamable HTTP failure modes (chunked response buffering, `Mcp-Method` / `Mcp-Name` header rewriting, `ttlMs` caching), then lands on a hybrid design and a decision matrix.
 - **Concrete Before → After:**
-  - **Before:** A universal inline proxy that breaks SSE streaming, adds per-call latency, and takes the gateway down with it.
-  - **After:** Out-of-band integrity checks for identity and drift, plus a narrowly scoped sandboxed inline layer only where blocking is genuinely required.
+  - **Before:** A universal inline proxy that buffers Streamable HTTP chunks, mangles `Mcp-Method` / `Mcp-Name` routing, serves stale `ttlMs` caches, adds per-call latency, and takes the gateway down with it.
+  - **After:** Out-of-band integrity checks for identity and drift, plus a narrowly scoped sandboxed inline layer that preserves chunked responses, routing headers, and `ttlMs` semantics — used only where blocking is genuinely required.
 
 ---
 
@@ -34,7 +34,7 @@ An honest look at the tradeoffs. Proxies and out-of-band checks catch different 
 
 ## 3. Section-by-Section Outline
 
-1. Inline proxy pros and cons (latency, streaming, single point of failure; the inline levers are `--sandbox {docker,subprocess,none}` and `--canary-detection`)
+1. Inline proxy pros and cons (latency, buffered `2026-07-28` Streamable HTTP chunked responses, lost `Mcp-Method` / `Mcp-Name` routing headers, stale `ttlMs` caches, single point of failure; the inline levers are `--sandbox {docker,subprocess,none}` and `--canary-detection`)
 2. out-of-band pros and cons (no runtime enforcement)
 3. a hybrid design
 4. decision matrix.

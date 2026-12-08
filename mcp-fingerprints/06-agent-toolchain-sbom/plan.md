@@ -2,7 +2,7 @@
 
 - **Article ID:** `#06`
 - **Directory:** `mcp-fingerprints/06-agent-toolchain-sbom/`
-- **Target Audience:** `P10: GRC / AI Governance Lead & CISO` *(Secondary: `P4: DevSecOps / CI-CD Pipeline Architect`)* — compliance, enterprise architects
+- **Target Audience:** `P10: GRC / AI Governance Lead & CISO` *(Secondary: `P3: Application Security (AppSec) Engineer`)* — compliance, enterprise architects
 - **Target Length:** 1,600 words.
 - **Companion Article:** Article #26
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
@@ -11,16 +11,16 @@
 
 ## Persona & Problem-Fit Card
 
-- **Primary Persona:** `P10: GRC / AI Governance Lead & CISO` *(Secondary: `P4: DevSecOps / CI-CD Pipeline Architect`)*
-- **Kind of People & Stack:** Security leadership and compliance leads answering SOC 2, ISO 42001, and EU AI Act questions, working with the CI engineers who own SBOM generation; the artifacts are CycloneDX 1.6, SPDX 2.3, and OSV, touching `export-sbom`, `normalize_purl()`, `SIGSTORE_PROVENANCE_KEYS`, `provenance.py`, and the optional `commit_sha` / `sigstore` fields on `VersionFingerprint` / `ServerPackageSpec`.
-- **Working Scenario:** An auditor asks for the AI connector inventory, and your SBOM lists `left-pad` but not the MCP server in the agent toolchain that can delete a database.
-- **Active Task / Goal:** Produce an auditable AIBOM/SBOM that models MCP servers as first-class components, and prove continuous CVE monitoring against it.
-- **Current Workflow & Day-to-Day Progress:** Existing SBOM tooling models code dependencies only; MCP tools, behavior hints, and provenance cross-references have no representation, so GRC has no repeatable evidence and the CI team has nothing valid to emit.
-- **Pain Points & Core Blind Spot:** No component model for an MCP server (purl, hashes, properties for tools and hints), unvalidated provenance cross-references, and no joined OSV trail — leaving zero auditable inventory of third-party AI connectors.
-- **How This Article Resolves It:** Regulatory drivers (EO 14028, EU CRA), mapping an MCP server to a component, provenance and PURL modeling with `normalize_purl()` and `SIGSTORE_PROVENANCE_KEYS`, validating provenance cross-references with `provenance.py` in `mcp-vulnerabilities`, the CycloneDX vs SPDX tradeoff, and joining OSV advisories; the SIDEBAR notes that `mcp-fingerprints export-sbom` produces the components while `mcp-vulnerabilities` supplies the OSV feed.
+- **Primary Persona:** `P10: GRC / AI Governance Lead & CISO` *(Secondary: `P3: Application Security (AppSec) Engineer`)*
+- **Kind of People & Stack:** Security leadership and compliance leads answering post-August 2026 EU AI Act, SOC 2, and ISO 42001 questions, working with the AppSec reviewers and CI engineers who own SBOM generation; the artifacts are CycloneDX 1.6, SPDX 2.3, and OSV 1.6, touching `export-sbom`, `normalize_purl()`, `SIGSTORE_PROVENANCE_KEYS`, `provenance.py`, and the optional `commit_sha` / `sigstore` fields on `VersionFingerprint` / `ServerPackageSpec`.
+- **Working Scenario:** It is September 2026. EU AI Act transparency duties are in force and the SOC 2 Type II evidence window is open. The auditor asks for the AI connector inventory plus proof each connector was cleared against known CVEs — and the SBOM lists `left-pad` but not the MCP server in the agent toolchain that can delete a database.
+- **Active Task / Goal:** Ship a repeatable audit-evidence pipeline this quarter: a CycloneDX 1.6 AIBOM whose `services` model each MCP server, `externalReferences` pointing at the tool hashes, and an OSV 1.6 clearance record joined to it.
+- **Current Workflow & Day-to-Day Progress:** The CI SBOM job models code dependencies only, and GRC hand-maintains an AI connector spreadsheet beside it; MCP tools, behavior hints, and provenance cross-references have no representation, so every audit cycle restarts from manual collection.
+- **Pain Points & Core Blind Spot:** There is no CycloneDX 1.6 `services` entry for an MCP server, no `externalReferences` tying it to the tool hashes, and no OSV clearance record — leaving unvalidated provenance and zero auditable inventory of third-party AI connectors.
+- **How This Article Resolves It:** Regulatory drivers (post-August 2026 EU AI Act transparency duties, SOC 2 CC7/CC9 evidence, EO 14028, EU CRA), modeling an MCP server as a CycloneDX 1.6 `services` entry with `externalReferences` to the `mcp-fingerprints` tool hashes, provenance and PURL modeling with `normalize_purl()` and `SIGSTORE_PROVENANCE_KEYS`, validating provenance cross-references with `provenance.py` in `mcp-vulnerabilities`, the CycloneDX vs SPDX tradeoff, and attaching OSV 1.6 advisories as the clearance evidence; the SIDEBAR notes that `mcp-fingerprints export-sbom` produces the components while `mcp-vulnerabilities` supplies the OSV feed.
 - **Concrete Before → After:**
-  - **Before:** No auditable inventory of AI connectors; provenance goes unchecked and the CISO has no continuous-monitoring evidence for the auditor.
-  - **After:** A CycloneDX/SPDX AIBOM with MCP components, verified provenance, and an OSV-matched audit trail that can be shown on demand.
+  - **Before:** CI emits a dependency SBOM, GRC rebuilds the AI connector list by hand each audit cycle, and provenance and CVE clearance go unproven — no continuous-monitoring evidence exists.
+  - **After:** A CycloneDX/SPDX AIBOM with `services` entries per MCP server, `externalReferences` to the tool hashes, verified provenance, and an OSV-matched clearance trail that can be shown on demand.
 
 ---
 
@@ -34,12 +34,14 @@ Why AI tooling belongs in your SBOM, and what an MCP component should look like 
 
 ## 3. Section-by-Section Outline
 
-1. Regulatory drivers (EO 14028, EU CRA)
-2. mapping an MCP server to a component (purl, hashes, properties for tools and hints)
-3. provenance & PURL modeling: `normalize_purl()`, `SIGSTORE_PROVENANCE_KEYS`, and optional `commit_sha` / `sigstore` fields on `VersionFingerprint` / `ServerPackageSpec`
-4. validating provenance cross-references with `provenance.py` in `mcp-vulnerabilities`
-5. CycloneDX vs SPDX
-6. joining with OSV advisories.
+1. Regulatory drivers: post-August 2026 EU AI Act transparency duties, SOC 2 evidence, EO 14028, EU CRA
+2. modeling an MCP server as a CycloneDX 1.6 `services` entry (purl, hashes, properties for tools and hints)
+3. `externalReferences` from that component to `mcp-fingerprints` tool hashes
+4. provenance & PURL modeling: `normalize_purl()`, `SIGSTORE_PROVENANCE_KEYS`, and optional `commit_sha` / `sigstore` fields on `VersionFingerprint` / `ServerPackageSpec`
+5. validating provenance cross-references with `provenance.py` in `mcp-vulnerabilities`
+6. attaching the OSV 1.6 clearance record as audit evidence
+7. CycloneDX vs SPDX
+8. what the auditor actually accepts.
 
 ## 4. Soft Tool Tie-In (SIDEBAR)
 
