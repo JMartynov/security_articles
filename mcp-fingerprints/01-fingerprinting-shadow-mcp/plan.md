@@ -2,10 +2,25 @@
 
 - **Article ID:** `#01`
 - **Directory:** `mcp-fingerprints/01-fingerprinting-shadow-mcp/`
-- **Target Audience:** SecOps, IT admins
+- **Target Audience:** `P5: Endpoint / Corporate IT & Fleet Admin` *(Secondary: `P6: SecOps / SOC & Incident Responder`)* — SecOps, IT admins
 - **Target Length:** 1,800 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P5: Endpoint / Corporate IT & Fleet Admin` *(Secondary: `P6: SecOps / SOC & Incident Responder`)*
+- **Kind of People & Stack:** IT/MDM admins managing Jamf, Intune, and FleetDM baselines on developer macOS/Linux/Windows laptops, plus the SOC analysts triaging alerts from those hosts. Configs are scattered across Cursor, Claude Desktop, Claude Code, Windsurf, Zed, and other AI clients (14+).
+- **Working Scenario:** While rolling out an approved AI IDE baseline, you discover engineers already wired `npx -y` / `uvx` MCP servers into a dozen per-client dotfiles.
+- **Active Task / Goal:** Produce a complete, auditable inventory of every MCP server on the fleet this week — and hand SecOps something they can query during an incident.
+- **Current Workflow & Day-to-Day Progress:** Configs live at a dozen client-specific paths and are checked by hand, if at all. The per-client path table and inventory workflow in this article replace that ad-hoc crawl with a repeatable sweep.
+- **Pain Points & Core Blind Spot:** Shadow MCP — unreviewed third-party code running under the user's account with plaintext PATs (`AWS_*`, `SSH_*`, GitHub tokens) — stays invisible because no tool reads every client's config directory.
+- **How This Article Resolves It:** A per-client config-path table, an inventory built with `mcp-fingerprints scan-configs --no-probe-live --scan-global`, and coverage extended via `~/.mcp_fingerprints.toml` (`load_user_config`), directory-wide `scan-configs`, and `--custom-clients`; the fleet-wide report is grounded in the catalog (as of 2026-12-08, 6,666–6,702 passports).
+- **Concrete Before → After:**
+  - **Before:** Engineers have installed unapproved local MCP servers across 14+ AI clients; there is no inventory, no visibility, and no policy to point at.
+  - **After:** One command yields a fleet inventory and report, and MDM policy suggestions are grounded in observed reality instead of assumptions.
 
 ---
 

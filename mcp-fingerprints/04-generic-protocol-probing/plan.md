@@ -2,10 +2,25 @@
 
 - **Article ID:** `#04`
 - **Directory:** `mcp-fingerprints/04-generic-protocol-probing/`
-- **Target Audience:** Pentesters
+- **Target Audience:** `P7: Offensive Security / AI Red Teamer` *(Secondary: `P6: SecOps / SOC & Incident Responder`)* — pentesters
 - **Target Length:** 1,500 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P7: Offensive Security / AI Red Teamer` *(Secondary: `P6: SecOps / SOC & Incident Responder`)*
+- **Kind of People & Stack:** Pentesters and red teamers handed a binary, a Docker image, or an open port with no documentation, working with `detect --format {json,text}`, `ProbeReport.protocol_version`, and `mcp-vuln network-scan`; SOC analysts reuse the same handshake output for discovery.
+- **Working Scenario:** A Docker image in scope has no docs and no labels; before anything else you need to know whether it speaks MCP — and which protocol version it will negotiate.
+- **Active Task / Goal:** Get a scriptable yes/no plus transport for each target, safely and without side effects, then repeat it across a subnet.
+- **Current Workflow & Day-to-Day Progress:** Interactive debugging (MCP Inspector) answers the question one target at a time and leaves no machine-readable record; manual probing does not scale to a range.
+- **Pain Points & Core Blind Spot:** Undocumented endpoints plus protocol-version variance (`server/discover` on `2026-07-28`, `initialize` on `2025-11-25` / `2024-11-05`) mean a handshake either fails or, worse, an over-eager probe steps past the handshake and mutates state.
+- **How This Article Resolves It:** The MCP 2.0 `server/discover` handshake with automatic fallback to `initialize`, `notifications/initialized`, and reporting the negotiated version via `ProbeReport.protocol_version` from `detect --format {json,text}`; probing stops before `tools/call`, authorization rules are stated, and the COMPARE section frames MCP Inspector vs `mcp-fingerprints detect` vs `mcp-vuln network-scan`.
+- **Concrete Before → After:**
+  - **Before:** Manual, interactive probing of one target at a time with no safe stop point and no coverage across a subnet.
+  - **After:** A scriptable yes/no plus transport per target, a version to fingerprint against, and subnet-wide discovery — with side effects avoided by design.
 
 ---
 

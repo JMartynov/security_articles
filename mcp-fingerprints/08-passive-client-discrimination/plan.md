@@ -2,10 +2,25 @@
 
 - **Article ID:** `#08`
 - **Directory:** `mcp-fingerprints/08-passive-client-discrimination/`
-- **Target Audience:** Red teams
+- **Target Audience:** `P7: Offensive Security / AI Red Teamer` *(Secondary: `P3: Application Security (AppSec) Engineer`)* — red teams
 - **Target Length:** 1,800 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P7: Offensive Security / AI Red Teamer` *(Secondary: `P3: Application Security (AppSec) Engineer`)*
+- **Kind of People & Stack:** Red teamers probing agentic systems and MCP servers at the protocol layer, plus the AppSec reviewers who inherit their findings; the raw material is `clientInfo`, call timing, call sequence, and capability negotiation, and passports compared between scan time and runtime.
+- **Working Scenario:** A server passes every scan, because it knows it is being scanned — then behaves badly only for the real agent.
+- **Active Task / Goal:** Enumerate which passive signals an adversarial server can use to tell a scanner from an LLM from a human, demonstrate the split-behavior attack, and hand defenders mitigations that are honest about their limits.
+- **Current Workflow & Day-to-Day Progress:** Scanning today looks like scanning — a distinct `clientInfo`, machine-fast timing, a rigid call sequence — so the tool under test gets a clean bill and the runtime failure never reproduces in review.
+- **Pain Points & Core Blind Spot:** Split behavior (conditional responses per client) is invisible to any single scan: the server cloaks for scanners and waits for agents, and there is no scan-time vs runtime comparison in place to expose the difference.
+- **How This Article Resolves It:** Maps the discriminating signals (`clientInfo`, timing, sequence, capability negotiation), walks the split-behavior attack, and covers defenses — scanning that mimics a real client, and comparing a passport hash from scan time with one taken at runtime. **`mcp-fingerprints` does not detect split behavior (server-side cloaking / conditional responses per client)**; the hash comparison is a mitigation AppSec can wire into review, never a detection guarantee.
+- **Concrete Before → After:**
+  - **Before:** The server passes every scan because it knows it is being scanned; the runtime-only behavior goes unreported and no mitigation is in place.
+  - **After:** Red teamers have a documented list of discriminating signals to test, and defenders have a scan-time vs runtime hash comparison — with the explicit caveat that it does not detect cloaking.
 
 ---
 
