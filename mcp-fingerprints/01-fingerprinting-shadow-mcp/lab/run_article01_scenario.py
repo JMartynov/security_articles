@@ -362,16 +362,21 @@ async def main() -> None:
         )
         python_version_stdout = python_version_result.stdout
 
-        # Terminal screenshots.
+        # Terminal screenshots (capped at MAX_SCREENSHOT_ROWS to avoid oversized captures).
+        MAX_SCREENSHOT_ROWS = 32
+
         async def _capture(
             command_text: str,
             stem: str,
             *,
             cols: int = 115,
-            rows: int = 42,
+            rows: int = 32,
             wait_pattern: str | None = None,
         ) -> None:
-            pty = await session.open_pty(command_text, cols=cols, rows=rows)
+            bounded_rows = min(rows, MAX_SCREENSHOT_ROWS)
+            pty = await session.open_pty(
+                command_text, cols=cols, rows=bounded_rows
+            )
             try:
                 if wait_pattern is not None:
                     await pty.wait_for(wait_pattern, timeout=90.0)
@@ -398,10 +403,11 @@ async def main() -> None:
             wait_pattern=r"sqlite-mcp",
         )
         await _capture(
-            f"{VULN} audit --all-clients",
+            f"({VULN} audit --all-clients 2>&1 || true) | "
+            "sed -n '1,22p; /^SUMMARY:/,$p'",
             "mcp-vuln-audit",
             cols=115,
-            rows=94,
+            rows=30,
             wait_pattern=r"SUMMARY:",
         )
 
