@@ -20,14 +20,14 @@ Protocol-level strictness as a security control.
 ## 3. Section-by-Section Outline
 
 1. JSON-RPC rules
-2. MCP lifecycle ordering
+2. MCP lifecycle ordering, including MCP 2.0 `server/discover` (`2026-07-28`), `2025-11-25`, and legacy `2024-11-05`
 3. attacks enabled by loose clients
 4. a conformance test suite.
 
 ## 4. Soft Tool Tie-In (LAB)
 
 - **Format:** `LAB`
-- **Angle:** Run `mcp-fingerprints validate-protocol "<cmd>"` against servers.
+- **Angle:** Run `mcp-fingerprints validate-protocol "<cmd>"` against servers; as of `2026-12-08` it negotiates `server/discover` (`2026-07-28`) first and falls back to `2025-11-25` / `2024-11-05` on `-32601` / `-32602`. On the client side, `mcp-vuln` `probe/client.py`, `probe/network_scanner.py`, and `fingerprints/resolver.py` send `MCP-Protocol-Version: 2026-07-28` / `server/discover` first, falling back to `initialize` (`2024-11-05`).
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

@@ -22,12 +22,12 @@ The implementation companion to #12.
 1. Deny-list vs allow-list
 2. per-server `env` blocks
 3. containers and OS sandboxes (seatbelt, bubblewrap)
-4. verifying that the sandbox works.
+4. verifying that the sandbox works — `DockerSandboxDriver.is_available()` / `preflight_check()` plus `mcp-vuln proxy --sandbox {docker,subprocess,none}` (`proxy/interceptor.py`, as of `2026-12-08`).
 
 ## 4. Soft Tool Tie-In (SNIPPET)
 
 - **Format:** `SNIPPET`
-- **Angle:** Show `sanitize_environment()` as a deny-list example and point out its limits. That honesty helps credibility.
+- **Angle:** Show `sanitize_environment()` as a deny-list example and point out its limits. Then show the allow-list path via `DockerSandboxDriver.is_available()` / `preflight_check()` and `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection`. That honesty helps credibility.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

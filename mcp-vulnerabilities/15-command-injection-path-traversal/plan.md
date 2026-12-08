@@ -23,12 +23,12 @@ Classic CWE-77, CWE-78, and CWE-22 bugs, now reachable through an LLM's argument
 2. why an LLM makes a good fuzzer
 3. real advisories
 4. fixed versions of the patterns
-5. reachability analysis.
+5. reachability analysis — `CompositeRiskScorer.calculate_trust_score` (`scoring.py`) weights unreachable vulnerabilities separately, over `973` OSV 1.6 advisories (as of `2026-12-08`).
 
 ## 4. Soft Tool Tie-In (DATA + LAB)
 
 - **Format:** `DATA + LAB`
-- **Angle:** CWE breakdown from the mcp-vulnerabilities DB; `mcp-vuln audit-transitive --reachable-only` and `mcp-vuln lookup <CVE>`.
+- **Angle:** CWE breakdown from the mcp-vulnerabilities DB (`973` advisories, as of `2026-12-08`); `mcp-vuln audit-transitive --reachable-only` and `mcp-vuln lookup <CVE>`, with trust scores from `CompositeRiskScorer.calculate_trust_score` (`scoring.py`).
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

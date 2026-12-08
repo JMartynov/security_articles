@@ -20,15 +20,15 @@ The practical blueprint companion to #20.
 ## 3. Section-by-Section Outline
 
 1. Week 1 inventory
-2. week 2 vulnerability and typosquat audit
-3. week 3 baselines and CI gate
-4. week 4 runtime policy
+2. week 2 vulnerability and typosquat audit (`973` advisories as of `2026-12-08`)
+3. week 3 baselines and CI gate — `commit_sha` / `sigstore` fields (`models.py`) and `verify-feed` (`attestation/verifier.py`, optional `sigstore` with deterministic `"sha256-manifest"` fallback)
+4. week 4 runtime policy — `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection`
 5. metrics.
 
 ## 4. Soft Tool Tie-In (LAB per week)
 
 - **Format:** `LAB per week`
-- **Angle:** Each week uses one of the author's tools, with an alternative named alongside it.
+- **Angle:** Each week uses one of the author's tools, with an alternative named alongside it — inventory, advisory audit, `verify-feed` baseline gate, then `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection` enforcement.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

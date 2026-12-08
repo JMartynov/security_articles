@@ -20,14 +20,14 @@ Lookalike package names across npm, PyPI, and crates, plus AI-hallucinated packa
 ## 3. Section-by-Section Outline
 
 1. Methods (edit distance, homoglyphs, scope confusion)
-2. findings from the catalog data
+2. findings from the catalog data (`6,860` catalog entries in `docs/data/mcp_catalog_index.json`; `6,381` in `data/mcp_servers.json`; `973` OSV 1.6 advisories — as of `2026-12-08`)
 3. slopsquatting via hallucinated names
-4. defenses.
+4. defenses, including OpenSSF malware quarantine via `"disabled": true` + `"_quarantined_reason"` in `audit/fixer.py`.
 
 ## 4. Soft Tool Tie-In (DATA + LAB)
 
 - **Format:** `DATA + LAB`
-- **Angle:** Name-collision data from the mcp-fingerprints catalog; `mcp-vuln audit-typosquat --config …` as the reader lab.
+- **Angle:** Name-collision data from the mcp-fingerprints catalog (`6,860` entries, as of `2026-12-08`); `mcp-vuln audit-typosquat --config …` as the reader lab, with OpenSSF quarantine output surfaced from `audit/fixer.py`.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

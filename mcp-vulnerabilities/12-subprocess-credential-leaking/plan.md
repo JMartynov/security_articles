@@ -23,12 +23,12 @@ Stdio servers inherit your shell environment, and that's a lot of trust to hand 
 2. which secrets typically live in env
 3. a harmless PoC that only reads its env
 4. client-side mitigations (an explicit `env` block in the config)
-5. OS sandboxing.
+5. OS sandboxing — `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection` (`proxy/interceptor.py`), with `DockerSandboxDriver.is_available()` / `preflight_check()` failing closed before launch (as of `2026-12-08`).
 
 ## 4. Soft Tool Tie-In (SIDEBAR)
 
 - **Format:** `SIDEBAR`
-- **Angle:** The mcp-fingerprints probe sandbox shows the env-scrubbing pattern; `mcp-vuln probe-safe` adds canary-based exfiltration detection. Compare with Docker's secrets management ([COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation)).
+- **Angle:** The mcp-fingerprints probe sandbox shows the env-scrubbing pattern; `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection` adds canary-based exfiltration detection, and `DockerSandboxDriver.is_available()` / `preflight_check()` gate the container backend. Compare with Docker's secrets management ([COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation)).
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference
