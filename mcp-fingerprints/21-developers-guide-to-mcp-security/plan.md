@@ -2,10 +2,25 @@
 
 - **Article ID:** `#21`
 - **Directory:** `mcp-fingerprints/21-developers-guide-to-mcp-security/`
-- **Target Audience:** Everyday developers
+- **Target Audience:** `P2: Product / Feature Developer` (Secondary: `P5: Endpoint / Corporate IT & Fleet Admin`)
 - **Target Length:** 1,200 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P2: Product / Feature Developer` *(Secondary: `P5: Endpoint / Corporate IT & Fleet Admin`)*
+- **Kind of People & Stack:** Full-stack developer in Cursor and Claude Code on a MacBook, with `~/Library/Application Support/Claude/claude_desktop_config.json` and `.cursor/mcp.json` holding six or seven `npx -y` / `uvx`-launched servers copied from READMEs.
+- **Working Scenario:** A new MCP server lands in the editor config to unblock a feature branch, and nobody has asked what those seven stdio processes can read, write, or inherit from the shell.
+- **Active Task / Goal:** Run a five-minute workstation checkup before the feature ships: what is installed, is any of it known-bad, and what is the baseline I can diff against next week?
+- **Current Workflow & Day-to-Day Progress:** `npm audit` and Dependabot keep the JS dependencies clean, so it feels like dependencies are covered. MCP configs live outside that loop and drift with every README copy-paste.
+- **Pain Points & Core Blind Spot:** `stdio` servers inherit `AWS_*`, `SSH_*`, and personal access tokens from the shell environment, and the developer has no inventory, no CVE check, and no baseline — the exact blind spot CI tooling was never pointed at.
+- **How This Article Resolves It:** A three-step checkup using `mcp-fingerprints interactive` for inventory, `mcp-vuln audit --all-clients` against the OSV feed (the same feed rendered in the `mcp-vuln` TUI at `audit/tui.py`, ~973 advisories and 6,666 passports as of 2026-12-08), and `demo.sh` for a sandboxed walkthrough before saving a baseline.
+- **Concrete Before → After:**
+  - **Before:** Zero visibility into locally installed MCP servers; secret-bearing stdio processes multiply unnoticed.
+  - **After:** A printed inventory, a named CVE list if any apply, and a committed baseline that makes the next config change visible.
 
 ---
 

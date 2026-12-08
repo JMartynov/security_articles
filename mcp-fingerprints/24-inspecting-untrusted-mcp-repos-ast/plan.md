@@ -2,10 +2,25 @@
 
 - **Article ID:** `#24`
 - **Directory:** `mcp-fingerprints/24-inspecting-untrusted-mcp-repos-ast/`
-- **Target Audience:** Security researchers, tool users
+- **Target Audience:** `P2: Product / Feature Developer` (Secondary: `P3: Application Security (AppSec) Engineer`)
 - **Target Length:** 1,300 words.
 - **Companion Article:** Article #05
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P2: Product / Feature Developer` *(Secondary: `P3: Application Security (AppSec) Engineer`)*
+- **Kind of People & Stack:** Full-stack developer wiring `npx -y @scope/some-mcp` or `uvx some-mcp` into Cursor and Claude Code, comfortable reading TypeScript and Python source, with a cloned checkout under `~/review/` and no sandbox in the loop.
+- **Working Scenario:** A README advertises a perfect server for the current feature, and the only thing standing between the developer and `npx -y` is an unfamiliar GitHub repo whose install scripts will run as them.
+- **Active Task / Goal:** Understand the server's exact tool contract — names, descriptions, input schemas — and spot suspicious shell, filesystem, or network behavior before deciding whether to install.
+- **Current Workflow & Day-to-Day Progress:** Skim the README, glance at the entry file, and run it. If it misbehaves, uninstall and move on — which means the review is effectively "trust the publisher."
+- **Pain Points & Core Blind Spot:** There is no structured contract to review until the process starts, docstring text is a prompt-injection surface, and `npm install` hooks execute before any manual inspection could happen.
+- **How This Article Resolves It:** Clones the repo without installing, runs the modularized `ast_parser/` (Python, TS/JS, Go, Rust, JVM, .NET, PHP, Ruby, Swift) to extract the tool contract statically, builds the same tree into a passport with `PassportBuilder.build_from_source` (`passport/builder.py`) in `mcp-vulnerabilities`, and reviews a red-flag list — shell tools, filesystem tools, network tools, odd descriptions — before the install decision, using a real `modelcontextprotocol/servers` repo as the lab target.
+- **Concrete Before → After:**
+  - **Before:** `npx -y` executes a stranger's postinstall hook with the developer's full shell environment and credentials.
+  - **After:** A static contract and red-flag report reviewed in minutes, with execution deferred until the repo earns it.
 
 ---
 

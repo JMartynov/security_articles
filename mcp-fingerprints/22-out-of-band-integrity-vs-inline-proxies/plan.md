@@ -2,10 +2,25 @@
 
 - **Article ID:** `#22`
 - **Directory:** `mcp-fingerprints/22-out-of-band-integrity-vs-inline-proxies/`
-- **Target Audience:** Architects
+- **Target Audience:** `P9: Cloud / AI Gateway Infrastructure Engineer` (Secondary: `P1: AI Platform / Agent Engineer`)
 - **Target Length:** 1,800 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P9: Cloud / AI Gateway Infrastructure Engineer` *(Secondary: `P1: AI Platform / Agent Engineer`)*
+- **Kind of People & Stack:** SRE running a shared internal MCP gateway on Kubernetes with an egress proxy, OAuth 2.1 auth at the edge, and a decision to make between inline inspection (`mcp-vuln proxy --sandbox docker --canary-detection`, `docker/mcp-gateway`) and out-of-band fingerprinting for 40 internal teams.
+- **Working Scenario:** The inline proxy was rolled out to enforce tool-call policy, and the first thing it did was break SSE streaming for three agent pipelines — now the gateway is both a policy point and a single point of failure.
+- **Active Task / Goal:** Pick an architecture for the gateway that enforces what must be enforced inline while keeping streaming, latency, and blast radius acceptable.
+- **Current Workflow & Day-to-Day Progress:** Everything was pushed inline because "that's where enforcement lives," so every new agent path gets a proxy rule, every rule adds latency, and each proxy restart pages the on-call SRE.
+- **Pain Points & Core Blind Spot:** Inline inspection sees runtime behavior but pays for it in streaming compatibility and availability; out-of-band hashing sees identity and drift but cannot block a call — the team has never separated those two jobs.
+- **How This Article Resolves It:** Walks through the honest tradeoffs of both models — `--sandbox {docker,subprocess,none}` and `--canary-detection` as the inline levers, hashing and drift checks as the out-of-band layer — then lands on a hybrid design and a decision matrix.
+- **Concrete Before → After:**
+  - **Before:** A universal inline proxy that breaks SSE streaming, adds per-call latency, and takes the gateway down with it.
+  - **After:** Out-of-band integrity checks for identity and drift, plus a narrowly scoped sandboxed inline layer only where blocking is genuinely required.
 
 ---
 
