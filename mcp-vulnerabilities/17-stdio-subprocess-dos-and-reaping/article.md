@@ -1,8 +1,8 @@
 ---
 id: 17
-title: "Zombie Processes and Pipe Deadlocks: Subprocess DoS Vectors in Developer IDEs"
+title: "Stdio Subprocess DoS & Poison-Pill Payloads: Hardening Buffer Ceilings, Pipe Deadlocks, and Orphan Reaping in MCP Runtimes"
 directory: mcp-vulnerabilities/17-zombie-processes-pipe-deadlocks
-audience: "Systems programmers"
+audience: "AI platform / agent engineers"
 target_length: "1,300 words."
 status: Planned
 tools_mentioned:
@@ -11,33 +11,33 @@ tools_mentioned:
 references_verified: 2026-12-08
 ---
 
-# Zombie Processes and Pipe Deadlocks: Subprocess DoS Vectors in Developer IDEs
+# Stdio Subprocess DoS & Poison-Pill Payloads: Hardening Buffer Ceilings, Pipe Deadlocks, and Orphan Reaping in MCP Runtimes
 
-> **TL;DR** — <!-- TODO: 2–3 sentences summarizing the problem, key insight, and actionable takeaway (Buggy or hostile servers can freeze your IDE by flooding stdout or refusing to exit.) -->
+> **TL;DR** — <!-- TODO: 2–3 sentences summarizing the problem, key insight, and actionable takeaway (A hostile stdio server can freeze your IDE with a full pipe, or wedge a shared runner with an oversized frame and a surviving process group. Bound frames, drain stdout, reap the PGID.) -->
 
 ## The Hook
 
-<!-- Seed hook from plan: "My editor froze. `ps` showed 37 orphaned MCP processes." -->
+<!-- Seed hook from plan: "My editor froze. `ps` showed 37 orphaned MCP processes." Then the runner view: one 40 MB frame, one worker that never came back. -->
 
 ## Background
 
-<!-- Brief MCP & security context for Systems programmers -->
+<!-- Brief MCP & security context for AI platform / agent engineers -->
 
-## 1. Pipe buffer mechanics
+## 1. Pipe buffer mechanics and bounded frame ceilings
 
-<!-- TODO: Draft section: Pipe buffer mechanics -->
+<!-- TODO: Draft section: pipe buffer mechanics and bounded frame ceilings -->
 
-## 2. full-pipe deadlocks
+## 2. full-pipe deadlocks and poison-pill oversized frames
 
-<!-- TODO: Draft section: full-pipe deadlocks -->
+<!-- TODO: Draft section: full-pipe deadlocks and poison-pill oversized frames -->
 
-## 3. orphans and zombies
+## 3. orphans, zombies, and process-group (`PGID`) reaping in multi-tenant runners
 
-<!-- TODO: Draft section: orphans and zombies -->
+<!-- TODO: Draft section: orphans, zombies, and PGID reaping -->
 
-## 4. what clients should do
+## 4. what clients and runners should do — `mcp-vuln proxy --sandbox`, `runtime_sandbox.py`
 
-<!-- TODO: Draft section: what clients should do -->
+<!-- TODO: Draft section: client and runner teardown, sandboxed proxy -->
 
 ## 5. what users can do.
 
@@ -48,6 +48,7 @@ references_verified: 2026-12-08
 ```bash
 # TODO: Add reproducible 2-3 command reader lab
 # Tie-in (FIELD): The author hit these hangs while probing thousands of servers for the catalog, which is why the prober has hard limits.
+# Runner-side: mcp-vuln proxy --sandbox and runtime_sandbox.py
 ```
 
 ## How Tools Compare

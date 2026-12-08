@@ -2,7 +2,7 @@
 
 - **Article ID:** `#14`
 - **Directory:** `mcp-vulnerabilities/14-ecosystem-typosquatting/`
-- **Target Audience:** `P8: Open-Source MCP Server Maintainer` (Primary), `P3: Application Security (AppSec) Engineer` (Secondary)
+- **Target Audience:** `P2: Product / Feature Developer` (Primary), `P5: Endpoint / Corporate IT & Fleet Admin` (Secondary)
 - **Target Length:** 1,800 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
@@ -11,16 +11,16 @@
 
 ## Persona & Problem-Fit Card
 
-- **Primary Persona:** `P8: Open-Source MCP Server Maintainer` *(Secondary: `P3: Application Security (AppSec) Engineer`)*
-- **Kind of People & Stack:** OSS maintainer publishing `mcp-server-*` packages on npm/PyPI/crates.io, juggling releases, README install snippets, and enterprise security-review questionnaires from adopting teams.
-- **Working Scenario:** An enterprise user asks whether `mcp-server-postgress` is legit; it is not the maintainer's package, but the name is close enough that an LLM or a hurried developer installs it.
-- **Active Task / Goal:** Ship the next release and give adopting teams evidence that the canonical package is the real one, without slowing their review.
-- **Current Workflow & Day-to-Day Progress:** Manual issue triage and "please use the official name" replies; no systematic enumeration of lookalikes across registries.
-- **Pain Points & Core Blind Spot:** Edit-distance, homoglyph, and scope-confusion names plus AI-hallucinated package names divert users to attacker-controlled servers, and the maintainer has no fast way to find them.
-- **How This Article Resolves It:** Collision-detection methods and catalog evidence, plus `mcp-vuln audit-typosquat --config …` as a maintainer lab, with OpenSSF quarantine output (`"disabled": true` + `"_quarantined_reason"` in `audit/fixer.py`) for flagged entries.
+- **Primary Persona:** `P2: Product / Feature Developer` *(Secondary: `P5: Endpoint / Corporate IT & Fleet Admin`)*
+- **Kind of People & Stack:** Full-stack developers wiring `npx -y` / `uvx` stdio servers into Cursor and Claude Desktop from README snippets, plus the Jamf/Intune admins who turn those servers into an approved allowlist. Configs live in `.cursor/mcp.json` and `claude_desktop_config.json`.
+- **Working Scenario:** A developer installs `mcp-server-postgress`, one keystroke off the canonical package. It is a different owner's code, and it runs locally with the developer's shell environment.
+- **Active Task / Goal:** Ship the sprint's feature with real MCP packages, and give IT a pinned list of approved install targets that stays enforceable.
+- **Current Workflow & Day-to-Day Progress:** Packages are picked by search rank and README copy-paste; the fleet admin keeps an allowlist in a wiki and refreshes it only when someone asks.
+- **Pain Points & Core Blind Spot:** Edit-distance, homoglyph, and scope-confusion names plus AI-hallucinated package names route developers to attacker-controlled servers. Nobody enumerates collisions, so the first signal is an infected workstation.
+- **How This Article Resolves It:** Collision-detection methods and catalog evidence, plus a `mcp-vuln audit-typosquat --config …` lab that checks the servers actually present in a developer's config. Flagged entries carry OpenSSF quarantine output (`"disabled": true` + `"_quarantined_reason"` in `audit/fixer.py`) that IT can pin as a deny entry.
 - **Concrete Before → After:**
-  - **Before:** Typo installs reach users; the maintainer hears about them from bug reports weeks later.
-  - **After:** A repeatable collision scan across npm/PyPI/crates surfaces lookalikes, and a quarantine artifact documents each flagged entry for reviewers.
+  - **Before:** Typo installs land on developer laptops and IT hears about them from a helpdesk ticket weeks later.
+  - **After:** A repeatable collision scan across npm/PyPI/crates surfaces lookalikes, and a quarantine artifact documents each flagged entry for the fleet allowlist.
 
 ---
 
@@ -30,7 +30,9 @@ Lookalike package names across npm, PyPI, and crates, plus AI-hallucinated packa
 
 ## 2. Opening Hook
 
-> "An LLM suggested installing `mcp-server-postgress`. Does that package exist, and who owns it?"
+> "My editor autocompleted `npx -y mcp-server-postgress`. The real package has one less `s`, and the wrong one runs with my AWS keys."
+
+**Then the fleet view:** the admin's allowlist said `mcp-server-postgres`. Nobody checked the spelling.
 
 ## 3. Section-by-Section Outline
 
@@ -42,7 +44,7 @@ Lookalike package names across npm, PyPI, and crates, plus AI-hallucinated packa
 ## 4. Soft Tool Tie-In (DATA + LAB)
 
 - **Format:** `DATA + LAB`
-- **Angle:** Name-collision data from the mcp-fingerprints catalog (`6,860` entries, as of `2026-12-08`); `mcp-vuln audit-typosquat --config …` as the reader lab, with OpenSSF quarantine output surfaced from `audit/fixer.py`.
+- **Angle:** Name-collision data from the mcp-fingerprints catalog (`6,860` entries, as of `2026-12-08`); `mcp-vuln audit-typosquat --config .cursor/mcp.json` as the reader lab, with OpenSSF quarantine output surfaced from `audit/fixer.py` for the IT allowlist.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

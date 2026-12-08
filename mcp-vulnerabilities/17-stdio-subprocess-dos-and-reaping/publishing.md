@@ -5,12 +5,12 @@
 | Field | Value |
 |:---|:---|
 | **Article ID** | `#17` |
-| **Title** | Zombie Processes and Pipe Deadlocks: Subprocess DoS Vectors in Developer IDEs |
+| **Title** | Stdio Subprocess DoS & Poison-Pill Payloads: Hardening Buffer Ceilings, Pipe Deadlocks, and Orphan Reaping in MCP Runtimes |
 | **Folder** | `mcp-vulnerabilities/17-zombie-processes-pipe-deadlocks/` |
 | **Draft File** | [`article.md`](article.md) |
 | **Plan File** | [`plan.md`](plan.md) |
 | **Comparison File** | [`comparison.md`](comparison.md) |
-| **Primary Audience** | Systems programmers |
+| **Primary Audience** | AI platform / agent engineers |
 | **Target Word Count** | 1,300 words. |
 | **Current Status** | `Planned` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
 | **Canonical URL** | `-` |

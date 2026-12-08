@@ -2,7 +2,7 @@
 
 - **Article ID:** `#19`
 - **Directory:** `mcp-vulnerabilities/19-lossless-configuration-injection/`
-- **Target Audience:** `P8: Open-Source MCP Server Maintainer` *(Secondary: `P5: Endpoint / Corporate IT & Fleet Admin`)*
+- **Target Audience:** `P5: Endpoint / Corporate IT & Fleet Admin` *(Secondary: `P1: AI Platform / Agent Engineer`)*
 - **Target Length:** 1,200 words.
 - **Companion Article:** None
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
@@ -11,16 +11,16 @@
 
 ## Persona & Problem-Fit Card
 
-- **Primary Persona:** `P8: Open-Source MCP Server Maintainer` *(Secondary: `P5: Endpoint / Corporate IT & Fleet Admin`)*
-- **Kind of People & Stack:** OSS MCP server authors publishing on npm/PyPI who also ship an `npx -y` "installer" that patches `.cursor/mcp.json` / `claude_desktop_config.json`, plus enterprise users running those configs on Jamf/Intune-managed Macs. Their repo has JSONC fixtures with `// comments`, trailing commas, and pinned `env` keys.
-- **Working Scenario:** A user runs the installer, it round-trips `mcp.json` through `json.dump`, and the `// DO NOT REMOVE: env allowlist` comment plus the inline version pins silently disappear — the user files a support issue against the server.
-- **Active Task / Goal:** Ship the next server release whose installer adds one key to `mcp.json` while leaving every comment, pin, key order, and `env` restriction byte-identical.
-- **Current Workflow & Day-to-Day Progress:** Hand-written JSON snippets in the README, tested by pasting into a clean config; reviewers eyeball the diff on the PR; releases go out with no round-trip test, so regressions are found by users.
-- **Pain Points & Core Blind Spot:** "It parsed fine" is mistaken for "it's unchanged." Comments, inline pins, and `env` allowlists are not data to `json` — they vanish silently, which quietly undoes fleet-level config hardening that IT pushed via MDM.
+- **Primary Persona:** `P5: Endpoint / Corporate IT & Fleet Admin` *(Secondary: `P1: AI Platform / Agent Engineer`)*
+- **Kind of People & Stack:** IT/MDM admins (Jamf, Intune, FleetDM) pushing `claude_desktop_config.json` / `.cursor/mcp.json` baselines to managed Macs and Linux laptops, plus the internal CLI builders who write the patch script that lands those baselines. Fleet fixtures are JSONC with `// comments`, trailing commas, and pinned `env` keys.
+- **Working Scenario:** An admin's MDM baseline carries `// DO NOT REMOVE: env allowlist` and inline version pins. A patch tool round-trips the file through `json.dump`; the comment and the pins vanish, and the workstation is silently back on the permissive default.
+- **Active Task / Goal:** Push the next config baseline that adds one key to `mcp.json` while leaving every comment, pin, key order, and `env` restriction byte-identical across the fleet.
+- **Current Workflow & Day-to-Day Progress:** Baselines are hand-edited and re-uploaded to MDM; the diff is reviewed by eye; there is no round-trip test, so regressions surface as helpdesk tickets from individual laptops.
+- **Pain Points & Core Blind Spot:** "It parsed fine" is mistaken for "it's unchanged." Comments, inline pins, and `env` allowlists are not data to `json` — they vanish silently, which quietly undoes the hardening IT pushed.
 - **How This Article Resolves It:** Teaches node-preserving JSONC patching (comment/trailing-comma aware parse, minimal targeted edit, verbatim re-emit) and shows the before/after diff, with `mcp-fingerprints export-config` presented as one lossless patcher that keeps comments and pins intact.
 - **Concrete Before → After:**
-  - **Before:** Installer rewrites the file via `json.dump`; ~2 support tickets a month about a dropped `env` allowlist; every config PR diff is unreviewable noise.
-  - **After:** Installer diff shows exactly one added key, comment and pins intact; a CI fixture test asserts zero unrelated diff, and the dropped-allowlist ticket class disappears.
+  - **Before:** The patch script rewrites the baseline via `json.dump`; ~2 tickets a month about a dropped `env` allowlist; every config diff is unreviewable noise.
+  - **After:** The patch diff shows exactly one added key, comment and pins intact; a CI fixture test asserts zero unrelated diff, and the dropped-allowlist ticket class disappears.
 
 ---
 
