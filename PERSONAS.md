@@ -42,7 +42,7 @@ Every `plan.md` must include this exact section near the top:
 
 ---
 
-## 3. Master 32-Article Persona Distribution Matrix
+## 3. Master 31-Article Persona Distribution Matrix
 
 | # | Article | Primary | Secondary | Cluster |
 |:---:|:---|:---:|:---:|:---|
@@ -51,30 +51,29 @@ Every `plan.md` must include this exact section near the top:
 | 03 | Tri-Layer Matching | `P6` | `P7` | `mcp-fingerprints/` |
 | 04 | Generic Protocol Probing | `P7` | `P6` | `mcp-fingerprints/` |
 | 05 | Static AST Extraction | `P3` | `P1` | `mcp-fingerprints/` |
-| 06 | Agent Toolchain SBOM | `P10` | `P4` | `mcp-fingerprints/` |
-| 07 | Behavior Hints Extraction | `P1` | `P3` | `mcp-fingerprints/` |
-| 08 | Passive Client Discrimination | `P7` | `P3` | `mcp-fingerprints/` |
-| 09 | Autonomous Passport Generation | `P1` | `P8` | `mcp-fingerprints/` |
+| 06 | Passing EU AI Act & SOC 2 Audits with MCP Passports | `P10` | `P3` | `mcp-fingerprints/` |
+| 07 | Weaponized readOnlyHint: Catching Destructive MCP Tools That Lie | `P3` | `P1` | `mcp-fingerprints/` |
+| 08 | Passive Client Discrimination | `P7` | `P1` | `mcp-fingerprints/` |
+| 09 | Private MCP Governance: Signed Passports in CI | `P1` | `P4` | `mcp-fingerprints/` |
 | 10 | High-Speed Snapshot Analytics | `P6` | `P1` | `mcp-fingerprints/` |
-| 11 | Anatomy of an MCP Rug Pull | `P3` | `P7` | `mcp-vulnerabilities/` |
-| 12 | Subprocess Credential Leaking | `P2` | `P9` | `mcp-vulnerabilities/` |
-| 13 | CI/CD Drift Verification | `P4` | `P3` | `mcp-vulnerabilities/` |
-| 14 | Ecosystem Typosquatting | `P8` | `P3` | `mcp-vulnerabilities/` |
+| 11 | Anatomy of an MCP Rug Pull | `P7` | `P3` | `mcp-vulnerabilities/` |
+| 12 | Subprocess Credential Leaking | `P2` | `P3` | `mcp-vulnerabilities/` |
+| 13 | CI/CD Drift Verification | `P3` | `P4` | `mcp-vulnerabilities/` |
+| 14 | Ecosystem Typosquatting | `P2` | `P5` | `mcp-vulnerabilities/` |
 | 15 | Command Injection & Path Traversal | `P3` | `P8` | `mcp-vulnerabilities/` |
 | 16 | The Confused Deputy Dilemma (OAuth 2.1) | `P9` | `P3` | `mcp-vulnerabilities/` |
-| 17 | Zombie Processes & Pipe Deadlocks | `P1` | `P2` | `mcp-vulnerabilities/` |
-| 18 | Unicode Control Byte Scrubbing | `P3` | `P1` | `mcp-vulnerabilities/` |
-| 19 | Lossless JSONC Config Injection | `P8` | `P5` | `mcp-vulnerabilities/` |
+| 17 | Stdio Subprocess DoS & Poison-Pill Payloads | `P1` | `P9` | `mcp-vulnerabilities/` |
+| 18 | Unicode Control Byte Scrubbing | `P7` | `P3` | `mcp-vulnerabilities/` |
+| 19 | Lossless JSONC Config Injection | `P5` | `P1` | `mcp-vulnerabilities/` |
 | 20 | Zero-Trust Agent Architecture | `P10` | `P9` | `mcp-vulnerabilities/` |
-| 21 | Developer's Guide to MCP Security | `P2` | `P5` | `mcp-fingerprints/` |
+| 21 | Auditing Your Local MCP Footprint in 5 Minutes | `P2` | `P5` | `mcp-fingerprints/` |
 | 22 | Out-of-Band Integrity vs Inline Proxies | `P9` | `P1` | `mcp-fingerprints/` |
 | 23 | Proving an MCP Server Hasn't Been Tampered With | `P3` | `P1` | `mcp-fingerprints/` |
 | 24 | Inspecting Untrusted MCP Repos Without Running Code | `P2` | `P3` | `mcp-fingerprints/` |
-| 25 | Adding an MCP Security Drift Gate to GitHub Actions | `P4` | `P3` | `mcp-vulnerabilities/` |
-| 26 | Practical Guide to CycloneDX & SPDX for MCP | `P4` | `P10` | `mcp-fingerprints/` |
-| 27 | Detecting MCP Rug Pulls Before Your Agent Runs | `P1` | `P3` | `mcp-vulnerabilities/` |
-| 28 | Sandboxing Stdio MCP Servers | `P2` | `P9` | `mcp-vulnerabilities/` |
-| 29 | Stripping C0 Control Bytes in MCP Schemas | `P1` | `P3` | `mcp-vulnerabilities/` |
-| 30 | Hardening JSON-RPC 2.0 & Handshakes | `P8` | `P3` | `mcp-vulnerabilities/` |
-| 31 | Preventing Stdio DoS & Zombie Processes | `P1` | `P9` | `mcp-vulnerabilities/` |
-| 32 | Zero-Trust Tooling in Cursor & Claude (4-Week Rollout) | `P10` | `P5` | `mcp-vulnerabilities/` |
+| 25 | Adding an MCP Security Drift Gate to GitHub Actions | `P4` | `P2` | `mcp-vulnerabilities/` |
+| 26 | Practical Guide to CycloneDX & SPDX for MCP | `P4` | `P1` | `mcp-fingerprints/` |
+| 27 | Detecting MCP Rug Pulls Before Your Agent Runs | `P1` | `P4` | `mcp-vulnerabilities/` |
+| 28 | Sandboxing Stdio MCP Servers | `P5` | `P1` | `mcp-vulnerabilities/` |
+| 29 | Stripping C0 Control Bytes from server/discover Payloads | `P1` | `P9` | `mcp-vulnerabilities/` |
+| 30 | JSON-RPC 2.0 Desync & Downgrade Attacks in Hybrid Clients | `P8` | `P1` | `mcp-vulnerabilities/` |
+| 32 | Zero-Trust Tooling in Cursor & Claude (4-Week Rollout) | `P5` | `P1` | `mcp-vulnerabilities/` |
