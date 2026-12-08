@@ -1,0 +1,121 @@
+---
+name: gemini-chrome-devtools
+description: Interact with Google Gemini (gemini.google.com) via chrome-devtools-mcp on macOS, including attaching PNG screenshots and pasting large prompts without reading big files into LLM context, plus timeouts and prompt-building recommendations.
+---
+
+# Gemini + `chrome-devtools-mcp` Interaction Skill
+
+Use this skill whenever automating **Google Gemini** (`https://gemini.google.com/app/...` or `https://gemini.google.com/notebook/...`) through `chrome-devtools-mcp` on macOS, especially when attaching images or submitting large multi-section prompts (such as Step 8 article reviews).
+
+---
+
+## 1. Core Rule: Zero Big-File Context Bloat
+
+**NEVER** base64-encode images and read them through `read_file` or pass them in `evaluate_script` arguments. It wastes tokens, hits output limits, and is slow.
+
+Instead, transfer both **images** and **large prompts** via the **macOS system clipboard** + **Chrome focus** + **layout-independent `Cmd+V`** (`key code 9`).
+
+### Why Alternative Attachment Methods Fail on `gemini.google.com`
+* **`chrome-devtools-mcp` `upload_file`:** Fails with `not within any of the configured workspace roots` when `chrome-devtools-mcp` is launched via `--autoConnect` with `cwd=/`.
+* **`fetch("http://127.0.0.1:...")` in `evaluate_script`:** Blocked by Gemini's `Content-Security-Policy` (`connect-src`).
+* **`window.open` + `postMessage`:** Blocked by Gemini's `Cross-Origin-Opener-Policy` (severs `window.opener`).
+* **`chrome-devtools-mcp` `press_key` (`Meta+v`):** Synthetic CDP key events do not read the macOS OS clipboard.
+* **`navigator.clipboard.read()`:** Triggers a Chrome permission prompt and stalls `evaluate_script` until the 3-minute MCP timeout (`context deadline exceeded`).
+
+---
+
+## 2. Step-by-Step Workflow (macOS)
+
+### Step 1: Select or Open the Gemini Tab & Verify Model
+1. Call `list_pages` (or `new_page` for a specific notebook URL), then `select_page` on the target `pageId`.
+2. Call `take_snapshot` (`pageId`) and locate:
+   * Prompt textbox `uid` (e.g., `textbox "Введите запрос для Gemini"` or `"Enter a prompt here"`).
+   * Model selector button (ensure `Авто` / `Auto` or your target model is active).
+
+### Step 2: Attach PNG Screenshots via Native Clipboard + `Cmd+V`
+For each PNG file:
+1. Put the PNG onto the macOS clipboard and activate Google Chrome:
+   ```bash
+   osascript \
+     -e 'set the clipboard to (read (POSIX file "/ABS/PATH/TO/image.png") as «class PNGf»)' \
+     -e 'tell application "Google Chrome" to activate'
+   ```
+2. Focus the Gemini prompt textbox via `chrome-devtools-mcp` `click` (`pageId`, `uid` of the textbox) **while Chrome is active**.
+3. Send layout-independent `Cmd+V` (key code `9` = physical `V`, works even on Russian/non-Latin keyboard layouts):
+   ```bash
+   osascript -e 'tell application "System Events" to tell process "Google Chrome" to key code 9 using command down'
+   ```
+4. Verify the attachment count via `evaluate_script` (wait ~1s for upload chip to render):
+   ```javascript
+   () => new Promise(r => setTimeout(() => r({
+     attached: document.querySelectorAll('button[aria-label*="Удалить"], button[aria-label*="Remove"]').length
+   }), 1000))
+   ```
+
+### Step 3: Paste Large Prompts via `pbcopy` + `Cmd+V`
+Do **not** pass huge multi-kilobyte prompts through `fill` (which can truncate or mangle newlines/markdown). Assemble the prompt on disk with Python and pipe directly to `pbcopy`:
+1. Pipe prompt text to `pbcopy` and activate Chrome:
+   ```bash
+   python3 build_prompt.py | pbcopy && osascript -e 'tell application "Google Chrome" to activate'
+   ```
+2. `click` the Gemini textbox `uid` via `chrome-devtools-mcp`.
+3. Paste with `osascript -e 'tell application "System Events" to tell process "Google Chrome" to key code 9 using command down'`.
+4. Verify text length, attachment count, model, and Send button state before submitting:
+   ```javascript
+   () => new Promise(r => setTimeout(() => {
+     const el = document.querySelector('[aria-label="Введите запрос для Gemini"], [aria-label*="Enter a prompt"]');
+     const attached = document.querySelectorAll('button[aria-label*="Удалить"], button[aria-label*="Remove"]').length;
+     const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
+     const mode = document.querySelector('button[aria-label*="Выбор режима"], button[aria-label*="mode"]');
+     r({
+       textLen: el?.innerText?.length || 0,
+       attached,
+       sendDisabled: send?.disabled || send?.getAttribute('aria-disabled'),
+       mode: mode?.innerText?.trim()
+     });
+   }, 1000))
+   ```
+5. Click Send via `evaluate_script`:
+   ```javascript
+   () => {
+     const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
+     if (!send) return { error: "no_send_button" };
+     send.click();
+     return { clicked: true };
+   }
+   ```
+
+---
+
+## 3. Timeouts & Waiting for Gemini Responses
+
+* **MCP Tool Timeout:** `chrome-devtools-mcp` tool calls time out after **3 minutes** (`context deadline exceeded`). Never run `evaluate_script` that blocks indefinitely (e.g., waiting on permission dialogs).
+* **`wait_for` Pitfall:** **Never** use `wait_for` on a string that already exists in your prompt (such as `"VERDICT:"`), because `wait_for` matches the prompt in the DOM and returns immediately!
+* **Recommended Wait Pattern (Non-Polling):**
+  1. Use `schedule` (`DurationSeconds: 25`–`45` for long reviews with image attachments) and end your turn cleanly instead of polling in a loop.
+  2. When woken up, run one `evaluate_script` to check generation status and extract the last response:
+     ```javascript
+     () => {
+       const stopBtn = document.querySelector('button[aria-label*="Остановить"], button[aria-label*="Stop"]');
+       const msgs = [...document.querySelectorAll('message-content, model-response, .model-response-text, .markdown')];
+       const last = msgs[msgs.length - 1];
+       return {
+         isGenerating: !!stopBtn,
+         msgCount: msgs.length,
+         lastText: last?.innerText || ""
+       };
+     }
+     ```
+  3. If `isGenerating` is still `true`, `schedule` another `20`–`30` seconds and wait.
+
+---
+
+## 4. Recommendations for Building Review Prompts
+
+1. **State Iteration & Delta Upfront:** Open with the exact iteration (e.g., `Iteration 2 of max 3`) and a bullet list of concrete changes made since the previous iteration so Gemini does not re-flag resolved items.
+2. **Enforce Triage Tags:** Require Gemini to classify every finding so downstream agents can route fixes deterministically:
+   * `[GEMINI_FIXABLE]` — prose, clarity, formatting, or persona alignment edits.
+   * `[APP_STEP_BACK -> Step 2|3|5]` — factual, lab, or screenshot mismatches requiring pipeline re-runs.
+3. **Require a Machine-Parseable Verdict Line:** Ask for a standalone final line (`VERDICT: APPROVED` or `VERDICT: CHANGES_REQUIRED`).
+4. **List Attached Images Explicitly:** Include exact filenames and pixel dimensions (e.g., `img/scan-configs.png (1055x272)`) in a dedicated `## Attached Screenshots` section so Gemini cross-checks the visual attachments against the prose.
+5. **Separate Context Blocks Clearly:** Use `---` horizontal rules between `plan.md`, `technical_background.md`, `scenario_report.md`, and `article.md` so long prompts remain easy for the model to parse.
