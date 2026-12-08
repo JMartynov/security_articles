@@ -42,3 +42,21 @@
 - [x] PoCs are harmless; scanning is scoped to owned systems
 - [x] Counts carry an "as of YYYY-MM-DD" qualifier
 - [x] Disclosure footer present at the bottom of [`article.md`](article.md)
+
+---
+
+## 4. Final Gemini Review (Iteration 1 — VERDICT: APPROVED)
+
+| Field | Value |
+|:---|:---|
+| **Review Date** | 2026-12-08 |
+| **Verdict** | `VERDICT: APPROVED` |
+| **Iteration** | 1 of max 3 |
+
+### Non-Blocking Notes
+
+1. **[PROSE]** Tighten long sentences in Sections 3 & 5 and refine the `## The Hook` heading.
+2. **[PROSE]** Trim internal symbol `load_user_config()` in Section 3, bullet 2.
+3. **[LAB/SCREENSHOT]** Visual check of rendered PNGs: `img/scan-configs.png` (1055x272) is crisp and legible, while `img/mcp-vuln-audit.png` (1055x560) clips/hides text after the `⚠️` emoji on the `[VULNERABLE - CRITICAL] [Cursor] filesystem` line (consider re-capturing with `NO_COLOR=1` or stripping the variation selector if needed before publishing).
+4. **[TECH_BG]** Optionally include the exact `vulnerabilities.json.gz` curl fetch step in Section 4 and mention `uvx`/`pipx` for PEP 668 hosts in Section 6.
+5. **[TECH_BG]** All version numbers, counts, advisories, and safety rules verified.
