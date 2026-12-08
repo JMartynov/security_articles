@@ -21,14 +21,14 @@ The safety-workflow companion to #05: "read before you `npx`".
 
 1. Risks of install scripts
 2. clone without installing
-3. extract the tool contract
+3. extract the tool contract (`ast_parser/`: Python, TS/JS, Go, Rust, JVM, .NET, PHP, Ruby, Swift; then `PassportBuilder.build_from_source` in `mcp-vulnerabilities`)
 4. red flags (shell, fs, net tools; odd descriptions)
 5. only then decide whether to install.
 
 ## 4. Soft Tool Tie-In (LAB)
 
 - **Format:** `LAB`
-- **Angle:** Run the AST extraction on a real repo from modelcontextprotocol/servers.
+- **Angle:** Run the AST extraction on a real repo from modelcontextprotocol/servers. The modularized `ast_parser/` now covers 9+ languages/frameworks — Python, TypeScript/JS, Go, Rust, JVM, .NET, PHP, Ruby and Swift — and `PassportBuilder.build_from_source` (`passport/builder.py`) in `mcp-vulnerabilities` turns the same tree into a passport.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

@@ -50,8 +50,16 @@ references_verified: 2026-12-08
 ## Try It Yourself
 
 ```bash
-# TODO: Add reproducible 2-3 command reader lab
-# Tie-in (LAB): `mcp-fingerprints interactive` for the inventory, `mcp-vuln audit --all-clients` for the vulnerability check. Present both as "the free tools I use".
+# 1) Inventory what your agent can actually call
+mcp-fingerprints interactive          # servers configured across your clients
+./demo.sh                             # sandboxed, interactive walkthrough of the CLI
+
+# 2) Check those servers against known advisories (as of 2026-12-08: ~973 OSV
+#    advisories covering 6,666 passports)
+mcp-vuln audit --all-clients
+
+# Prefer a UI over flags? The mcp-vuln TUI cockpit (audit/tui.py) renders the
+# same real OSV advisories interactively.
 ```
 
 ## How Tools Compare

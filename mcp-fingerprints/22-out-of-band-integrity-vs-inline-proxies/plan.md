@@ -19,7 +19,7 @@ An honest look at the tradeoffs. Proxies and out-of-band checks catch different 
 
 ## 3. Section-by-Section Outline
 
-1. Inline proxy pros and cons (latency, streaming, single point of failure)
+1. Inline proxy pros and cons (latency, streaming, single point of failure; the inline levers are `--sandbox {docker,subprocess,none}` and `--canary-detection`)
 2. out-of-band pros and cons (no runtime enforcement)
 3. a hybrid design
 4. decision matrix.
@@ -27,7 +27,7 @@ An honest look at the tradeoffs. Proxies and out-of-band checks catch different 
 ## 4. Soft Tool Tie-In (COMPARE)
 
 - **Format:** `COMPARE`
-- **Angle:** mcp-fingerprints is out-of-band; `mcp-vuln proxy` is inline; docker/mcp-gateway is the mature inline/isolation reference. Use [COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation).
+- **Angle:** mcp-fingerprints is out-of-band; `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection` is the inline option (sandboxed proxy plus canary tripwires); docker/mcp-gateway is the mature inline/isolation reference. Use [COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation).
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

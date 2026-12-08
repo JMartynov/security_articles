@@ -46,8 +46,16 @@ references_verified: 2026-12-08
 ## Try It Yourself
 
 ```bash
-# TODO: Add reproducible 2-3 command reader lab
-# Tie-in (LAB): `mcp-fingerprints export-sbom --all --format cyclonedx` combined with the `mcp-vulnerabilities` OSV feed.
+# 1) Export an SBOM for every configured server
+mcp-fingerprints export-sbom --all --format cyclonedx > mcp-sbom.cdx.json
+
+# 2) Provenance travels with the document: passports carry commit_sha and an
+#    optional sigstore attestation, and component PURLs are normalized by
+#    normalize_purl() so they match advisory ecosystems.
+
+# 3) Enrich against OSV; provenance.py validates advisory aliases/related
+#    cross-references before sync.
+mcp-vuln audit --all-clients
 ```
 
 ## How Tools Compare

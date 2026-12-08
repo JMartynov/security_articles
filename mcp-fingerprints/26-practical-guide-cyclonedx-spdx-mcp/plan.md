@@ -28,7 +28,7 @@ The hands-on companion to #06: generate, validate, and match against advisories.
 ## 4. Soft Tool Tie-In (LAB)
 
 - **Format:** `LAB`
-- **Angle:** `mcp-fingerprints export-sbom --all --format cyclonedx` combined with the `mcp-vulnerabilities` OSV feed.
+- **Angle:** `mcp-fingerprints export-sbom --all --format cyclonedx` combined with the `mcp-vulnerabilities` OSV feed. Passports now carry provenance — `commit_sha` and optional `sigstore` attestation fields — with component PURLs normalized by `normalize_purl()`, and `provenance.py` cross-validates `aliases`/`related` links before sync.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

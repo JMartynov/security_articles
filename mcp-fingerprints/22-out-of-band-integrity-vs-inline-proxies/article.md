@@ -42,8 +42,13 @@ references_verified: 2026-12-08
 ## Try It Yourself
 
 ```bash
-# TODO: Add reproducible 2-3 command reader lab
-# Tie-in (COMPARE): mcp-fingerprints is out-of-band; `mcp-vuln proxy` is inline; docker/mcp-gateway is the mature inline/isolation reference. Use [COMPARISONS.md §5](COMPARISONS.md#5-runtime-protection--isolation).
+# Out-of-band: fingerprint first — nothing stays in the request path afterwards
+mcp-fingerprints detect --format json
+
+# Inline: sandboxed proxy with canary tripwires in front of the server
+mcp-vuln proxy --sandbox docker --canary-detection -- <server-cmd>
+
+# Reference point for mature inline isolation: docker/mcp-gateway (see table below)
 ```
 
 ## How Tools Compare

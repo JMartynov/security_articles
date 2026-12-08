@@ -29,7 +29,7 @@ A friendly entry point to the series: a 5-minute workstation checkup for everyda
 ## 4. Soft Tool Tie-In (LAB)
 
 - **Format:** `LAB`
-- **Angle:** `mcp-fingerprints interactive` for the inventory, `mcp-vuln audit --all-clients` for the vulnerability check. Present both as "the free tools I use".
+- **Angle:** `mcp-fingerprints interactive` for the inventory, `mcp-vuln audit --all-clients` for the vulnerability check, and `demo.sh` for a sandboxed, interactive walkthrough. The `mcp-vuln` TUI cockpit (`audit/tui.py`) renders the real OSV feed, so "what can this server do, and is it already known-bad?" gets answered against ~973 OSV advisories and 6,666 passports (as of 2026-12-08). Present both as "the free tools I use".
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

@@ -46,8 +46,15 @@ references_verified: 2026-12-08
 ## Try It Yourself
 
 ```bash
-# TODO: Add reproducible 2-3 command reader lab
-# Tie-in (LAB): Run the AST extraction on a real repo from modelcontextprotocol/servers.
+# 1) Clone without installing or running anything
+git clone --depth 1 https://github.com/modelcontextprotocol/servers /tmp/mcp-servers
+
+# 2) Static extraction. ast_parser/ covers Python, TS/JS, Go, Rust, JVM, .NET,
+#    PHP, Ruby and Swift; the tool contract is read from source, nothing executes.
+mcp-fingerprints detect --format text
+
+# 3) PassportBuilder.build_from_source (passport/builder.py) builds the passport
+#    from that tree in mcp-vulnerabilities, before you ever run the server.
 ```
 
 ## How Tools Compare
