@@ -60,3 +60,19 @@
 3. **[LAB/SCREENSHOT]** Visual check of rendered PNGs: `img/scan-configs.png` (1055x272) is crisp and legible, while `img/mcp-vuln-audit.png` (1055x560) clips/hides text after the `⚠️` emoji on the `[VULNERABLE - CRITICAL] [Cursor] filesystem` line (consider re-capturing with `NO_COLOR=1` or stripping the variation selector if needed before publishing).
 4. **[TECH_BG]** Optionally include the exact `vulnerabilities.json.gz` curl fetch step in Section 4 and mention `uvx`/`pipx` for PEP 668 hosts in Section 6.
 5. **[TECH_BG]** All version numbers, counts, advisories, and safety rules verified.
+
+---
+
+## 5. Final Gemini Review (Iteration 2 — VERDICT: APPROVED)
+
+| Field | Value |
+|:---|:---|
+| **Review Date** | 2026-12-08 |
+| **Verdict** | `VERDICT: APPROVED` |
+| **Iteration** | 2 of max 3 |
+| **Attachments Verified** | `img/scan-configs.png` (`1055x272`), `img/mcp-vuln-audit.png` (`1055x560`) |
+
+### Non-Blocking Notes (Applied)
+
+1. **[GEMINI_FIXABLE]** Capitalized `Cursor` in Section 3 (`Avoiding the $HOME Double-Count`); CLI status/package/redaction tokens (`env`, `jq`, `AKIA...`, `ghp_...`, `***REDACTED***`, `mcp-server-sqlite`, `2025.4.25`) verified in backticks.
+2. **[GEMINI_FIXABLE]** `img/mcp-vuln-audit.png` (`1055x560`) clearly shows the header (`6 servers scanned across 5 clients`), all 5 client configs, first 5 inspected servers, and `SUMMARY: 6 vulnerability findings (CRITICAL/HIGH issues detected!).`; `sqlite-mcp@2025.4.25 [fingerprinted: passport]` sits below the viewport crop (verified in `scenario_report.md` §4.13) and is valid as-is.

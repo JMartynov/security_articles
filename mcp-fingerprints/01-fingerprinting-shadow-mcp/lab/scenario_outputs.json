@@ -1,0 +1,302 @@
+{
+  "scenario": "art01-shadow-mcp",
+  "spec": {
+    "name": "art01-shadow-mcp",
+    "arch": "aarch64",
+    "vm_type": "vz",
+    "ephemeral": true,
+    "mounts": [],
+    "stage_dir": "/Users/ivan/.gemini/antigravity/scratch/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/lab/artifacts"
+  },
+  "venv": "/tmp/mcp_venv",
+  "environment": {
+    "uname": "Linux lima-art01-shadow-mcp 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "python_version": "Python 3.12.3",
+    "pip_show": "Name: mcp-fingerprints\nVersion: 1.4.33\nSummary: Open-Source MCP Server Passport & Tool Signature Knowledge Base\nHome-page: https://jmartynov.github.io/mcp-fingerprints/\nAuthor: MCP Fingerprints Contributors\nAuthor-email: \nLicense: MIT\nLocation: /tmp/mcp_venv/lib/python3.12/site-packages\nRequires: packaging, pyyaml, tenacity\nRequired-by: mcp-vulnerabilities\n---\nName: mcp-vulnerabilities\nVersion: 1.7.76\nSummary: Open-Source OSV-Compliant Model Context Protocol (MCP) Vulnerability Advisory Database\nHome-page: \nAuthor: \nAuthor-email: \nLicense: \nLocation: /tmp/mcp_venv/lib/python3.12/site-packages\nRequires: aiohttp, mcp-fingerprints, packaging, pyyaml, rich\nRequired-by: \n"
+  },
+  "commands": [
+    {
+      "label": "apt-install-python3-venv",
+      "command": "sudo DEBIAN_FRONTEND=noninteractive apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv",
+      "returncode": 0,
+      "stdout": "Hit:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease\nGet:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]\nGet:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]\nGet:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]\nGet:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [15.3 MB]\nGet:6 http://ports.ubuntu.com/ubuntu-ports noble/universe Translation-en [5982 kB]\nGet:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Components [3573 kB]\nGet:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 c-n-f Metadata [295 kB]\nGet:9 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [223 kB]\nGet:10 http://ports.ubuntu.com/ubuntu-ports noble/multiverse Translation-en [118 kB]\nGet:11 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Components [31.6 kB]\nGet:12 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 c-n-f Metadata [7152 B]\nGet:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1620 kB]\nGet:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/main Translation-en [329 kB]\nGet:15 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Components [178 kB]\nGet:16 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [1823 kB]\nGet:17 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe Translation-en [363 kB]\nGet:18 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Components [388 kB]\nGet:19 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 c-n-f Metadata [33.5 kB]\nGet:20 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3111 kB]\nGet:21 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted Translation-en [471 kB]\nGet:22 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [95.0 kB]\nGet:23 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse Translation-en [14.9 kB]\nGet:24 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Components [212 B]\nGet:25 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 c-n-f Metadata [472 B]\nGet:26 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [40.7 kB]\nGet:27 http://ports.ubuntu.com/ubuntu-ports noble-backports/main Translation-en [9172 B]\nGet:28 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Components [3572 B]\nGet:29 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 c-n-f Metadata [372 B]\nGet:30 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [31.3 kB]\nGet:31 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe Translation-en [18.6 kB]\nGet:32 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Components [12.6 kB]\nGet:33 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 c-n-f Metadata [1592 B]\nGet:34 http://ports.ubuntu.com/ubuntu-ports noble-backports/restricted arm64 Components [212 B]\nGet:35 http://ports.ubuntu.com/ubuntu-ports noble-backports/restricted arm64 c-n-f Metadata [116 B]\nGet:36 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [748 B]\nGet:37 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse Translation-en [340 B]\nGet:38 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Components [212 B]\nGet:39 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 c-n-f Metadata [116 B]\nGet:40 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1385 kB]\nGet:41 http://ports.ubuntu.com/ubuntu-ports noble-security/main Translation-en [257 kB]\nGet:42 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Components [43.3 kB]\nGet:43 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1384 kB]\nGet:44 http://ports.ubuntu.com/ubuntu-ports noble-security/universe Translation-en [273 kB]\nGet:45 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Components [76.8 kB]\nGet:46 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 c-n-f Metadata [23.7 kB]\nGet:47 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3001 kB]\nGet:48 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted Translation-en [451 kB]\nGet:49 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [99.6 kB]\nGet:50 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse Translation-en [13.5 kB]\nGet:51 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Components [208 B]\nGet:52 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 c-n-f Metadata [456 B]\nFetched 41.5 MB in 27s (1519 kB/s)\nReading package lists...\nReading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  libexpat1 libpython3.12-minimal libpython3.12-stdlib libpython3.12t64\n  python3-pip-whl python3-setuptools-whl python3.12 python3.12-minimal\n  python3.12-venv\nSuggested packages:\n  python3.12-doc binutils binfmt-support\nThe following NEW packages will be installed:\n  python3-pip-whl python3-setuptools-whl python3-venv python3.12-venv\nThe following packages will be upgraded:\n  libexpat1 libpython3.12-minimal libpython3.12-stdlib libpython3.12t64\n  python3.12 python3.12-minimal\n6 upgraded, 4 newly installed, 0 to remove and 111 not upgraded.\nNeed to get 10.6 MB of archives.\nAfter this operation, 2790 kB of additional disk space will be used.\nGet:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libexpat1 arm64 2.6.1-2ubuntu0.9 [94.4 kB]\nGet:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12t64 arm64 3.12.3-1ubuntu0.18 [2284 kB]\nGet:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12 arm64 3.12.3-1ubuntu0.18 [651 kB]\nGet:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-stdlib arm64 3.12.3-1ubuntu0.18 [2039 kB]\nGet:5 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12-minimal arm64 3.12.3-1ubuntu0.18 [2235 kB]\nGet:6 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-minimal arm64 3.12.3-1ubuntu0.18 [836 kB]\nGet:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 python3-pip-whl all 24.0+dfsg-1ubuntu1.3 [1707 kB]\nGet:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 python3-setuptools-whl all 68.1.2-2ubuntu1.2 [716 kB]\nGet:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 python3.12-venv arm64 3.12.3-1ubuntu0.18 [5682 B]\nGet:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 python3-venv arm64 3.12.3-0ubuntu2.1 [1032 B]\nFetched 10.6 MB in 1s (10.3 MB/s)\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 77748 files and directories currently installed.)\r\nPreparing to unpack .../0-libexpat1_2.6.1-2ubuntu0.9_arm64.deb ...\r\nUnpacking libexpat1:arm64 (2.6.1-2ubuntu0.9) over (2.6.1-2ubuntu0.6) ...\r\nPreparing to unpack .../1-libpython3.12t64_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking libpython3.12t64:arm64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...\r\nPreparing to unpack .../2-python3.12_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking python3.12 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...\r\nPreparing to unpack .../3-libpython3.12-stdlib_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking libpython3.12-stdlib:arm64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...\r\nPreparing to unpack .../4-python3.12-minimal_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking python3.12-minimal (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...\r\nPreparing to unpack .../5-libpython3.12-minimal_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking libpython3.12-minimal:arm64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...\r\nSelecting previously unselected package python3-pip-whl.\r\nPreparing to unpack .../6-python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb ...\r\nUnpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...\r\nSelecting previously unselected package python3-setuptools-whl.\r\nPreparing to unpack .../7-python3-setuptools-whl_68.1.2-2ubuntu1.2_all.deb ...\r\nUnpacking python3-setuptools-whl (68.1.2-2ubuntu1.2) ...\r\nSelecting previously unselected package python3.12-venv.\r\nPreparing to unpack .../8-python3.12-venv_3.12.3-1ubuntu0.18_arm64.deb ...\r\nUnpacking python3.12-venv (3.12.3-1ubuntu0.18) ...\r\nSelecting previously unselected package python3-venv.\r\nPreparing to unpack .../9-python3-venv_3.12.3-0ubuntu2.1_arm64.deb ...\r\nUnpacking python3-venv (3.12.3-0ubuntu2.1) ...\r\nSetting up libexpat1:arm64 (2.6.1-2ubuntu0.9) ...\r\nSetting up python3-setuptools-whl (68.1.2-2ubuntu1.2) ...\r\nSetting up python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...\r\nSetting up libpython3.12-minimal:arm64 (3.12.3-1ubuntu0.18) ...\r\nSetting up python3.12-minimal (3.12.3-1ubuntu0.18) ...\r\nSetting up libpython3.12-stdlib:arm64 (3.12.3-1ubuntu0.18) ...\r\nSetting up python3.12 (3.12.3-1ubuntu0.18) ...\r\nSetting up libpython3.12t64:arm64 (3.12.3-1ubuntu0.18) ...\r\nSetting up python3.12-venv (3.12.3-1ubuntu0.18) ...\r\nSetting up python3-venv (3.12.3-0ubuntu2.1) ...\r\nProcessing triggers for systemd (255.4-1ubuntu8.18) ...\r\nProcessing triggers for man-db (2.12.0-4build2) ...\r\nProcessing triggers for libc-bin (2.39-0ubuntu8.9) ...\r\n",
+      "stderr": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n systemctl restart polkit.service\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart unattended-upgrades.service\n\nNo containers need to be restarted.\n\nNo user sessions are running outdated binaries.\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n"
+    },
+    {
+      "label": "create-venv-and-upgrade-pip",
+      "command": "python3 -m venv /tmp/mcp_venv && /tmp/mcp_venv/bin/pip install --upgrade pip",
+      "returncode": 0,
+      "stdout": "Requirement already satisfied: pip in /tmp/mcp_venv/lib/python3.12/site-packages (24.0)\nCollecting pip\n  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)\nDownloading pip-26.3-py3-none-any.whl (2.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.0/2.0 MB 3.1 MB/s eta 0:00:00\nInstalling collected packages: pip\n  Attempting uninstall: pip\n    Found existing installation: pip 24.0\n    Uninstalling pip-24.0:\n      Successfully uninstalled pip-24.0\nSuccessfully installed pip-26.3\n",
+      "stderr": ""
+    },
+    {
+      "label": "pip-install-mcp-packages",
+      "command": "/tmp/mcp_venv/bin/pip install --no-input mcp-fingerprints mcp-vulnerabilities",
+      "returncode": 0,
+      "stdout": "Collecting mcp-fingerprints\n  Downloading mcp_fingerprints-1.4.33-py3-none-any.whl.metadata (63 kB)\nCollecting mcp-vulnerabilities\n  Downloading mcp_vulnerabilities-1.7.76-py3-none-any.whl.metadata (38 kB)\nCollecting packaging>=24.0 (from mcp-fingerprints)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pyyaml>=6.0.3 (from mcp-fingerprints)\n  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)\nCollecting tenacity>=8.2.0 (from mcp-fingerprints)\n  Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)\nCollecting rich>=13.0.0 (from mcp-vulnerabilities)\n  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)\nCollecting aiohttp>=3.9.0 (from mcp-vulnerabilities)\n  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)\nCollecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)\nCollecting aiosignal>=1.4.0 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)\nCollecting attrs>=17.3.0 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)\nCollecting frozenlist>=1.1.1 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading frozenlist-1.8.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (20 kB)\nCollecting multidict<8.0,>=4.5 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.1 kB)\nCollecting propcache>=0.2.0 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (25 kB)\nCollecting typing_extensions>=4.4 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting yarl<2.0,>=1.25.1 (from aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (111 kB)\nCollecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp>=3.9.0->mcp-vulnerabilities)\n  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)\nCollecting markdown-it-py>=2.2.0 (from rich>=13.0.0->mcp-vulnerabilities)\n  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)\nCollecting pygments<3.0.0,>=2.13.0 (from rich>=13.0.0->mcp-vulnerabilities)\n  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)\nCollecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.0.0->mcp-vulnerabilities)\n  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)\nDownloading mcp_fingerprints-1.4.33-py3-none-any.whl (198 kB)\nDownloading mcp_vulnerabilities-1.7.76-py3-none-any.whl (313 kB)\nDownloading aiohttp-3.14.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.9/1.9 MB 7.6 MB/s  0:00:00\nDownloading multidict-7.2.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (506 kB)\nDownloading yarl-1.25.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (115 kB)\nDownloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)\nDownloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)\nDownloading attrs-26.1.0-py3-none-any.whl (67 kB)\nDownloading frozenlist-1.8.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (243 kB)\nDownloading idna-3.21-py3-none-any.whl (69 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading propcache-0.5.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (251 kB)\nDownloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (814 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 814.7/814.7 kB 11.7 MB/s  0:00:00\nDownloading rich-15.0.0-py3-none-any.whl (310 kB)\nDownloading pygments-2.21.0-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 11.9 MB/s  0:00:00\nDownloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)\nDownloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)\nDownloading tenacity-9.2.1-py3-none-any.whl (32 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nInstalling collected packages: typing_extensions, tenacity, pyyaml, pygments, propcache, packaging, multidict, mdurl, idna, frozenlist, attrs, aiohappyeyeballs, yarl, mcp-fingerprints, markdown-it-py, aiosignal, rich, aiohttp, mcp-vulnerabilities\n\nSuccessfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 frozenlist-1.8.0 idna-3.21 markdown-it-py-4.3.0 mcp-fingerprints-1.4.33 mcp-vulnerabilities-1.7.76 mdurl-0.1.2 multidict-7.2.1 packaging-26.4 propcache-0.5.4 pygments-2.21.0 pyyaml-6.0.4 rich-15.0.0 tenacity-9.2.1 typing_extensions-4.16.0 yarl-1.25.1\n",
+      "stderr": ""
+    },
+    {
+      "label": "pip-show",
+      "command": "/tmp/mcp_venv/bin/pip show mcp-fingerprints mcp-vulnerabilities",
+      "returncode": 0,
+      "stdout": "Name: mcp-fingerprints\nVersion: 1.4.33\nSummary: Open-Source MCP Server Passport & Tool Signature Knowledge Base\nHome-page: https://jmartynov.github.io/mcp-fingerprints/\nAuthor: MCP Fingerprints Contributors\nAuthor-email: \nLicense: MIT\nLocation: /tmp/mcp_venv/lib/python3.12/site-packages\nRequires: packaging, pyyaml, tenacity\nRequired-by: mcp-vulnerabilities\n---\nName: mcp-vulnerabilities\nVersion: 1.7.76\nSummary: Open-Source OSV-Compliant Model Context Protocol (MCP) Vulnerability Advisory Database\nHome-page: \nAuthor: \nAuthor-email: \nLicense: \nLocation: /tmp/mcp_venv/lib/python3.12/site-packages\nRequires: aiohttp, mcp-fingerprints, packaging, pyyaml, rich\nRequired-by: \n",
+      "stderr": ""
+    },
+    {
+      "label": "write-mock-mcp-configs",
+      "command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nhome = Path.home()\n\n\ndef write_json(path, data):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(json.dumps(data, indent=2) + \"\\n\", encoding=\"utf-8\")\n\n\nwrite_json(\n    home / \".cursor\" / \"mcp.json\",\n    {\n        \"mcpServers\": {\n            \"filesystem\": {\n                \"command\": \"npx\",\n                \"args\": [\n                    \"-y\",\n                    \"@modelcontextprotocol/server-filesystem@0.6.2\",\n                    \"/tmp\",\n                ],\n            },\n            \"github\": {\n                \"command\": \"npx\",\n                \"args\": [\n                    \"-y\",\n                    \"@modelcontextprotocol/server-github@2025.4.8\",\n                ],\n                \"env\": {\n                    \"GITHUB_PERSONAL_ACCESS_TOKEN\": (\n                        \"ghp_EXAMPLE000000000000000000000000000\"\n                    )\n                },\n            },\n        }\n    },\n)\n\nwrite_json(\n    home / \".config\" / \"Claude\" / \"claude_desktop_config.json\",\n    {\n        \"mcpServers\": {\n            \"fetch\": {\n                \"command\": \"uvx\",\n                \"args\": [\"mcp-server-fetch@2025.1.17\"],\n            }\n        }\n    },\n)\n\nwrite_json(\n    home / \".claude.json\",\n    {\n        \"mcpServers\": {\n            \"aws-docs\": {\n                \"command\": \"npx\",\n                \"args\": [\"-y\", \"@aws/mcp-server-example@1.0.0\"],\n                \"env\": {\"AWS_ACCESS_KEY_ID\": \"AKIAEXAMPLE0000000000\"},\n            }\n        },\n        \"projects\": {\n            \"/tmp/demo-repo\": {\n                \"mcpServers\": {\n                    \"git\": {\n                        \"command\": \"uvx\",\n                        \"args\": [\"mcp-server-git@2025.1.14\"],\n                    }\n                }\n            }\n        },\n    },\n)\n\nwrite_json(\n    home / \".codeium\" / \"windsurf\" / \"mcp_config.json\",\n    {\n        \"mcpServers\": {\n            \"postgres\": {\n                \"command\": \"npx\",\n                \"args\": [\n                    \"-y\",\n                    \"@modelcontextprotocol/server-postgres@0.6.2\",\n                ],\n                \"env\": {\n                    \"POSTGRES_URL\": (\n                        \"postgresql://demo:EXAMPLEPASS@localhost:5432/app\"\n                    )\n                },\n            }\n        }\n    },\n)\n\nwrite_json(\n    home / \".config\" / \"zed\" / \"settings.json\",\n    {\n        \"context_servers\": {\n            \"sqlite-mcp\": {\n                \"command\": {\n                    \"path\": \"uvx\",\n                    \"args\": [\n                        \"mcp-server-sqlite\",\n                        \"--db-path\",\n                        \"/tmp/demo.db\",\n                    ],\n                    \"env\": {},\n                }\n            }\n        }\n    },\n)\n\nwrite_json(\n    home / \".mycorp-ai\" / \"mcp.json\",\n    {\n        \"mcpServers\": {\n            \"corp-jira\": {\n                \"command\": \"npx\",\n                \"args\": [\"-y\", \"@mycorp/jira-mcp@1.2.0\"],\n                \"env\": {\"JIRA_API_TOKEN\": \"JIRA_TOKEN_EXAMPLE_0000\"},\n            }\n        }\n    },\n)\n\n(home / \".mcp_fingerprints.toml\").write_text(\n    \"[mcp_fingerprints]\\n\"\n    'clients = [\"Claude\", \"Cursor\", \"Zed\"]\\n'\n    \"semantic_search = false\\n\"\n    'default_dir = \"data/fingerprints\"\\n'\n    \"concurrency = 8\\n\",\n    encoding=\"utf-8\",\n)\n\nwrite_json(\n    Path(\"/tmp/custom_clients.json\"),\n    {\"mycorp-ai\": {\"paths\": [\"~/.mycorp-ai/mcp.json\"]}},\n)\nPY\n",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-version",
+      "command": "/tmp/mcp_venv/bin/mcp-fingerprints --version",
+      "returncode": 0,
+      "stdout": "mcp-fingerprints 1.4.33\n",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-scan-global",
+      "command": "/tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --scan-global",
+      "returncode": 0,
+      "stdout": "Server Name          | Config Source                            | Command              | Status\n----------------------------------------------------------------------------------------------------\naws-docs             | /home/ivan.guest/.claude.json            | npx                  | N/A\n/tmp/demo-repo:git   | /home/ivan.guest/.claude.json            | uvx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\npostgres             | /home/ivan.guest/.codeium/windsurf/mcp_c | npx                  | N/A\nsqlite-mcp           | /home/ivan.guest/.config/zed/settings.js | uvx                  | N/A\n",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-save-baseline",
+      "command": "/tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --save-baseline /tmp/baseline.json",
+      "returncode": 0,
+      "stdout": "Saved snapshot to /tmp/baseline.json\nServer Name          | Config Source                            | Command              | Status\n----------------------------------------------------------------------------------------------------\naws-docs             | /home/ivan.guest/.claude.json            | npx                  | N/A\n/tmp/demo-repo:git   | /home/ivan.guest/.claude.json            | uvx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\npostgres             | /home/ivan.guest/.codeium/windsurf/mcp_c | npx                  | N/A\nsqlite-mcp           | /home/ivan.guest/.config/zed/settings.js | uvx                  | N/A\n",
+      "stderr": ""
+    },
+    {
+      "label": "read-baseline",
+      "command": "cat /tmp/baseline.json",
+      "returncode": 0,
+      "stdout": "{\n  \"snapshot_version\": \"1.0.0\",\n  \"timestamp\": \"2026-12-08T19:12:10.269295\",\n  \"host_identifier\": \"local\",\n  \"servers\": [\n    {\n      \"server_name\": \"aws-docs\",\n      \"client_name\": \".claude.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@aws/mcp-server-example@1.0.0\"\n      ],\n      \"env\": {\n        \"AWS_ACCESS_KEY_ID\": \"AKIAEXAMPLE0000000000\"\n      },\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"/tmp/demo-repo:git\",\n      \"client_name\": \".claude.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"uvx\",\n      \"args\": [\n        \"mcp-server-git@2025.1.14\"\n      ],\n      \"env\": {},\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"filesystem\",\n      \"client_name\": \"mcp.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem@0.6.2\",\n        \"/tmp\"\n      ],\n      \"env\": {},\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"github\",\n      \"client_name\": \"mcp.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-github@2025.4.8\"\n      ],\n      \"env\": {\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"ghp_EXAMPLE000000000000000000000000000\"\n      },\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"filesystem\",\n      \"client_name\": \"mcp.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem@0.6.2\",\n        \"/tmp\"\n      ],\n      \"env\": {},\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"github\",\n      \"client_name\": \"mcp.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-github@2025.4.8\"\n      ],\n      \"env\": {\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"ghp_EXAMPLE000000000000000000000000000\"\n      },\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"postgres\",\n      \"client_name\": \"mcp_config.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-postgres@0.6.2\"\n      ],\n      \"env\": {\n        \"POSTGRES_URL\": \"postgresql://demo:EXAMPLEPASS@localhost:5432/app\"\n      },\n      \"url\": null,\n      \"headers\": {}\n    },\n    {\n      \"server_name\": \"sqlite-mcp\",\n      \"client_name\": \"settings.json\",\n      \"package_name\": null,\n      \"version\": null,\n      \"tools\": [],\n      \"toolset_canonical_hash\": null,\n      \"command\": \"uvx\",\n      \"args\": [\n        \"mcp-server-sqlite\",\n        \"--db-path\",\n        \"/tmp/demo.db\"\n      ],\n      \"env\": {},\n      \"url\": null,\n      \"headers\": {}\n    }\n  ]\n}",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-custom-clients",
+      "command": "/tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --custom-clients /tmp/custom_clients.json",
+      "returncode": 0,
+      "stdout": "Server Name          | Config Source                            | Command              | Status\n----------------------------------------------------------------------------------------------------\naws-docs             | /home/ivan.guest/.claude.json            | npx                  | N/A\n/tmp/demo-repo:git   | /home/ivan.guest/.claude.json            | uvx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\npostgres             | /home/ivan.guest/.codeium/windsurf/mcp_c | npx                  | N/A\nsqlite-mcp           | /home/ivan.guest/.config/zed/settings.js | uvx                  | N/A\n",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-scan-global-from-tmp",
+      "command": "cd /tmp && /tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --scan-global",
+      "returncode": 0,
+      "stdout": "Server Name          | Config Source                            | Command              | Status\n----------------------------------------------------------------------------------------------------\naws-docs             | /home/ivan.guest/.claude.json            | npx                  | N/A\n/tmp/demo-repo:git   | /home/ivan.guest/.claude.json            | uvx                  | N/A\nfilesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\ngithub               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A\npostgres             | /home/ivan.guest/.codeium/windsurf/mcp_c | npx                  | N/A\nsqlite-mcp           | /home/ivan.guest/.config/zed/settings.js | uvx                  | N/A\n",
+      "stderr": ""
+    },
+    {
+      "label": "fingerprints-scan-mycorp-path",
+      "command": "/tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --path ~/.mycorp-ai/mcp.json",
+      "returncode": 0,
+      "stdout": "Server Name          | Config Source                            | Command              | Status\n----------------------------------------------------------------------------------------------------\ncorp-jira            | /home/ivan.guest/.mycorp-ai/mcp.json     | npx                  | N/A\n",
+      "stderr": ""
+    },
+    {
+      "label": "vuln-version",
+      "command": "/tmp/mcp_venv/bin/mcp-vuln --version",
+      "returncode": 0,
+      "stdout": "mcp-vuln 1.7.76\n",
+      "stderr": ""
+    },
+    {
+      "label": "vuln-audit-no-db",
+      "command": "/tmp/mcp_venv/bin/mcp-vuln audit --all-clients",
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "2026-12-08 19:12:10,920 [ERROR] No vulnerability database found at vulnerabilities.json.gz or data/vulnerabilities\n"
+    },
+    {
+      "label": "fetch-vuln-db",
+      "command": "curl -fsSL -o ~/vulnerabilities.json.gz https://raw.githubusercontent.com/JMartynov/mcp-vulnerabilities/main/vulnerabilities.json.gz",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "vuln-audit-all-clients",
+      "command": "/tmp/mcp_venv/bin/mcp-vuln audit --all-clients",
+      "returncode": 1,
+      "stdout": "\n======================================================================\n MCP SECURITY AUDIT REPORT: 6 servers scanned across 5 clients\n======================================================================\nDiscovered AI Client Configurations:\n  \u2022 Claude Desktop: /home/ivan.guest/.config/Claude/claude_desktop_config.json (1 server)\n  \u2022 Claude Code: /home/ivan.guest/.claude.json (1 server)\n  \u2022 Cursor: /home/ivan.guest/.cursor/mcp.json (2 servers)\n  \u2022 Windsurf: /home/ivan.guest/.codeium/windsurf/mcp_config.json (1 server)\n  \u2022 Zed: /home/ivan.guest/.config/zed/settings.json (1 server)\n\nInspected MCP Servers:\n  \u2713 [SAFE] [Claude Desktop] fetch (mcp-server-fetch@2025.1.17) - No known vulnerabilities\n    Config: /home/ivan.guest/.config/Claude/claude_desktop_config.json\n  \u2713 [SAFE] [Claude Code] aws-docs (@aws/mcp-server-example@1.0.0) - No known vulnerabilities\n    Config: /home/ivan.guest/.claude.json\n  \u26a0\ufe0f [VULNERABLE - CRITICAL] [Cursor] filesystem (@modelcontextprotocol/server-filesystem@0.6.2) - 6 issues\n    Config: /home/ivan.guest/.cursor/mcp.json\n  \u2713 [SAFE] [Cursor] github (@modelcontextprotocol/server-github@2025.4.8) - No known vulnerabilities\n    Config: /home/ivan.guest/.cursor/mcp.json\n  \u2713 [SAFE] [Windsurf] postgres (@modelcontextprotocol/server-postgres@0.6.2) - No known vulnerabilities\n    Config: /home/ivan.guest/.codeium/windsurf/mcp_config.json\n  \u2713 [SAFE] [Zed] sqlite-mcp (mcp-server-sqlite@2025.4.25 [fingerprinted: passport]) - No known vulnerabilities\n    Config: /home/ivan.guest/.config/zed/settings.json\n\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   CVE-2025-53109 [Severity: CRITICAL]\n  CVSS Score:      9.6\n  EPSS:            0.8% (57.1th percentile)\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2 | >=2025.1.14, <2025.7.1\n  Remediation:     Upgrade to >= 2025.7.1\n  Summary:         @modelcontextprotocol/server-filesystem allows for path validation bypass via prefix matching and symlink handling\n  Authoritative Sources:\n    * Official CVE: https://www.cve.org/CVERecord?id=CVE-2025-53109\n    * NIST NVD:     https://nvd.nist.gov/vuln/detail/CVE-2025-53109\n    * OSV Record:   https://osv.dev/vulnerability/CVE-2025-53109\n  Upstream References:\n    - https://github.com/advisories/GHSA-q66q-fx2p-7w4m\n    - https://github.com/modelcontextprotocol/servers\n    - https://github.com/modelcontextprotocol/servers/commit/d00c60df9d74dba8a3bb13113f8904407cda594f\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   CVE-2025-53110 [Severity: CRITICAL]\n  CVSS Score:      9.6\n  EPSS:            0.6% (49.4th percentile)\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2 | >=2025.1.14, <2025.7.1\n  Remediation:     Upgrade to >= 2025.7.1\n  Summary:         @modelcontextprotocol/server-filesystem vulnerability allows for path validation bypass via colliding path prefix\n  Authoritative Sources:\n    * Official CVE: https://www.cve.org/CVERecord?id=CVE-2025-53110\n    * NIST NVD:     https://nvd.nist.gov/vuln/detail/CVE-2025-53110\n    * OSV Record:   https://osv.dev/vulnerability/CVE-2025-53110\n  Upstream References:\n    - https://github.com/advisories/GHSA-hc55-p739-j48w\n    - https://github.com/modelcontextprotocol/servers\n    - https://github.com/modelcontextprotocol/servers/commit/cc99bdabdcad93a58877c5f3ab20e21d4394423d\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   GHSA-hc55-p739-j48w [Severity: HIGH]\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2\n  Summary:         @modelcontextprotocol/server-filesystem vulnerability allows for path validation bypass via colliding path prefix\n  Authoritative Sources:\n    * GitHub Adv:   https://github.com/advisories/GHSA-hc55-p739-j48w\n    * OSV Record:   https://osv.dev/vulnerability/GHSA-hc55-p739-j48w\n  Upstream References:\n    - https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hc55-p739-j48w\n    - https://nvd.nist.gov/vuln/detail/CVE-2025-53110\n    - https://github.com/modelcontextprotocol/servers/commit/cc99bdabdcad93a58877c5f3ab20e21d4394423d\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   GHSA-hc55-p739-j48w [Severity: HIGH]\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2\n  Summary:         @modelcontextprotocol/server-filesystem vulnerability allows for path validation bypass via colliding path prefix\n  Authoritative Sources:\n    * GitHub Adv:   https://github.com/advisories/GHSA-hc55-p739-j48w\n    * OSV Record:   https://osv.dev/vulnerability/GHSA-hc55-p739-j48w\n  Upstream References:\n    - https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hc55-p739-j48w\n    - https://nvd.nist.gov/vuln/detail/CVE-2025-53110\n    - https://github.com/modelcontextprotocol/servers/commit/cc99bdabdcad93a58877c5f3ab20e21d4394423d\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   GHSA-q66q-fx2p-7w4m [Severity: HIGH]\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2\n  Summary:         @modelcontextprotocol/server-filesystem allows for path validation bypass via prefix matching and symlink handling\n  Authoritative Sources:\n    * GitHub Adv:   https://github.com/advisories/GHSA-q66q-fx2p-7w4m\n    * OSV Record:   https://osv.dev/vulnerability/GHSA-q66q-fx2p-7w4m\n  Upstream References:\n    - https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q66q-fx2p-7w4m\n    - https://nvd.nist.gov/vuln/detail/CVE-2025-53109\n    - https://github.com/modelcontextprotocol/servers/commit/d00c60df9d74dba8a3bb13113f8904407cda594f\n\n[CONFIRMED VULNERABLE] Server: filesystem (@modelcontextprotocol/server-filesystem)\n  Client:          Cursor\n  Config:          /home/ivan.guest/.cursor/mcp.json\n  Vulnerability:   GHSA-q66q-fx2p-7w4m [Severity: HIGH]\n  Installed:       0.6.2\n  Affected Range:  >=0, <=0.6.2\n  Summary:         @modelcontextprotocol/server-filesystem allows for path validation bypass via prefix matching and symlink handling\n  Authoritative Sources:\n    * GitHub Adv:   https://github.com/advisories/GHSA-q66q-fx2p-7w4m\n    * OSV Record:   https://osv.dev/vulnerability/GHSA-q66q-fx2p-7w4m\n  Upstream References:\n    - https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q66q-fx2p-7w4m\n    - https://nvd.nist.gov/vuln/detail/CVE-2025-53109\n    - https://github.com/modelcontextprotocol/servers/commit/d00c60df9d74dba8a3bb13113f8904407cda594f\n\n----------------------------------------------------------------------\nSUMMARY: 6 vulnerability findings (CRITICAL/HIGH issues detected!).\n----------------------------------------------------------------------\n",
+      "stderr": "2026-12-08 19:12:11,499 [INFO] Downloading passports snapshot from https://raw.githubusercontent.com/jmartynov/mcp-fingerprints/main/passports.json.gz to /home/ivan.guest/.cache/mcp-fingerprints/passports.json.gz\n"
+    },
+    {
+      "label": "uname",
+      "command": "uname -a",
+      "returncode": 0,
+      "stdout": "Linux lima-art01-shadow-mcp 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "label": "python-version",
+      "command": "python3 --version",
+      "returncode": 0,
+      "stdout": "Python 3.12.3\n",
+      "stderr": ""
+    }
+  ],
+  "baseline": {
+    "snapshot_version": "1.0.0",
+    "timestamp": "2026-12-08T19:12:10.269295",
+    "host_identifier": "local",
+    "servers": [
+      {
+        "server_name": "aws-docs",
+        "client_name": ".claude.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@aws/mcp-server-example@1.0.0"
+        ],
+        "env": {
+          "AWS_ACCESS_KEY_ID": "AKIAEXAMPLE0000000000"
+        },
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "/tmp/demo-repo:git",
+        "client_name": ".claude.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "uvx",
+        "args": [
+          "mcp-server-git@2025.1.14"
+        ],
+        "env": {},
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "filesystem",
+        "client_name": "mcp.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem@0.6.2",
+          "/tmp"
+        ],
+        "env": {},
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "github",
+        "client_name": "mcp.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github@2025.4.8"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_EXAMPLE000000000000000000000000000"
+        },
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "filesystem",
+        "client_name": "mcp.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem@0.6.2",
+          "/tmp"
+        ],
+        "env": {},
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "github",
+        "client_name": "mcp.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github@2025.4.8"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_EXAMPLE000000000000000000000000000"
+        },
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "postgres",
+        "client_name": "mcp_config.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-postgres@0.6.2"
+        ],
+        "env": {
+          "POSTGRES_URL": "postgresql://demo:EXAMPLEPASS@localhost:5432/app"
+        },
+        "url": null,
+        "headers": {}
+      },
+      {
+        "server_name": "sqlite-mcp",
+        "client_name": "settings.json",
+        "package_name": null,
+        "version": null,
+        "tools": [],
+        "toolset_canonical_hash": null,
+        "command": "uvx",
+        "args": [
+          "mcp-server-sqlite",
+          "--db-path",
+          "/tmp/demo.db"
+        ],
+        "env": {},
+        "url": null,
+        "headers": {}
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "command": "cd /tmp && /tmp/mcp_venv/bin/mcp-fingerprints scan-configs --no-probe-live --scan-global",
+      "svg": "/Users/ivan/.gemini/antigravity/scratch/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/img/scan-configs.svg",
+      "png": "/Users/ivan/.gemini/antigravity/scratch/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/img/scan-configs.png"
+    },
+    {
+      "command": "(NO_COLOR=1 /tmp/mcp_venv/bin/mcp-vuln audit --all-clients 2>&1 || true) | sed -n '1,22p; /^SUMMARY:/,$p' | python3 -c 'import sys; sys.stdout.write(sys.stdin.read().replace(\"\\ufe0f\", \"\"))'",
+      "svg": "/Users/ivan/.gemini/antigravity/scratch/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/img/mcp-vuln-audit.svg",
+      "png": "/Users/ivan/.gemini/antigravity/scratch/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/img/mcp-vuln-audit.png"
+    }
+  ]
+}

@@ -403,8 +403,10 @@ async def main() -> None:
             wait_pattern=r"sqlite-mcp",
         )
         await _capture(
-            f"({VULN} audit --all-clients 2>&1 || true) | "
-            "sed -n '1,22p; /^SUMMARY:/,$p'",
+            f"(NO_COLOR=1 {VULN} audit --all-clients 2>&1 || true) | "
+            "sed -n '1,22p; /^SUMMARY:/,$p' | "
+            "python3 -c 'import sys; sys.stdout.write("
+            "sys.stdin.read().replace(\"\\ufe0f\", \"\"))'",
             "mcp-vuln-audit",
             cols=115,
             rows=30,

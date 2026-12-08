@@ -14,7 +14,7 @@
 <text x="10" y="258" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">    Config: /home/ivan.guest/.config/Claude/claude_desktop_config.json                                             </text>
 <text x="10" y="276" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  ✓ [SAFE] [Claude Code] aws-docs (@aws/mcp-server-example@1.0.0) - No known vulnerabilities                       </text>
 <text x="10" y="294" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">    Config: /home/ivan.guest/.claude.json                                                                          </text>
-<text x="10" y="312" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  ⚠                                                                                                                </text>
+<text x="10" y="312" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  ⚠ [VULNERABLE - CRITICAL] [Cursor] filesystem (@modelcontextprotocol/server-filesystem@0.6.2) - 6 issues         </text>
 <text x="10" y="330" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">    Config: /home/ivan.guest/.cursor/mcp.json                                                                      </text>
 <text x="10" y="348" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  ✓ [SAFE] [Cursor] github (@modelcontextprotocol/server-github@2025.4.8) - No known vulnerabilities               </text>
 <text x="10" y="366" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">    Config: /home/ivan.guest/.cursor/mcp.json                                                                      </text>

@@ -15,7 +15,7 @@ references_verified: 2026-12-08
 
 > **TL;DR** — Engineers wire local `npx -y` and `uvx` MCP servers into a dozen per-user AI client dotfiles that MDM and SCA scanners never inspect. This guide maps where 15 major AI clients store MCP configs across macOS, Linux, and Windows, shows how to build a safe read-only fleet inventory without launching untrusted servers, and gives you a Monday rollout plan for Jamf, Intune, or FleetDM.
 
-## The Hook
+## The Shadow MCP Blind Spot
 
 While rolling out an approved AI IDE baseline through Jamf and FleetDM, I kept running into the same surprise. Engineers had already wired `npx -y` and `uvx` MCP servers into `~/.cursor/mcp.json`, `~/.claude.json`, and `~/Library/Application Support/Claude/claude_desktop_config.json` weeks before IT published a policy. I counted the MCP servers on my own laptop—I'd forgotten about seven of them.
 
@@ -67,7 +67,7 @@ A simple `find` or osquery rule checking only `mcp.json` misses Zed (`settings.j
 
 When auditing developer endpoints, **never execute untrusted MCP servers during discovery**. A live probe spawns `stdio` commands on every laptop in your fleet. Always run static config parsing first.
 
-To automate this across all 15 clients without an account or API key, I use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`, holding **6,675 passports** in `passports.json.gz` as of `2026-12-08`). I tested the full workflow inside an isolated, zero-mount Ubuntu 24.04 Lima VM with realistic shadow configs across Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and an internal client (`~/.mycorp-ai/mcp.json`).
+To automate this across 15 clients with no API key, I use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`). As of `2026-12-08`, `passports.json.gz` holds **6,675 passports**. I tested this workflow in an isolated, zero-mount Ubuntu 24.04 Lima VM. The lab included shadow configs for Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and `~/.mycorp-ai/mcp.json`.
 
 ### Avoiding the `$HOME` Double-Count
 
@@ -77,7 +77,7 @@ Run your sweep from `/tmp` rather than `$HOME`:
 (cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global)
 ```
 
-Why `/tmp`? Because `cursor` checks both `~/.cursor/mcp.json` and `<cwd>/.cursor/mcp.json`. When I ran the command from `$HOME` in the Ubuntu lab, it scanned `~/.cursor/mcp.json` twice and reported 8 rows instead of 6. Changing to `/tmp` deduplicated the output cleanly.
+Why `/tmp`? Because Cursor checks both `~/.cursor/mcp.json` and `<cwd>/.cursor/mcp.json`. Running from `$HOME` in the Ubuntu lab scanned `~/.cursor/mcp.json` twice. That produced 8 rows instead of 6. Switching to `/tmp` deduplicated the output.
 
 ![mcp-fingerprints scan-configs output](img/scan-configs.png)
 
@@ -85,11 +85,11 @@ Why `/tmp`? Because `cursor` checks both `~/.cursor/mcp.json` and `<cwd>/.cursor
 
 Every tool has sharp edges you should know before deploying it to 500 laptops:
 
-1. **Redacting `env` in baselines:** `--save-baseline /tmp/baseline.json` writes `snapshot_version: "1.0.0"` with raw `env` values verbatim (including any `AKIA...` or `ghp_...` tokens). Always scrub `env` locally with `jq` before shipping baselines to S3 or your SIEM:
+1. **Redacting `env` in baselines:** `--save-baseline /tmp/baseline.json` writes `snapshot_version: "1.0.0"` with raw `env` values, including `AKIA...` and `ghp_...` tokens. Always scrub `env` locally with `jq` before shipping baselines to S3 or your SIEM:
    ```bash
    jq '(.servers[]?.env) |= with_entries(.value = "***REDACTED***")' /tmp/baseline.json > /tmp/baseline-redacted.json
    ```
-2. **Custom internal clients:** You can persist scan defaults (`clients`, `concurrency`, `default_dir`) in `~/.mcp_fingerprints.toml` via `load_user_config()`. However, in `v1.4.33`, passing `--custom-clients` did not surface `~/.mycorp-ai/mcp.json` during auto-scan. Use `--path ~/.mycorp-ai/mcp.json` explicitly for custom corporate config locations.
+2. **Custom internal clients:** Persist scan defaults (`clients`, `concurrency`, `default_dir`) in `~/.mcp_fingerprints.toml`. In `v1.4.33`, `--custom-clients` did not surface `~/.mycorp-ai/mcp.json` during auto-scan. Pass `--path ~/.mycorp-ai/mcp.json` explicitly for custom corporate configs.
 3. **Linux Claude Desktop path differences:** On Linux, `mcp-fingerprints` checks `~/.config/claude-desktop/config.json`, whereas some setups use `~/.config/Claude/claude_desktop_config.json`.
 
 ---
@@ -98,9 +98,10 @@ Every tool has sharp edges you should know before deploying it to 500 laptops:
 
 An inventory alone only tells SecOps *what* exists. Pairing it with [`mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities) (`v1.7.76`, **973 OSV 1.6.0 advisories** as of `2026-12-08`) turns raw config paths into actionable CVE triage.
 
-In the Ubuntu 24.04 lab, I fetched `vulnerabilities.json.gz` and ran:
+In the Ubuntu 24.04 lab, the PyPI wheel shipped without a local advisory database, so I fetched `vulnerabilities.json.gz` first:
 
 ```bash
+curl -fsSL -o ~/vulnerabilities.json.gz https://raw.githubusercontent.com/JMartynov/mcp-vulnerabilities/main/vulnerabilities.json.gz
 mcp-vuln audit --all-clients
 ```
 
@@ -115,7 +116,7 @@ Three things happened immediately:
 
 ## 5. How Alternative Scanners Compare
 
-Different MCP scanners answer different questions. Content scanners inspect tool descriptions and agent skills with YARA or LLMs; identity and OSV scanners tell you which exact package and CVE sit on disk.
+Different MCP scanners answer different questions. Content scanners inspect tool descriptions and agent skills with YARA or LLMs. Identity and OSV scanners tell you which package and CVE sit on disk.
 
 | Capability | mcp-fingerprints | mcp-vuln | Snyk Agent Scan | Cisco MCP Scanner | MCP-Shield |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -128,7 +129,7 @@ Different MCP scanners answer different questions. Content scanners inspect tool
 | Prompt-injection in descriptions | 🟡 control-byte sanitizer | 🟡 `probe --analyzers` | ✅ core feature | ✅ YARA + LLM + API | ✅ |
 | Agent **skills** scanning | ➖ | ➖ | ✅ | ➖ | ➖ |
 
-**Honest trade-off:** Snyk Agent Scan and Cisco MCP Scanner are stronger at semantic analysis (YARA rules and LLM inspection of tool descriptions and agent skills). Our tools focus on **offline, zero-account inventory, server identity, and OSV CVE matching**. For high-assurance fleets, run a content scanner *and* an identity/CVE check.
+**Honest trade-off:** Snyk Agent Scan and Cisco MCP Scanner excel at semantic analysis using YARA rules and LLM inspection. Our tools focus on **offline, zero-account inventory, server identity, and OSV CVE matching**. For high-assurance fleets, run both a content scanner and an identity/CVE check.
 
 ---
 
@@ -141,7 +142,7 @@ pip install mcp-fingerprints mcp-vulnerabilities
 (cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global --format table)
 ```
 
-If you also want to check custom corporate paths, append `--path ~/.mycorp-ai/mcp.json`.
+On PEP 668 hosts (such as modern Ubuntu or Homebrew Python), use `pipx` or `uvx` instead of system `pip`. If you also want to check custom corporate paths, append `--path ~/.mycorp-ai/mcp.json`.
 
 ---
 
