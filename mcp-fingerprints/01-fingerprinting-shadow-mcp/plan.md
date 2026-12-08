@@ -58,6 +58,9 @@ Developers install MCP servers in Cursor, Claude Desktop, Claude Code, Windsurf,
 ## 6. Local Files in This Article Folder
 
 - [`plan.md`](plan.md) — This editorial plan.
+- [`technical_background.md`](technical_background.md) — Fresh technical dossier from live repositories.
+- [`scenario_report.md`](scenario_report.md) — Verified `labrunner` scenario report, commands, and raw outputs.
+- [`lab/`](lab/README.md) — Ready-to-run `labrunner` scenario script and full verbatim observed outputs.
 - [`comparison.md`](comparison.md) — Pre-selected comparison matrix against parallel tools for this topic.
-- [`article.md`](article.md) — Pre-populated draft template ready for writing.
+- [`article.md`](article.md) — Draft article (`Ready`).
 - [`publishing.md`](publishing.md) — Publishing metadata, target platforms, submission logs, and checklist.
