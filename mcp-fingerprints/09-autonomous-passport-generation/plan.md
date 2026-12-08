@@ -28,7 +28,7 @@ Your internal MCP servers will never appear in a public catalog. Write passports
 ## 4. Soft Tool Tie-In (LAB)
 
 - **Format:** `LAB`
-- **Angle:** `scan-configs --auto --auto-passport` and `generate_auto_passport()`.
+- **Angle:** `scan-configs --auto --auto-passport` and `generate_auto_passport()` for `mcp-fingerprints`; `PassportBuilder.build_from_source` for `mcp-vulnerabilities`.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

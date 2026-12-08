@@ -11,7 +11,7 @@
 
 ## 1. Core Idea & Value for Readers
 
-A survey of how each framework declares its tools, and how to read those declarations without running anything.
+A survey of how each framework declares its tools, and how to read those declarations without running anything — now via the modularized `ast_parser/` package covering 9+ languages/frameworks.
 
 ## 2. Opening Hook
 
@@ -20,7 +20,7 @@ A survey of how each framework declares its tools, and how to read those declara
 ## 3. Section-by-Section Outline
 
 1. Gallery of declaration patterns
-2. parsing strategy per language
+2. parsing strategy per language (Python, TypeScript/JS, Go, Rust, JVM, .NET, PHP, Ruby, Swift)
 3. docstring parameter parsing (Google/Sphinx/NumPy)
 4. limits (dynamic registration, codegen)
 5. accuracy vs live probing.

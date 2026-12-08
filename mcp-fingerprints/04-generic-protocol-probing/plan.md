@@ -19,9 +19,9 @@ Given a binary, a container, or a port, does it speak MCP?
 
 ## 3. Section-by-Section Outline
 
-1. The `initialize`
-2. response
-3. `notifications/initialized` handshake
+1. The handshake: MCP 2.0 `server/discover` (`2026-07-28`), with automatic fallback to `2025-11-25` / `2024-11-05` `initialize`
+2. `initialize` response and `notifications/initialized`
+3. reporting the negotiated version via `ProbeReport.protocol_version` and `detect --format {json,text}`
 4. stdio vs HTTP/SSE probing
 5. probing without side effects (stop before `tools/call`)
 6. ethics and authorization

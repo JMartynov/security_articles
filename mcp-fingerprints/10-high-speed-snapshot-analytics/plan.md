@@ -19,7 +19,7 @@ Treat the MCP ecosystem as a dataset you can explore with SQL.
 
 ## 3. Section-by-Section Outline
 
-1. Snapshot format (`passports.json.gz`)
+1. Snapshot format (`passports.json.gz`): as of 2026-12-08, `6,666` passports (`4,386` with tools, `69,256` unique tool names); `web/catalog.json` slimmed via `scripts/generate_web_catalog.py`
 2. loading it into DuckDB
 3. example queries (top ecosystems, tool-count distribution, servers that declare destructive tools, servers with no tools)
 4. performance notes

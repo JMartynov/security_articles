@@ -21,8 +21,10 @@ Why AI tooling belongs in your SBOM, and what an MCP component should look like 
 
 1. Regulatory drivers (EO 14028, EU CRA)
 2. mapping an MCP server to a component (purl, hashes, properties for tools and hints)
-3. CycloneDX vs SPDX
-4. joining with OSV advisories.
+3. provenance & PURL modeling: `normalize_purl()`, `SIGSTORE_PROVENANCE_KEYS`, and optional `commit_sha` / `sigstore` fields on `VersionFingerprint` / `ServerPackageSpec`
+4. validating provenance cross-references with `provenance.py` in `mcp-vulnerabilities`
+5. CycloneDX vs SPDX
+6. joining with OSV advisories.
 
 ## 4. Soft Tool Tie-In (SIDEBAR)
 

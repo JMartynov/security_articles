@@ -22,13 +22,14 @@ Developers install MCP servers in Cursor, Claude Desktop, Claude Code, Windsurf,
 1. Where each client keeps its config (table of paths)
 2. why shadow MCP matters (unreviewed code running under your user account)
 3. building an inventory
-4. turning it into a fleet-wide report
-5. policy suggestions.
+4. turning it into a fleet-wide report (as of 2026-12-08 the catalog holds 6,666–6,702 passports)
+5. extending coverage with `~/.mcp_fingerprints.toml` (`load_user_config`), directory-wide `scan-configs`, and `--custom-clients`
+6. policy suggestions.
 
 ## 4. Soft Tool Tie-In (FIELD + LAB)
 
 - **Format:** `FIELD + LAB`
-- **Angle:** Open with the author's own laptop audit, done with `mcp-fingerprints scan-configs --no-probe-live --scan-global`. Readers get a 2-command lab.
+- **Angle:** Open with the author's own laptop audit, done with `mcp-fingerprints scan-configs --no-probe-live --scan-global`. Show how `~/.mcp_fingerprints.toml` (`load_user_config`), directory scanning, and `--custom-clients` extend coverage to internal clients. Readers get a 2-command lab.
 - **Rule Check:** Mention `mcp-fingerprints` / `mcp-vulnerabilities` at most 2–3 times; keep ~90% of the article tool-agnostic and immediately useful. Always include the disclosure footer.
 
 ## 5. GitHub Repositories & Standards to Reference

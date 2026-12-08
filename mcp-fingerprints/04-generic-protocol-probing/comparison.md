@@ -17,9 +17,9 @@ This file provides the verified competitive comparison table(s) tailored for **A
 | Yes/no "is this MCP?" for a command or URL | ✅ `detect` | ✅ `probe`, `identify` | 🟡 | 🟡 manual |
 | JSON-RPC 2.0 + handshake-order validation | ✅ `validate-protocol` | 🟡 `lint --compliance` | ✅ `protocol` (read-only) | ➖ |
 | stdio + HTTP/SSE | ✅ | ✅ | ✅ | ✅ |
-| **2026-07-28 protocol (`server/discover`)** | ⚠️ ➖ hard-codes `2024-11-05` | ⚠️ ➖ hard-codes `2024-11-05` | ✅ with legacy fallback | (check) |
+| **2026-07-28 protocol (`server/discover`)** | ✅ `server/discover` with `2025-11-25` / `2024-11-05` fallback | ✅ `server/discover` with `2025-11-25` / `2024-11-05` fallback | ✅ with legacy fallback | (check) |
 | Interactive exploration / tool calling | ➖ | ➖ | ➖ | ✅ |
 
-⚠️ **Gap to fix before publishing #04 / #30.** Both promoted tools initialize with `protocolVersion: "2024-11-05"` (`prober.py`, `detector.py`, `mcp-vuln src`). Cisco's README documents negotiating the current `2026-07-28` version via `server/discover`. Either add support first, or state the limitation in the article.
+✅ **Verified as of `2026-12-08`.** Both promoted tools now send `server/discover` (`2026-07-28`) first and fall back automatically to `2025-11-25` and legacy `2024-11-05` on `-32601` / `-32602`: `protocol_validator.py`, `detector.py`, `prober.py`, `runtime_sandbox.py`, and `cli.py` (`validate-protocol`) in `mcp-fingerprints` (`84cd4512`, `1c3045ed`); `probe/client.py`, `probe/network_scanner.py`, and `fingerprints/resolver.py` in `mcp-vulnerabilities` (`a72afa6`, `c083e20`).
 
 ---
