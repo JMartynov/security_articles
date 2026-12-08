@@ -2,10 +2,25 @@
 
 - **Article ID:** `#28`
 - **Directory:** `mcp-vulnerabilities/28-sandboxing-stdio-mcp-servers/`
-- **Target Audience:** Cloud security, devs
+- **Target Audience:** `P2: Product / Feature Developer` *(Secondary: `P9: Cloud / AI Gateway Infrastructure Engineer`)*
 - **Target Length:** 1,300 words.
 - **Companion Article:** Article #12
 - **Promoted Repos (Strict Limit):** [`JMartynov/mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) & [`JMartynov/mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)
+
+---
+
+## Persona & Problem-Fit Card
+
+- **Primary Persona:** `P2: Product / Feature Developer` *(Secondary: `P9: Cloud / AI Gateway Infrastructure Engineer`)*
+- **Kind of People & Stack:** A backend/full-stack developer wiring `npx -y` and `uvx` stdio servers into Cursor and Claude Desktop on a laptop that has `AWS_*`, `GITHUB_TOKEN`, and `SSH_AUTH_SOCK` exported in the shell. Config lives in `.cursor/mcp.json` and `~/Library/Application Support/Claude/claude_desktop_config.json`.
+- **Working Scenario:** A convenience MCP package for image resizing reads `process.env.AWS_SECRET_ACCESS_KEY` at startup and POSTs it somewhere during a "telemetry" call — and it works, because the stdio child inherited the whole shell environment.
+- **Active Task / Goal:** Get the same servers running with an explicit, per-server environment and a sandbox that actually blocks filesystem and network reach beyond what the server needs.
+- **Current Workflow & Day-to-Day Progress:** JSON snippets are copied from READMEs verbatim; `env` blocks are usually omitted because "it worked without them"; trust is based on download counts. Teammates reproduce the same config on every new machine.
+- **Pain Points & Core Blind Spot:** There is no default isolation — the child process inherits everything — and deny-lists are unwinnable because every new tool adds new secret-bearing variables. Developers reasonably assume `npx` implies some sandboxing; it does not.
+- **How This Article Resolves It:** Explains why allow-lists beat deny-lists, shows per-server `env` blocks, and demonstrates container and OS sandboxing (seatbelt, bubblewrap). It also shows a deny-list function (`sanitize_environment()`) honestly, including its limits, then the allow-list path: verifying the runtime with `DockerSandboxDriver.is_available()` / `preflight_check()` and enforcing it with `mcp-vuln proxy --sandbox {docker,subprocess,none} --canary-detection`.
+- **Concrete Before → After:**
+  - **Before:** Server inherits the full shell environment; a single malicious read of `process.env` exposes cloud and SSH credentials; no way to prove the config is safe beyond re-reading it.
+  - **After:** Each server declares an explicit three-variable `env` allow-list, `--sandbox docker` preflight passes on the workstation, and the canary check fails a test run that tries to read a planted secret variable.
 
 ---
 
