@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="272" viewBox="0 0 1055 272" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1055" height="272" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Server Name          | Config Source                            | Command              | Status                    </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">----------------------------------------------------------------------------------------------------               </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">aws-docs             | /home/ivan.guest/.claude.json            | npx                  | N/A                       </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">/tmp/demo-repo:git   | /home/ivan.guest/.claude.json            | uvx                  | N/A                       </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">filesystem           | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A                       </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">github               | /home/ivan.guest/.cursor/mcp.json        | npx                  | N/A                       </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">postgres             | /home/ivan.guest/.codeium/windsurf/mcp_c | npx                  | N/A                       </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">sqlite-mcp           | /home/ivan.guest/.config/zed/settings.js | uvx                  | N/A                       </text>
+</svg>

@@ -4,7 +4,7 @@ title: "Fingerprinting Shadow MCP: How to Audit 14+ AI Agents Across Your Develo
 directory: mcp-fingerprints/01-fingerprinting-shadow-mcp
 audience: "SecOps, IT admins"
 target_length: "1,800 words."
-status: Planned
+status: Ready
 tools_mentioned:
   - JMartynov/mcp-fingerprints
   - JMartynov/mcp-vulnerabilities
@@ -13,58 +13,159 @@ references_verified: 2026-12-08
 
 # Fingerprinting Shadow MCP: How to Audit 14+ AI Agents Across Your Developer Fleet
 
-> **TL;DR** — <!-- TODO: 2–3 sentences summarizing the problem, key insight, and actionable takeaway (Developers install MCP servers in Cursor, Claude Desktop, Claude Code, Windsurf, Zed, and others, and the configs end up scattered across a dozen dotfiles. Nobody has the full inventory.) -->
+> **TL;DR** — Engineers wire local `npx -y` and `uvx` MCP servers into a dozen per-user AI client dotfiles that MDM and SCA scanners never inspect. This guide maps where 15 major AI clients store MCP configs across macOS, Linux, and Windows, shows how to build a safe read-only fleet inventory without launching untrusted servers, and gives you a Monday rollout plan for Jamf, Intune, or FleetDM.
 
 ## The Hook
 
-<!-- Seed hook from plan: "I counted the MCP servers on my own laptop. I'd forgotten about seven of them." -->
+While rolling out an approved AI IDE baseline through Jamf and FleetDM, I kept running into the same surprise. Engineers had already wired `npx -y` and `uvx` MCP servers into `~/.cursor/mcp.json`, `~/.claude.json`, and `~/Library/Application Support/Claude/claude_desktop_config.json` weeks before IT published a policy. I counted the MCP servers on my own laptop—I'd forgotten about seven of them.
 
-## Background
+Traditional endpoint and AppSec tooling misses all of this. Jamf inventory tracks `.app` bundles and Homebrew formulas. Dependabot and Trivy scan repository lockfiles. None of them crawl 15 per-user AI client dotfiles or flag plaintext `AWS_*` and `GITHUB_TOKEN` credentials sitting inside `stdio` server `env` blocks.
 
-<!-- Brief MCP & security context for SecOps, IT admins -->
+---
 
-## 1. Where each client keeps its config (table of paths)
+## 1. Why Shadow MCP Matters to Endpoint & SecOps Teams
 
-<!-- TODO: Draft section: Where each client keeps its config (table of paths) -->
+Every local `stdio` MCP server is an unreviewed binary or script running directly under the developer's OS account. When Cursor, Claude Desktop, or Zed launches a server, that child process inherits its declared `env` block and can read local files or network sockets with the user's privileges.
 
-## 2. why shadow MCP matters (unreviewed code running under your user account)
+Three operational blind spots make shadow MCP urgent for IT and SecOps:
 
-<!-- TODO: Draft section: why shadow MCP matters (unreviewed code running under your user account) -->
+- **Zero central visibility:** A developer might install an MCP server in Cursor on Monday, test another in Claude Code on Tuesday, and forget a third in Zed's `context_servers` block.
+- **Plaintext credentials in dotfiles:** Tutorials routinely instruct engineers to paste `GITHUB_PERSONAL_ACCESS_TOKEN`, `AWS_SECRET_ACCESS_KEY`, or database URLs directly into JSON config files.
+- **Unpinned packages & silent CVEs:** Configs like `npx -y mcp-server-sqlite` or pinned legacy builds like `@modelcontextprotocol/server-filesystem@0.6.2` pull or run code with known path-traversal vulnerabilities (`CVE-2025-53109`, `CVE-2025-53110`).
 
-## 3. building an inventory
+During a zero-day disclosure, SecOps needs one answer fast: *which laptops ran package X at version Y last week?* Without a host-level inventory, you are guessing.
 
-<!-- TODO: Draft section: building an inventory -->
+---
 
-## 4. turning it into a fleet-wide report
+## 2. Where 15 AI Clients Hide Their MCP Configs
 
-<!-- TODO: Draft section: turning it into a fleet-wide report -->
+Before picking any scanner, you need a map. Across macOS, Linux, and Windows, AI clients store MCP definitions in different directories and schemas (`mcpServers`, `context_servers`, `extensions`, or nested `projects`).
 
-## 5. policy suggestions.
+| # | Client | macOS Path | Linux Path | Windows Path | Schema Key |
+|---|---|---|---|---|---|
+| 1 | Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` | `~/.config/claude-desktop/config.json` | `%APPDATA%\Claude\claude_desktop_config.json` | `mcpServers` |
+| 2 | Claude Code | `~/.claude.json`, `<cwd>/.mcp.json` | `~/.claude.json`, `<cwd>/.mcp.json` | `~/.claude.json`, `<cwd>/.mcp.json` | `mcpServers` + `projects` |
+| 3 | Cursor | `~/.cursor/mcp.json`, `<cwd>/.cursor/mcp.json` | `~/.cursor/mcp.json`, `<cwd>/.cursor/mcp.json` | `~/.cursor/mcp.json`, `<cwd>/.cursor/mcp.json` | `mcpServers` |
+| 4 | Windsurf | `~/.codeium/windsurf/mcp_config.json` | `~/.codeium/windsurf/mcp_config.json` | `~/.codeium/windsurf/mcp_config.json` | `mcpServers` |
+| 5 | Zed | `~/.config/zed/settings.json` | `~/.config/zed/settings.json` | `%LOCALAPPDATA%\Zed\settings.json` | `context_servers` |
+| 6 | Cline | `~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json` | `~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json` | `%APPDATA%\Code\...\saoudrizwan.claude-dev\...\cline_mcp_settings.json` | `mcpServers` |
+| 7 | Roo Code | `~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json` | `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json` | `%APPDATA%\Code\...\rooveterinaryinc.roo-cline\...\cline_mcp_settings.json` | `mcpServers` |
+| 8 | Goose | `~/.config/goose/config.yaml` | `~/.config/goose/config.yaml` | `%LOCALAPPDATA%\goose\config.yaml` | `extensions` (YAML) |
+| 9 | Continue | `~/.continue/config.json` | `~/.continue/config.json` | `~/.continue/config.json` | `mcpServers` |
+| 10 | JetBrains Junie | `<cwd>/.idea/mcp.json` | `<cwd>/.idea/mcp.json` | `<cwd>/.idea/mcp.json` | `mcpServers` |
+| 11 | VS Code / Copilot | `~/Library/Application Support/Code/User/globalStorage/github.copilot/mcp.json` | `~/.config/Code/User/globalStorage/github.copilot/mcp.json` | `%APPDATA%\Code\User\globalStorage\github.copilot\mcp.json` | `mcpServers` / `servers` |
+| 12 | Antigravity | `~/.gemini/config/mcp_config.json` | `~/.gemini/config/mcp_config.json` | `~/.gemini/config/mcp_config.json` | `mcpServers` |
+| 13 | OpenHands | `~/.openhands/mcp.json` | `~/.openhands/mcp.json` | `~/.openhands/mcp.json` | `mcpServers` |
+| 14 | Trae | `~/.trae/mcp.json` | `~/.trae/mcp.json` | `~/.trae/mcp.json` | `mcpServers` |
+| 15 | LM Studio | `~/.lmstudio/mcp.json` | `~/.lmstudio/mcp.json` | `~/.lmstudio/mcp.json` | `mcpServers` |
 
-<!-- TODO: Draft section: policy suggestions. -->
+A simple `find` or osquery rule checking only `mcp.json` misses Zed (`settings.json`), Goose (`config.yaml`), and Claude Desktop (`claude_desktop_config.json`). You also need to inspect `~/.npm/_npx` and global `npm` caches to catch packages developers ran once and left behind.
 
-## Try It Yourself
+---
+
+## 3. Building a Safe, Read-Only Fleet Inventory
+
+When auditing developer endpoints, **never execute untrusted MCP servers during discovery**. A live probe spawns `stdio` commands on every laptop in your fleet. Always run static config parsing first.
+
+To automate this across all 15 clients without an account or API key, I use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`, holding **6,675 passports** in `passports.json.gz` as of `2026-12-08`). I tested the full workflow inside an isolated, zero-mount Ubuntu 24.04 Lima VM with realistic shadow configs across Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and an internal client (`~/.mycorp-ai/mcp.json`).
+
+### Avoiding the `$HOME` Double-Count
+
+Run your sweep from `/tmp` rather than `$HOME`:
 
 ```bash
-# TODO: Add reproducible 2-3 command reader lab
-# Tie-in (FIELD + LAB): Open with the author's own laptop audit, done with `mcp-fingerprints scan-configs --no-probe-live --scan-global`. Readers get a 2-command lab.
+(cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global)
 ```
 
-## How Tools Compare
+Why `/tmp`? Because `cursor` checks both `~/.cursor/mcp.json` and `<cwd>/.cursor/mcp.json`. When I ran the command from `$HOME` in the Ubuntu lab, it scanned `~/.cursor/mcp.json` twice and reported 8 rows instead of 6. Changing to `/tmp` deduplicated the output cleanly.
 
-<!-- Reference or embed table from ./comparison.md -->
+![mcp-fingerprints scan-configs output](img/scan-configs.png)
 
-## Defenses & What to Do on Monday
+### Extending Coverage & Handling Real Caveats
 
-1. <!-- Concrete, tool-agnostic action 1 -->
-2. <!-- Concrete, tool-agnostic action 2 -->
-3. <!-- Optional automation using mcp-fingerprints / mcp-vulnerabilities -->
+Every tool has sharp edges you should know before deploying it to 500 laptops:
+
+1. **Redacting `env` in baselines:** `--save-baseline /tmp/baseline.json` writes `snapshot_version: "1.0.0"` with raw `env` values verbatim (including any `AKIA...` or `ghp_...` tokens). Always scrub `env` locally with `jq` before shipping baselines to S3 or your SIEM:
+   ```bash
+   jq '(.servers[]?.env) |= with_entries(.value = "***REDACTED***")' /tmp/baseline.json > /tmp/baseline-redacted.json
+   ```
+2. **Custom internal clients:** You can persist scan defaults (`clients`, `concurrency`, `default_dir`) in `~/.mcp_fingerprints.toml` via `load_user_config()`. However, in `v1.4.33`, passing `--custom-clients` did not surface `~/.mycorp-ai/mcp.json` during auto-scan. Use `--path ~/.mycorp-ai/mcp.json` explicitly for custom corporate config locations.
+3. **Linux Claude Desktop path differences:** On Linux, `mcp-fingerprints` checks `~/.config/claude-desktop/config.json`, whereas some setups use `~/.config/Claude/claude_desktop_config.json`.
+
+---
+
+## 4. Turning the Inventory into a Vulnerability & Drift Report
+
+An inventory alone only tells SecOps *what* exists. Pairing it with [`mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities) (`v1.7.76`, **973 OSV 1.6.0 advisories** as of `2026-12-08`) turns raw config paths into actionable CVE triage.
+
+In the Ubuntu 24.04 lab, I fetched `vulnerabilities.json.gz` and ran:
+
+```bash
+mcp-vuln audit --all-clients
+```
+
+Three things happened immediately:
+1. It auto-downloaded `passports.json.gz` to correlate unpinned packages.
+2. It resolved an unpinned `mcp-server-sqlite` entry in Zed to version `2025.4.25` via passport fingerprinting.
+3. It flagged **6 CRITICAL/HIGH findings** on `@modelcontextprotocol/server-filesystem@0.6.2` (including `CVE-2025-53109` / `GHSA-q66q-fx2p-7w4m` and `CVE-2025-53110` / `GHSA-hc55-p739-j48w`, both patched in `2025.7.1`) and masked all `env` secrets as `***REDACTED***`.
+
+![mcp-vuln audit output](img/mcp-vuln-audit.png)
+
+---
+
+## 5. How Alternative Scanners Compare
+
+Different MCP scanners answer different questions. Content scanners inspect tool descriptions and agent skills with YARA or LLMs; identity and OSV scanners tell you which exact package and CVE sit on disk.
+
+| Capability | mcp-fingerprints | mcp-vuln | Snyk Agent Scan | Cisco MCP Scanner | MCP-Shield |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Auto-discover client configs | ✅ 15 clients | ✅ `audit --all-clients` | ✅ many agents + skills | ✅ `known-configs` | 🟡 a few paths |
+| Works with **no account / API key** | ✅ | ✅ | ⚠️ needs `SNYK_TOKEN` | ✅ core; keys optional for LLM/VT | ✅ (Claude key optional) |
+| Fully offline / air-gapped | ✅ `passports.json.gz` | ✅ `export-airgap`, `--offline` | ➖ uses Snyk API | ✅ static/offline JSON | 🟡 |
+| Scans **without starting servers** | ✅ `--no-probe-live` | ✅ config + OSV match | 🟡 consent prompt | ✅ static mode | ➖ |
+| Server **identity** (package/version) | ✅ tri-layer matching | ✅ `identify --correlate` | ➖ | ➖ | ➖ |
+| Known-CVE matching for MCP | ➖ (by design) | ✅ OSV 1.6 DB | 🟡 general vulns | 🟡 Python deps (`pip-audit`) | ➖ |
+| Prompt-injection in descriptions | 🟡 control-byte sanitizer | 🟡 `probe --analyzers` | ✅ core feature | ✅ YARA + LLM + API | ✅ |
+| Agent **skills** scanning | ➖ | ➖ | ✅ | ➖ | ➖ |
+
+**Honest trade-off:** Snyk Agent Scan and Cisco MCP Scanner are stronger at semantic analysis (YARA rules and LLM inspection of tool descriptions and agent skills). Our tools focus on **offline, zero-account inventory, server identity, and OSV CVE matching**. For high-assurance fleets, run a content scanner *and* an identity/CVE check.
+
+---
+
+## 6. Try It Yourself (2-Command Workstation Lab)
+
+Run this read-only check on your own macOS or Linux workstation without touching any live servers:
+
+```bash
+pip install mcp-fingerprints mcp-vulnerabilities
+(cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global --format table)
+```
+
+If you also want to check custom corporate paths, append `--path ~/.mycorp-ai/mcp.json`.
+
+---
+
+## 7. Defenses & What to Do on Monday
+
+Move from zero visibility to enforced MDM baselines in three steps:
+
+1. **Step 1 (5 mins — Baseline / Audit):**
+   Run `(cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global --format json)` on a reference engineering MacBook or Ubuntu host. Confirm which of the 15 clients are active without executing a single MCP server.
+2. **Step 2 (30 mins — Lock / Policy):**
+   Save a baseline with `--save-baseline`, scrub `env` secrets with `jq`, and run `mcp-vuln audit --all-clients` (with `vulnerabilities.json.gz`). Quarantine unpinned `npx -y` servers and upgrade `@modelcontextprotocol/server-filesystem` to `>= 2025.7.1`.
+3. **Step 3 (Ongoing — Enforcement):**
+   Schedule a weekly Jamf Extension Attribute, Intune proactive remediation, or FleetDM osquery script running `--no-probe-live` from `/tmp`. Alert SecOps on `--fail-on-drift` (exit code `2`) or `mcp-vuln audit --all-clients --format json` findings when new OSV advisories drop.
+
+---
 
 ## References
 
-- [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints)
-- [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities)
-- <!-- External references to link: modelcontextprotocol/servers, microsoft/vscode, snyk/agent-scan. -->
+1. [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints) — Open-source MCP server passport & tool signature knowledge base (`v1.4.33`, 6,675 passports as of `2026-12-08`).
+2. [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities) — Open-source OSV 1.6.0 MCP vulnerability advisory database (`v1.7.76`, 973 advisories as of `2026-12-08`).
+3. [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) — Model Context Protocol Reference Servers.
+4. [microsoft/vscode](https://github.com/microsoft/vscode) — Visual Studio Code (Copilot MCP configuration).
+5. [snyk/agent-scan](https://github.com/snyk/agent-scan) — Security scanner for AI agents, MCP servers, and agent skills.
+6. [GHSA-q66q-fx2p-7w4m / CVE-2025-53109](https://github.com/advisories/GHSA-q66q-fx2p-7w4m) & [GHSA-hc55-p739-j48w / CVE-2025-53110](https://github.com/advisories/GHSA-hc55-p739-j48w) — `@modelcontextprotocol/server-filesystem` path validation bypass advisories (patched in `2025.7.1`).
 
 ---
 
