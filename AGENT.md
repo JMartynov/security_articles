@@ -16,21 +16,27 @@ Each article directory `<category>/<NN-slug>/` contains four pre-populated files
 ### Step-by-Step Workflow
 1. **Pick** the target article folder `<category>/<NN-slug>/` (see [`reports/README.md`](reports/README.md) for the full list).
 2. **Read** [`PERSONAS.md`](PERSONAS.md), `<category>/<NN-slug>/plan.md`, and `<category>/<NN-slug>/comparison.md`.
-3. **Research and verify** (see §5). Every external fact and CLI flag needs a verified source.
-4. **Write** the full article directly inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
-5. **Self-review** against §3 (Persona Alignment & Anti-Boilerplate Rules) and the checklist inside `<category>/<NN-slug>/publishing.md`.
-6. **Update** the status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
-7. **Commit** with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
+3. **Pre-Drafting Discussion with Gemini (if available):**
+   - Check if Google Gemini is reachable via `chrome-devtools-mcp`.
+   - **If available:** Send Gemini the article's full **`Persona & Problem-Fit Card`** and `plan.md` description. Ask Gemini to help refine how best to write the article for that persona, which concrete examples to highlight, and what structure and style will land best.
+   - **If not available:** Explicitly tell the user that Gemini is not available to connect and propose continuing without it.
+4. **Research and verify** (see §5). Every external fact and CLI flag needs a verified source.
+5. **Write** the full article directly inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
+6. **Self-review** against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and the checklist inside `<category>/<NN-slug>/publishing.md`.
+7. **Update** the status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
+8. **Commit** with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
 
 ---
 
 ## 2. Voice & Style
 
 - **Persona:** A hands-on security engineer who builds tools and writes from direct experience. First person ("I") is natural.
+- **Human-readable, short, and concise:** Use plain, direct language. Avoid long expressions, filler phrases, and multi-clause sentences.
+- **Short, clear sentences:** Prefer crisp sentences (12–20 words). Split complex explanations into short sentences or numbered steps.
+- **Structured approach:** Organize every section with clear H2/H3 headings, bullet lists, tables, and runnable examples instead of dense prose. Keep paragraphs short (≤ 3–4 lines).
 - **Tone:** Curious, precise, calm. No fear-mongering, no hype. Avoid words like "revolutionary", "game-changing", or "ultimate".
 - **Show, don't claim:** Every major point should have a code block, a diff, a runnable command with sample output, or a comparison table from `comparison.md`.
 - **Reader first:** Within the first 150 words, the reader knows what problem is being solved and what they will take away.
-- Keep paragraphs short (≤ 4 lines). Use clear H2/H3 headings.
 - Target word count is specified in each article's `plan.md` (±20%).
 
 ---
