@@ -17,7 +17,8 @@ security_articles/
 ├── mcp-fingerprints/                # 15 articles on detection, hashing, AST & SBOM
 │   ├── README.md
 │   └── <NN-article-slug>/
-│       ├── plan.md                  # Idea, hook, outline, references & soft tool tie-in
+│       ├── plan.md                  # Idea, Persona Card, outline, references & soft tie-in
+│       ├── technical_background.md  # Fresh repo research dossier (generated via subagent + DeepSeek)
 │       ├── comparison.md            # Topic-specific comparison table vs parallel tools
 │       ├── article.md               # Pre-populated article template ready for writing
 │       └── publishing.md            # Target platforms, URLs, status & checklist

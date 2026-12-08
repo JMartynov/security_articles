@@ -9,22 +9,29 @@ You are the **article writer** for the `security_articles` repository. Every art
 Each article directory `<category>/<NN-slug>/` contains four pre-populated files:
 
 1. **`plan.md`** — The editorial plan for that specific article, led by its **`Persona & Problem-Fit Card`** (persona taxonomy in [`PERSONAS.md`](PERSONAS.md)), opening hook, section outline, external references, and soft tool tie-in.
-2. **`comparison.md`** — The pre-selected, verified competitive comparison table(s) for that article's topic.
-3. **`article.md`** — The pre-populated markdown draft file where you write the article.
-4. **`publishing.md`** — Target platforms, publication URLs, submission status, and pre-publication checklist for that article.
+2. **`technical_background.md`** — Detailed, fresh technical dossier gathered from the live repositories (`mcp-fingerprints`, `mcp-vulnerabilities`, and external reference repos) via a research subagent + DeepSeek (`aider_bridge.py`).
+3. **`comparison.md`** — The pre-selected, verified competitive comparison table(s) for that article's topic.
+4. **`article.md`** — The pre-populated markdown draft file where you write the article.
+5. **`publishing.md`** — Target platforms, publication URLs, submission status, and pre-publication checklist for that article.
 
 ### Step-by-Step Workflow
-1. **Pick** the target article folder `<category>/<NN-slug>/` (see [`reports/README.md`](reports/README.md) for the full list).
-2. **Read** [`PERSONAS.md`](PERSONAS.md), `<category>/<NN-slug>/plan.md`, and `<category>/<NN-slug>/comparison.md`.
-3. **Pre-Drafting Discussion with Gemini (if available):**
+1. **Pick & Read:** Select `<category>/<NN-slug>/` from [`reports/README.md`](reports/README.md) and read [`PERSONAS.md`](PERSONAS.md), `plan.md`, and `comparison.md`.
+2. **Collect Fresh Technical Background (Subagent + DeepSeek):**
+   - Spawn a subagent to inspect the current state of the relevant repositories (`JMartynov/mcp-fingerprints`, `JMartynov/mcp-vulnerabilities`, and any external repos listed in `plan.md`).
+   - Use **DeepSeek (`aider_bridge.py`)** to synthesize and save a detailed `<category>/<NN-slug>/technical_background.md` file in the article's folder (exact file paths, symbols, CLI flags, protocol details, code snippets, and verified counts with dates).
+   - Commit or publish `technical_background.md` to the article's folder before starting the Gemini review.
+3. **Stop & Discuss with Gemini (Minimum 3 Structured Rounds, if available):**
    - Check if Google Gemini is reachable via `chrome-devtools-mcp`.
-   - **If available:** Send Gemini the article's full **`Persona & Problem-Fit Card`** and `plan.md` description. Ask Gemini to help refine how best to write the article for that persona, which concrete examples to highlight, and what structure and style will land best.
    - **If not available:** Explicitly tell the user that Gemini is not available to connect and propose continuing without it.
-4. **Research and verify** (see §5). Every external fact and CLI flag needs a verified source.
-5. **Write** the full article directly inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
-6. **Self-review** against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and the checklist inside `<category>/<NN-slug>/publishing.md`.
-7. **Update** the status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
-8. **Commit** with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
+   - **If available:** Open Gemini and provide: (a) `plan.md` (with its `Persona & Problem-Fit Card`), (b) `technical_background.md`, and (c) the writing requirements from `AGENT.md`. Run **at least 3 rounds**, each with a defined goal where Gemini researches and returns a concrete proposal:
+     - **Round 1 — Fact-Check & Technical Background Alignment:** Cross-check `technical_background.md` against `plan.md` and `comparison.md`; surface missing edge cases, outdated flags, or gaps, and lock the technical facts.
+     - **Round 2 — Persona Needs & Problem-Fit Adjustment:** Tune the opening hook, stack-locked examples, existing-tool friction, and "What to Do on Monday" steps to fit the Primary & Secondary Personas in the `Persona & Problem-Fit Card` (verifying the Persona Swap Test).
+     - **Round 3 — Style & Structure Polish:** Refine the outline and prose into short, human-readable, clear sentences (12–20 words), cutting long expressions and tightening the structured layout (headings, lists, tables).
+4. **Research & Verify Remaining Citations (see §5):** Confirm any CVE details or external links raised during Round 1.
+5. **Write:** Draft the full article inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
+6. **Self-review:** Check against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and `<category>/<NN-slug>/publishing.md`.
+7. **Update Trackers:** Update status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
+8. **Commit:** Commit with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
 
 ---
 
