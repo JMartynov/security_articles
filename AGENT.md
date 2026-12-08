@@ -37,8 +37,15 @@ Each article directory `<category>/<NN-slug>/` contains five pre-populated files
 5. **Research & Verify Remaining Citations (see §5):** Confirm any CVE details or external links raised during Round 1.
 6. **Write:** Draft the full article inside `<category>/<NN-slug>/article.md` (place companion scripts/labs in `<category>/<NN-slug>/lab/` and images in `<category>/<NN-slug>/img/`).
 7. **Self-review:** Check against §2 (Short & Structured Style), §3 (Persona Alignment & Anti-Boilerplate Rules), and `<category>/<NN-slug>/publishing.md`.
-8. **Update Trackers:** Update status in both `<category>/<NN-slug>/publishing.md` and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
-9. **Commit:** Commit with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
+8. **Final Gemini Review & Bounded Feedback Loop (Max 3 Iterations, if available):**
+   - When `article.md` passes self-review, open the **"Mcp security"** Gemini notebook (`https://gemini.google.com/notebook/e9d7204b-0fda-4239-b8a0-e3c6c1071294`) and submit a **Final Review Prompt** with all materials: `article.md`, `plan.md` (`Persona & Problem-Fit Card`), `technical_background.md`, `scenario_report.md`, `lab/` scripts/outputs, `img/` screenshot dimensions/placement, and `AGENT.md` rules (§2–§6).
+   - **Actionable Feedback Routing:** Address every comment by routing fixes to the exact upstream step where the gap originated:
+     - *Prose, hook, persona fit, or citations* → update `article.md` (and re-verify per §5).
+     - *Lab script, prompt/CLI flags, screenshots, or observed outputs* → return to **Step 3** (update `<category>/<NN-slug>/lab/`, re-run `labrunner`, refresh `img/` and `scenario_report.md`, and run mandatory cleanup).
+     - *Technical background or repo facts* → return to **Step 2** (update `technical_background.md`).
+   - **Re-Review & Loop Cap:** Re-submit the updated article and artifacts to Gemini to confirm the fixes. Repeat until Gemini approves with no blocking issues **or** a strict cap of **3 review-fix iterations** is reached (never loop indefinitely; log any unresolved edge notes after iteration 3 in `publishing.md`).
+9. **Update Trackers:** Update status in both `<category>/<NN-slug>/publishing.md`, [`docs/ARTICLE_EXECUTION_PLAN.md`](docs/ARTICLE_EXECUTION_PLAN.md), and [`reports/README.md`](reports/README.md) (`Planned` → `Draft` → `Review` → `Ready` → `Published`).
+10. **Commit:** Commit with `docs(article-NN): <summary>`. Do not modify other articles in the same commit.
 
 ---
 
