@@ -12,8 +12,8 @@
 | **Comparison File** | [`comparison.md`](comparison.md) |
 | **Primary Audience** | SecOps, IT admins |
 | **Target Word Count** | 1,800 words. |
-| **Current Status** | `Ready` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
-| **Canonical URL** | `-` |
+| **Current Status** | `Published` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
+| **Canonical URL** | `https://jmartynov.github.io/security_articles/mcp-fingerprints/01-fingerprinting-shadow-mcp/` |
 | **Tags / Keywords** | `mcp`, `model-context-protocol`, `ai-security`, `llm-security`, `devsecops` |
 
 ---
@@ -22,7 +22,7 @@
 
 | Platform | Status | Publication Date | Published URL | Views / Reactions / Notes |
 |:---|:---:|:---:|:---|:---|
-| Medium | Planned | - | - | - |
+| Medium | Published | 2026-12-09 | https://medium.com/@gorbunovaelena641/fingerprinting-shadow-mcp-how-to-audit-14-ai-agents-across-your-developer-fleet-b8e11e2c232f | Imported via GitHub Pages + medium.com/p/import |
 | Substack | Planned | - | - | - |
 | Dev.to | Planned | - | - | - |
 | Hacker News / Reddit | Planned | - | - | - |
