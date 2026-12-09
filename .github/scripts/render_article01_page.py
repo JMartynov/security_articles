@@ -183,14 +183,24 @@ def md_to_html(md_text: str) -> tuple[str, str]:
             content = inline_md_to_html(raw_joined)
             if in_section_2:
                 close_list()
-                plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", raw_joined).replace("`", "")
-                if " — " in plain:
-                    head, rest = plain.split(" — ", 1)
-                    sec2_lines.append(f"{num}. {head}")
-                    for part in rest.split("; "):
-                        sec2_lines.append(f"   {part}")
+                if " — " in raw_joined:
+                    head, rest = raw_joined.split(" — ", 1)
+                    parts = [p.strip() for p in rest.split("; ")]
+                    key_part = next((p for p in parts if p.startswith("**Key:**")), "")
+                    path_parts = [p for p in parts if not p.startswith("**Key:**")]
+                    key_clean = key_part.replace("**Key:**", "").strip()
+                    header_html = f"<p><strong>{num}. {inline_md_to_html(head.strip('*'))}</strong>"
+                    if key_clean:
+                        header_html += f" — Schema key: {inline_md_to_html(key_clean)}"
+                    header_html += "</p>"
+                    out.append(header_html)
+                    out.append("<ul>")
+                    for part in path_parts:
+                        part_fixed = part.replace("**All OS:**", "**macOS / Linux / Windows config path:**")
+                        out.append(f"<li>{inline_md_to_html(part_fixed)}</li>")
+                    out.append("</ul>")
                 else:
-                    sec2_lines.append(f"{num}. {plain}")
+                    out.append(f"<p>{num}. {content}</p>")
             elif in_section_7:
                 close_list()
                 out.append(f"<p>{content}</p>")
