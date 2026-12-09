@@ -52,12 +52,19 @@ def md_to_html(md_text: str) -> tuple[str, str]:
     title = "Fingerprinting Shadow MCP"
     list_tag: str | None = None
     in_section_2 = False
+    in_section_7 = False
+    sec2_lines: list[str] = []
 
     def close_list() -> None:
         nonlocal list_tag
         if list_tag:
             out.append(f"</{list_tag}>")
             list_tag = None
+
+    def flush_sec2() -> None:
+        if sec2_lines:
+            out.append("<pre><code>" + html.escape("\n".join(sec2_lines)) + "</code></pre>")
+            sec2_lines.clear()
 
     def next_is_nested(idx: int) -> bool:
         if idx + 1 >= len(lines):
@@ -72,6 +79,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
 
         if stripped.startswith("```"):
             close_list()
+            flush_sec2()
             lang = stripped[3:].strip()
             code_lines: list[str] = []
             i += 1
@@ -85,12 +93,14 @@ def md_to_html(md_text: str) -> tuple[str, str]:
 
         if not stripped:
             close_list()
+            flush_sec2()
             i += 1
             continue
 
         m_img = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
         if m_img:
             close_list()
+            flush_sec2()
             alt = html.escape(m_img.group(1), quote=True)
             rel_src = m_img.group(2).strip()
             abs_src = f"{BASE_URL}/{rel_src.lstrip('./')}"
@@ -103,32 +113,38 @@ def md_to_html(md_text: str) -> tuple[str, str]:
 
         if stripped == "---":
             close_list()
+            flush_sec2()
             out.append("<hr>")
             i += 1
             continue
 
         if stripped.startswith("> "):
             close_list()
+            flush_sec2()
             out.append(f"<blockquote><p>{inline_md_to_html(stripped[2:])}</p></blockquote>")
             i += 1
             continue
 
         if stripped.startswith("### "):
             close_list()
+            flush_sec2()
             out.append(f"<h3>{inline_md_to_html(stripped[4:])}</h3>")
             i += 1
             continue
 
         if stripped.startswith("## "):
             close_list()
+            flush_sec2()
             heading_text = stripped[3:].strip()
             in_section_2 = heading_text.startswith("2.")
+            in_section_7 = heading_text.startswith("7.")
             out.append(f"<h2>{inline_md_to_html(heading_text)}</h2>")
             i += 1
             continue
 
         if stripped.startswith("# "):
             close_list()
+            flush_sec2()
             title = stripped[2:].strip()
             out.append(f"<h1>{inline_md_to_html(title)}</h1>")
             i += 1
@@ -136,6 +152,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
 
         m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
         if m_ul:
+            flush_sec2()
             indent = len(m_ul.group(1))
             text_parts = [m_ul.group(2)]
             while i + 1 < len(lines) and re.match(r"^\s{2,}\S", lines[i + 1]) and not re.match(r"^\s*([-*]|\d+\.|```)", lines[i + 1]):
@@ -162,20 +179,21 @@ def md_to_html(md_text: str) -> tuple[str, str]:
             while i + 1 < len(lines) and re.match(r"^\s{2,}\S", lines[i + 1]) and not re.match(r"^\s*([-*]|\d+\.|```)", lines[i + 1]):
                 i += 1
                 text_parts.append(lines[i].strip())
-            content = inline_md_to_html(" ".join(text_parts))
+            raw_joined = " ".join(text_parts)
+            content = inline_md_to_html(raw_joined)
             if in_section_2:
                 close_list()
-                # Format as <p><strong>N. Client</strong></p><ul><li>...</li></ul> so Medium importer preserves all 15 clients
-                raw_item = m_ol.group(3)
-                if " — " in raw_item:
-                    head, rest = raw_item.split(" — ", 1)
-                    out.append(f"<p><strong>{num}.</strong> {inline_md_to_html(head)}</p>")
-                    out.append("<ul>")
+                plain = re.sub(r"\*\*([^*]+)\*\*", r"\1", raw_joined).replace("`", "")
+                if " — " in plain:
+                    head, rest = plain.split(" — ", 1)
+                    sec2_lines.append(f"{num}. {head}")
                     for part in rest.split("; "):
-                        out.append(f"<li>{inline_md_to_html(part)}</li>")
-                    out.append("</ul>")
+                        sec2_lines.append(f"   {part}")
                 else:
-                    out.append(f"<p>{num}. {content}</p>")
+                    sec2_lines.append(f"{num}. {plain}")
+            elif in_section_7:
+                close_list()
+                out.append(f"<p>{content}</p>")
             elif indent == 0 and next_is_nested(i):
                 close_list()
                 out.append(f"<p>{num}. {content}</p>")
@@ -184,12 +202,12 @@ def md_to_html(md_text: str) -> tuple[str, str]:
                     close_list()
                     out.append("<ol>")
                     list_tag = "ol"
-                content = content.replace("<code>&gt;= 2025.7.1</code>", "<code>2025.7.1+</code>")
                 out.append(f"<li>{content}</li>")
             i += 1
             continue
 
         close_list()
+        flush_sec2()
         para = [stripped]
         while (
             i + 1 < len(lines)
@@ -204,6 +222,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         i += 1
 
     close_list()
+    flush_sec2()
     return title, "\n".join(out)
 
 
