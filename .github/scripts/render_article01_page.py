@@ -80,14 +80,12 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         if stripped.startswith("```"):
             close_list()
             flush_sec2()
-            lang = stripped[3:].strip()
             code_lines: list[str] = []
             i += 1
             while i < len(lines) and not lines[i].strip().startswith("```"):
                 code_lines.append(html.escape(lines[i]))
                 i += 1
-            cls = f' class="language-{html.escape(lang)}"' if lang else ""
-            out.append(f"<pre><code{cls}>" + "\n".join(code_lines) + "</code></pre>")
+            out.append("<pre>" + "\n".join(code_lines) + "</pre>")
             i += 1
             continue
 
