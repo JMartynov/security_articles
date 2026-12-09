@@ -163,7 +163,20 @@ def md_to_html(md_text: str) -> tuple[str, str]:
                 i += 1
                 text_parts.append(lines[i].strip())
             content = inline_md_to_html(" ".join(text_parts))
-            if in_section_2 or (indent == 0 and next_is_nested(i)):
+            if in_section_2:
+                close_list()
+                # Format as <p><strong>N. Client</strong></p><ul><li>...</li></ul> so Medium importer preserves all 15 clients
+                raw_item = m_ol.group(3)
+                if " — " in raw_item:
+                    head, rest = raw_item.split(" — ", 1)
+                    out.append(f"<p><strong>{num}.</strong> {inline_md_to_html(head)}</p>")
+                    out.append("<ul>")
+                    for part in rest.split("; "):
+                        out.append(f"<li>{inline_md_to_html(part)}</li>")
+                    out.append("</ul>")
+                else:
+                    out.append(f"<p>{num}. {content}</p>")
+            elif indent == 0 and next_is_nested(i):
                 close_list()
                 out.append(f"<p>{num}. {content}</p>")
             else:
@@ -171,6 +184,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
                     close_list()
                     out.append("<ol>")
                     list_tag = "ol"
+                content = content.replace("<code>&gt;= 2025.7.1</code>", "<code>2025.7.1+</code>")
                 out.append(f"<li>{content}</li>")
             i += 1
             continue
