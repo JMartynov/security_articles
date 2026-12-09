@@ -50,12 +50,20 @@ def md_to_html(md_text: str) -> tuple[str, str]:
     lines = md_text.splitlines()
     out: list[str] = []
     title = "Fingerprinting Shadow MCP"
-    list_stack: list[tuple[str, int]] = []  # (tag: 'ul'|'ol', indent)
+    list_tag: str | None = None
+    in_section_2 = False
 
-    def close_lists_to(target_indent: int = -1) -> None:
-        while list_stack and list_stack[-1][1] >= target_indent:
-            tag, _ = list_stack.pop()
-            out.append(f"</{tag}>")
+    def close_list() -> None:
+        nonlocal list_tag
+        if list_tag:
+            out.append(f"</{list_tag}>")
+            list_tag = None
+
+    def next_is_nested(idx: int) -> bool:
+        if idx + 1 >= len(lines):
+            return False
+        nxt = lines[idx + 1]
+        return bool(re.match(r"^\s{2,}[-*]\s+", nxt) or re.match(r"^\s{2,}\d+\.\s+", nxt))
 
     i = 0
     while i < len(lines):
@@ -63,7 +71,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         stripped = line.strip()
 
         if stripped.startswith("```"):
-            close_lists_to()
+            close_list()
             lang = stripped[3:].strip()
             code_lines: list[str] = []
             i += 1
@@ -76,13 +84,13 @@ def md_to_html(md_text: str) -> tuple[str, str]:
             continue
 
         if not stripped:
-            close_lists_to()
+            close_list()
             i += 1
             continue
 
         m_img = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
         if m_img:
-            close_lists_to()
+            close_list()
             alt = html.escape(m_img.group(1), quote=True)
             rel_src = m_img.group(2).strip()
             abs_src = f"{BASE_URL}/{rel_src.lstrip('./')}"
@@ -94,31 +102,33 @@ def md_to_html(md_text: str) -> tuple[str, str]:
             continue
 
         if stripped == "---":
-            close_lists_to()
+            close_list()
             out.append("<hr>")
             i += 1
             continue
 
         if stripped.startswith("> "):
-            close_lists_to()
+            close_list()
             out.append(f"<blockquote><p>{inline_md_to_html(stripped[2:])}</p></blockquote>")
             i += 1
             continue
 
         if stripped.startswith("### "):
-            close_lists_to()
+            close_list()
             out.append(f"<h3>{inline_md_to_html(stripped[4:])}</h3>")
             i += 1
             continue
 
         if stripped.startswith("## "):
-            close_lists_to()
-            out.append(f"<h2>{inline_md_to_html(stripped[3:])}</h2>")
+            close_list()
+            heading_text = stripped[3:].strip()
+            in_section_2 = heading_text.startswith("2.")
+            out.append(f"<h2>{inline_md_to_html(heading_text)}</h2>")
             i += 1
             continue
 
         if stripped.startswith("# "):
-            close_lists_to()
+            close_list()
             title = stripped[2:].strip()
             out.append(f"<h1>{inline_md_to_html(title)}</h1>")
             i += 1
@@ -127,44 +137,45 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
         if m_ul:
             indent = len(m_ul.group(1))
-            if not list_stack or indent > list_stack[-1][1]:
-                out.append("<ul>")
-                list_stack.append(("ul", indent))
+            text_parts = [m_ul.group(2)]
+            while i + 1 < len(lines) and re.match(r"^\s{2,}\S", lines[i + 1]) and not re.match(r"^\s*([-*]|\d+\.|```)", lines[i + 1]):
+                i += 1
+                text_parts.append(lines[i].strip())
+            content = inline_md_to_html(" ".join(text_parts))
+            if indent == 0 and next_is_nested(i):
+                close_list()
+                out.append(f"<p>{content}</p>")
             else:
-                while list_stack and list_stack[-1][1] > indent:
-                    tag, _ = list_stack.pop()
-                    out.append(f"</{tag}>")
-                if not list_stack or list_stack[-1][0] != "ul":
-                    if list_stack:
-                        tag, _ = list_stack.pop()
-                        out.append(f"</{tag}>")
+                if list_tag != "ul":
+                    close_list()
                     out.append("<ul>")
-                    list_stack.append(("ul", indent))
-            out.append(f"<li>{inline_md_to_html(m_ul.group(2))}</li>")
+                    list_tag = "ul"
+                out.append(f"<li>{content}</li>")
             i += 1
             continue
 
         m_ol = re.match(r"^(\s*)(\d+)\.\s+(.*)$", line)
         if m_ol:
             indent = len(m_ol.group(1))
-            if not list_stack or indent > list_stack[-1][1]:
-                out.append("<ol>")
-                list_stack.append(("ol", indent))
+            num = m_ol.group(2)
+            text_parts = [m_ol.group(3)]
+            while i + 1 < len(lines) and re.match(r"^\s{2,}\S", lines[i + 1]) and not re.match(r"^\s*([-*]|\d+\.|```)", lines[i + 1]):
+                i += 1
+                text_parts.append(lines[i].strip())
+            content = inline_md_to_html(" ".join(text_parts))
+            if in_section_2 or (indent == 0 and next_is_nested(i)):
+                close_list()
+                out.append(f"<p>{num}. {content}</p>")
             else:
-                while list_stack and list_stack[-1][1] > indent:
-                    tag, _ = list_stack.pop()
-                    out.append(f"</{tag}>")
-                if not list_stack or list_stack[-1][0] != "ol":
-                    if list_stack:
-                        tag, _ = list_stack.pop()
-                        out.append(f"</{tag}>")
+                if list_tag != "ol":
+                    close_list()
                     out.append("<ol>")
-                    list_stack.append(("ol", indent))
-            out.append(f"<li>{inline_md_to_html(m_ol.group(3))}</li>")
+                    list_tag = "ol"
+                out.append(f"<li>{content}</li>")
             i += 1
             continue
 
-        close_lists_to()
+        close_list()
         para = [stripped]
         while (
             i + 1 < len(lines)
@@ -178,7 +189,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         out.append(f"<p>{inline_md_to_html(' '.join(para))}</p>")
         i += 1
 
-    close_lists_to()
+    close_list()
     return title, "\n".join(out)
 
 
