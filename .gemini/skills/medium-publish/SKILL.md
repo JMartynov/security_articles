@@ -50,13 +50,22 @@ Before editing, know every element Medium's rich-text editor supports and what i
 
 ## 2. Step 0: Pre-Evaluate the Article (Before Opening Chrome)
 
-Before automating Chrome, scan the source `article.md` for unsupported elements:
-1. Check for Markdown tables (`^\|`), H4+ headings (`^####`), callouts (`\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION)\]`), YAML frontmatter, LaTeX (`\$\$`), or relative links (`img/`, `./`, `../`).
+Before touching Chrome or rendering HTML, scan the source `article.md` for unsupported elements and use **only** Medium-supported structures from §1:
+1. Check for Markdown tables (`^\|`), nested lists (`^\s{2,}[-*]`), H4+ headings (`^####`), callouts (`\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION)\]`), YAML frontmatter, LaTeX (`\$\$`), or relative links (`img/`, `./`, `../`).
 2. **Ask the user** if any unsupported formatting is present and needs an analog chosen:
-   - **Tables** → Offer analogs: (a) numbered/bulleted list, (b) rendered PNG image of the table, or (c) embedded GitHub Gist.
+   - **Tables** → Offer analogs: (a) `<p><strong>Title</strong></p>` + flat single-level `<ul>` list, (b) rendered PNG image of the table, or (c) embedded GitHub Gist.
+   - **Nested lists (`<ul><ul>` / `<ol><ul>`)** → Flatten into `<p><strong>Group</strong></p>` + single-level `<ul>`, or standalone `<p>` paragraphs.
    - **H4+ headings** → Promote to H2 (`##`) or bold paragraph lead-in.
-   - **Relative links** → Replace with full `https://github.com/...` URLs (local images are pasted separately).
-3. Strip YAML frontmatter and split the article into ordered units: `title`, individual paragraphs/headings/lists/code-blocks, and `img/*.png` markers.
+   - **Relative links** → Replace with full `https://github.com/...` URLs (local images use absolute GitHub Pages URLs or separate paste).
+3. Strip YAML frontmatter before rendering or pasting.
+
+### Medium `p/import` (GitHub Pages HTML) Formatting Rules
+When publishing via static HTML (e.g. `.github/scripts/render_article01_page.py` + `https://medium.com/p/import`) to avoid Cloudflare `403` blocks on CDP browser sessions, enforce these strict rules so Medium's server-side importer drops nothing and creates no duplicate empty boxes:
+* **No `<pre>` / `<pre><code>` tags for CLI snippets:** Medium's `p/import` splits `<pre><code class="...">` or appends a second empty grey code box below `<pre>`. Render fenced bash/CLI blocks as `<p><code>line1</code><br><code>line2</code></p>` (which preserves `--` flags without smart-dash conversion and produces zero empty boxes), or embed a GitHub Gist for long multi-line scripts.
+* **No short `<p>` or `<li>` items (< ~25 chars) with high `<code>` density:** Medium's Readability-based importer silently strips short items (such as `All OS: ...` or `Key: ...`). Combine short metadata into the parent `<p>` header (e.g. `<p><strong>1. Client</strong> — Schema key: <code>mcpServers</code></p>`) and use descriptive labels (`<strong>macOS / Linux / Windows config path:</strong>`).
+* **No `<p>` inside `<blockquote>` and no inter-tag whitespace:** Emit `<blockquote>...</blockquote>` directly and join block tags with `""`.
+* **Absolute image URLs & tags:** Use `<figure><img src="https://...png" alt="..."><figcaption>...</figcaption></figure>` and `<meta name="keywords" content="...">`.
+* **Cache busting on re-import:** Medium's `p/import` caches previously fetched URLs; append `?v=2`, `?v=3`, etc. when re-importing an updated page.
 
 ---
 
