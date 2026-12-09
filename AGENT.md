@@ -53,7 +53,11 @@ Each article directory `<category>/<NN-slug>/` contains five pre-populated files
 
 ## 2. Voice & Style
 
-- **Persona:** A hands-on security engineer who builds tools and writes from direct experience. First person ("I") is natural.
+- **Persona & Perspective:** A hands-on security engineer who builds tools and writes from verified lab work. Use first person ("I") **only** for real actions actually performed (e.g., running the Lima `labrunner` scenario, verifying CLI flags, or inspecting repo behavior).
+- **No Fabricated First-Person Anecdotes:** **NEVER** invent personal experiences or write first-person ("I") stories about things that never happened to the author (e.g., *"I counted the MCP servers on my own laptop—I'd forgotten about seven of them"*).
+- **Hypothetical Third-Party Framing or Real Citations:** When introducing a realistic scenario or persona story:
+  - Use explicit third-party / hypothetical literary framing (e.g., *"Imagine an endpoint engineer..."*, *"Picture a corporate IT admin..."*, *"Consider a SecOps team..."*) so it is unmistakably clear the scenario is illustrative, **or**
+  - Search for and reference real, verifiable articles/reports on the internet with proper citations—never invent facts, quotes, or incidents about real people.
 - **Human-readable, short, and concise:** Use plain, direct language. Avoid long expressions, filler phrases, and multi-clause sentences.
 - **Short, clear sentences:** Prefer crisp sentences (12–20 words). Split complex explanations into short sentences or numbered steps.
 - **Structured approach:** Organize every section with clear H2/H3 headings, bullet lists, tables, and runnable examples instead of dense prose. Keep paragraphs short (≤ 3–4 lines).

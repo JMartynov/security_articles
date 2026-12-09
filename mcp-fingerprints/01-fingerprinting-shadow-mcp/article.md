@@ -17,7 +17,7 @@ references_verified: 2026-12-08
 
 ## The Shadow MCP Blind Spot
 
-While rolling out an approved AI IDE baseline through Jamf and FleetDM, I kept running into the same surprise. Engineers had already wired `npx -y` and `uvx` MCP servers into `~/.cursor/mcp.json`, `~/.claude.json`, and `~/Library/Application Support/Claude/claude_desktop_config.json` weeks before IT published a policy. I counted the MCP servers on my own laptop—I'd forgotten about seven of them.
+Imagine an endpoint engineer rolling out an approved AI IDE baseline through Jamf and FleetDM, only to run into the same surprise across every engineering squad. Developers have already wired `npx -y` and `uvx` MCP servers into `~/.cursor/mcp.json`, `~/.claude.json`, and `~/Library/Application Support/Claude/claude_desktop_config.json` weeks before IT published a policy. On a typical developer laptop, half a dozen forgotten MCP servers can accumulate across multiple editors before anyone notices.
 
 Traditional endpoint and AppSec tooling misses all of this. Jamf inventory tracks `.app` bundles and Homebrew formulas. Dependabot and Trivy scan repository lockfiles. None of them crawl 15 per-user AI client dotfiles or flag plaintext `AWS_*` and `GITHUB_TOKEN` credentials sitting inside `stdio` server `env` blocks.
 
@@ -67,7 +67,7 @@ A simple `find` or osquery rule checking only `mcp.json` misses Zed (`settings.j
 
 When auditing developer endpoints, **never execute untrusted MCP servers during discovery**. A live probe spawns `stdio` commands on every laptop in your fleet. Always run static config parsing first.
 
-To automate this across 15 clients with no API key, I use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`). As of `2026-12-08`, `passports.json.gz` holds **6,675 passports**. I tested this workflow in an isolated, zero-mount Ubuntu 24.04 Lima VM. The lab included shadow configs for Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and `~/.mycorp-ai/mcp.json`.
+To automate this across 15 clients with no API key, you can use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`). As of `2026-12-08`, `passports.json.gz` holds **6,675 passports**. I tested this workflow in an isolated, zero-mount Ubuntu 24.04 Lima VM. The lab included shadow configs for Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and `~/.mycorp-ai/mcp.json`.
 
 ### Avoiding the `$HOME` Double-Count
 
