@@ -254,6 +254,7 @@ def main() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="author" content="Ivan Martynov">
+  <meta name="keywords" content="mcp, model-context-protocol, ai-security, llm-security, devsecops">
   <meta name="description" content="Map where 15 AI clients store MCP configs across macOS, Linux, and Windows, and build a safe read-only fleet inventory without launching untrusted servers.">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:type" content="article">

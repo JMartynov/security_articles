@@ -41,21 +41,60 @@ During a zero-day disclosure, SecOps needs one answer fast: *which laptops ran p
 
 Before picking any scanner, you need a map. Across macOS, Linux, and Windows, AI clients store MCP definitions in different directories and schemas (`mcpServers`, `context_servers`, `extensions`, or nested `projects`).
 
-1. **Claude Desktop** — **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`; **Linux:** `~/.config/claude-desktop/config.json`; **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`; **Key:** `mcpServers`
-2. **Claude Code** — **All OS:** `~/.claude.json`, `<cwd>/.mcp.json`; **Key:** `mcpServers` + `projects`
-3. **Cursor** — **All OS:** `~/.cursor/mcp.json`, `<cwd>/.cursor/mcp.json`; **Key:** `mcpServers`
-4. **Windsurf** — **All OS:** `~/.codeium/windsurf/mcp_config.json`; **Key:** `mcpServers`
-5. **Zed** — **macOS / Linux:** `~/.config/zed/settings.json`; **Windows:** `%LOCALAPPDATA%\Zed\settings.json`; **Key:** `context_servers`
-6. **Cline** — **macOS:** `~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`; **Linux:** `~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`; **Windows:** `%APPDATA%\Code\...\saoudrizwan.claude-dev\...\cline_mcp_settings.json`; **Key:** `mcpServers`
-7. **Roo Code** — **macOS:** `~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json`; **Linux:** `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json`; **Windows:** `%APPDATA%\Code\...\rooveterinaryinc.roo-cline\...\cline_mcp_settings.json`; **Key:** `mcpServers`
-8. **Goose** — **macOS / Linux:** `~/.config/goose/config.yaml`; **Windows:** `%LOCALAPPDATA%\goose\config.yaml`; **Key:** `extensions` (YAML)
-9. **Continue** — **All OS:** `~/.continue/config.json`; **Key:** `mcpServers`
-10. **JetBrains Junie** — **All OS:** `<cwd>/.idea/mcp.json`; **Key:** `mcpServers`
-11. **VS Code / Copilot** — **macOS:** `~/Library/Application Support/Code/User/globalStorage/github.copilot/mcp.json`; **Linux:** `~/.config/Code/User/globalStorage/github.copilot/mcp.json`; **Windows:** `%APPDATA%\Code\User\globalStorage\github.copilot\mcp.json`; **Key:** `mcpServers` / `servers`
-12. **Antigravity** — **All OS:** `~/.gemini/config/mcp_config.json`; **Key:** `mcpServers`
-13. **OpenHands** — **All OS:** `~/.openhands/mcp.json`; **Key:** `mcpServers`
-14. **Trae** — **All OS:** `~/.trae/mcp.json`; **Key:** `mcpServers`
-15. **LM Studio** — **All OS:** `~/.lmstudio/mcp.json`; **Key:** `mcpServers`
+**1. Claude Desktop** — Schema key: `mcpServers`
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Linux:** `~/.config/claude-desktop/config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+**2. Claude Code** — Schema key: `mcpServers` + `projects`
+- **macOS / Linux / Windows config path:** `~/.claude.json`, `<cwd>/.mcp.json`
+
+**3. Cursor** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.cursor/mcp.json`, `<cwd>/.cursor/mcp.json`
+
+**4. Windsurf** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.codeium/windsurf/mcp_config.json`
+
+**5. Zed** — Schema key: `context_servers`
+- **macOS / Linux:** `~/.config/zed/settings.json`
+- **Windows:** `%LOCALAPPDATA%\Zed\settings.json`
+
+**6. Cline** — Schema key: `mcpServers`
+- **macOS:** `~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`
+- **Linux:** `~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`
+- **Windows:** `%APPDATA%\Code\...\saoudrizwan.claude-dev\...\cline_mcp_settings.json`
+
+**7. Roo Code** — Schema key: `mcpServers`
+- **macOS:** `~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json`
+- **Linux:** `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json`
+- **Windows:** `%APPDATA%\Code\...\rooveterinaryinc.roo-cline\...\cline_mcp_settings.json`
+
+**8. Goose** — Schema key: `extensions` (YAML)
+- **macOS / Linux:** `~/.config/goose/config.yaml`
+- **Windows:** `%LOCALAPPDATA%\goose\config.yaml`
+
+**9. Continue** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.continue/config.json`
+
+**10. JetBrains Junie** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `<cwd>/.idea/mcp.json`
+
+**11. VS Code / Copilot** — Schema key: `mcpServers` / `servers`
+- **macOS:** `~/Library/Application Support/Code/User/globalStorage/github.copilot/mcp.json`
+- **Linux:** `~/.config/Code/User/globalStorage/github.copilot/mcp.json`
+- **Windows:** `%APPDATA%\Code\User\globalStorage\github.copilot\mcp.json`
+
+**12. Antigravity** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.gemini/config/mcp_config.json`
+
+**13. OpenHands** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.openhands/mcp.json`
+
+**14. Trae** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.trae/mcp.json`
+
+**15. LM Studio** — Schema key: `mcpServers`
+- **macOS / Linux / Windows config path:** `~/.lmstudio/mcp.json`
 
 A simple `find` or osquery rule checking only `mcp.json` misses Zed (`settings.json`), Goose (`config.yaml`), and Claude Desktop (`claude_desktop_config.json`). You also need to inspect `~/.npm/_npx` and global `npm` caches to catch packages developers ran once and left behind.
 
@@ -116,54 +155,61 @@ Three things happened immediately:
 
 Different MCP scanners answer different questions. Content scanners inspect tool descriptions and agent skills with YARA or LLMs. Identity and OSV scanners tell you which package and CVE sit on disk.
 
-- **Auto-discover client configs**
-  - `mcp-fingerprints`: ✅ 15 clients
-  - `mcp-vuln`: ✅ `audit --all-clients`
-  - `Snyk Agent Scan`: ✅ many agents + skills
-  - `Cisco MCP Scanner`: ✅ `known-configs`
-  - `MCP-Shield`: 🟡 a few paths
-- **Works with no account / API key**
-  - `mcp-fingerprints`: ✅
-  - `mcp-vuln`: ✅
-  - `Snyk Agent Scan`: ⚠️ needs `SNYK_TOKEN`
-  - `Cisco MCP Scanner`: ✅ core; keys optional for LLM/VT
-  - `MCP-Shield`: ✅ (Claude key optional)
-- **Fully offline / air-gapped**
-  - `mcp-fingerprints`: ✅ `passports.json.gz`
-  - `mcp-vuln`: ✅ `export-airgap`, `--offline`
-  - `Snyk Agent Scan`: ➖ uses Snyk API
-  - `Cisco MCP Scanner`: ✅ static/offline JSON
-  - `MCP-Shield`: 🟡
-- **Scans without starting servers**
-  - `mcp-fingerprints`: ✅ `--no-probe-live`
-  - `mcp-vuln`: ✅ config + OSV match
-  - `Snyk Agent Scan`: 🟡 consent prompt
-  - `Cisco MCP Scanner`: ✅ static mode
-  - `MCP-Shield`: ➖
-- **Server identity (package/version)**
-  - `mcp-fingerprints`: ✅ tri-layer matching
-  - `mcp-vuln`: ✅ `identify --correlate`
-  - `Snyk Agent Scan`: ➖
-  - `Cisco MCP Scanner`: ➖
-  - `MCP-Shield`: ➖
-- **Known-CVE matching for MCP**
-  - `mcp-fingerprints`: ➖ (by design)
-  - `mcp-vuln`: ✅ OSV 1.6 DB
-  - `Snyk Agent Scan`: 🟡 general vulns
-  - `Cisco MCP Scanner`: 🟡 Python deps (`pip-audit`)
-  - `MCP-Shield`: ➖
-- **Prompt-injection in descriptions**
-  - `mcp-fingerprints`: 🟡 control-byte sanitizer
-  - `mcp-vuln`: 🟡 `probe --analyzers`
-  - `Snyk Agent Scan`: ✅ core feature
-  - `Cisco MCP Scanner`: ✅ YARA + LLM + API
-  - `MCP-Shield`: ✅
-- **Agent skills scanning**
-  - `mcp-fingerprints`: ➖
-  - `mcp-vuln`: ➖
-  - `Snyk Agent Scan`: ✅
-  - `Cisco MCP Scanner`: ➖
-  - `MCP-Shield`: ➖
+**Auto-discover client configs**
+- `mcp-fingerprints`: ✅ 15 clients
+- `mcp-vuln`: ✅ `audit --all-clients`
+- `Snyk Agent Scan`: ✅ many agents + skills
+- `Cisco MCP Scanner`: ✅ `known-configs`
+- `MCP-Shield`: 🟡 a few paths
+
+**Works with no account / API key**
+- `mcp-fingerprints`: ✅
+- `mcp-vuln`: ✅
+- `Snyk Agent Scan`: ⚠️ needs `SNYK_TOKEN`
+- `Cisco MCP Scanner`: ✅ core; keys optional for LLM/VT
+- `MCP-Shield`: ✅ (Claude key optional)
+
+**Fully offline / air-gapped**
+- `mcp-fingerprints`: ✅ `passports.json.gz`
+- `mcp-vuln`: ✅ `export-airgap`, `--offline`
+- `Snyk Agent Scan`: ➖ uses Snyk API
+- `Cisco MCP Scanner`: ✅ static/offline JSON
+- `MCP-Shield`: 🟡
+
+**Scans without starting servers**
+- `mcp-fingerprints`: ✅ `--no-probe-live`
+- `mcp-vuln`: ✅ config + OSV match
+- `Snyk Agent Scan`: 🟡 consent prompt
+- `Cisco MCP Scanner`: ✅ static mode
+- `MCP-Shield`: ➖
+
+**Server identity (package/version)**
+- `mcp-fingerprints`: ✅ tri-layer matching
+- `mcp-vuln`: ✅ `identify --correlate`
+- `Snyk Agent Scan`: ➖
+- `Cisco MCP Scanner`: ➖
+- `MCP-Shield`: ➖
+
+**Known-CVE matching for MCP**
+- `mcp-fingerprints`: ➖ (by design)
+- `mcp-vuln`: ✅ OSV 1.6 DB
+- `Snyk Agent Scan`: 🟡 general vulns
+- `Cisco MCP Scanner`: 🟡 Python deps (`pip-audit`)
+- `MCP-Shield`: ➖
+
+**Prompt-injection in descriptions**
+- `mcp-fingerprints`: 🟡 control-byte sanitizer
+- `mcp-vuln`: 🟡 `probe --analyzers`
+- `Snyk Agent Scan`: ✅ core feature
+- `Cisco MCP Scanner`: ✅ YARA + LLM + API
+- `MCP-Shield`: ✅
+
+**Agent skills scanning**
+- `mcp-fingerprints`: ➖
+- `mcp-vuln`: ➖
+- `Snyk Agent Scan`: ✅
+- `Cisco MCP Scanner`: ➖
+- `MCP-Shield`: ➖
 
 **Honest trade-off:** Snyk Agent Scan and Cisco MCP Scanner excel at semantic analysis using YARA rules and LLM inspection. Our tools focus on **offline, zero-account inventory, server identity, and OSV CVE matching**. For high-assurance fleets, run both a content scanner and an identity/CVE check.
 
@@ -186,12 +232,11 @@ On PEP 668 hosts (such as modern Ubuntu or Homebrew Python), use `pipx` or `uvx`
 
 Move from zero visibility to enforced MDM baselines in three steps:
 
-1. **Step 1 (5 mins — Baseline / Audit):**
-   Run `(cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global --format json)` on a reference engineering MacBook or Ubuntu host. Confirm which of the 15 clients are active without executing a single MCP server.
-2. **Step 2 (30 mins — Lock / Policy):**
-   Save a baseline with `--save-baseline`, scrub `env` secrets with `jq`, and run `mcp-vuln audit --all-clients` (with `vulnerabilities.json.gz`). Quarantine unpinned `npx -y` servers and upgrade `@modelcontextprotocol/server-filesystem` to `>= 2025.7.1`.
-3. **Step 3 (Ongoing — Enforcement):**
-   Schedule a weekly Jamf Extension Attribute, Intune proactive remediation, or FleetDM osquery script running `--no-probe-live` from `/tmp`. Alert SecOps on `--fail-on-drift` (exit code `2`) or `mcp-vuln audit --all-clients --format json` findings when new OSV advisories drop.
+**Step 1 (5 mins — Baseline / Audit):** Run `(cd /tmp && mcp-fingerprints scan-configs --no-probe-live --scan-global --format json)` on a reference engineering MacBook or Ubuntu host. Confirm which of the 15 clients are active without executing a single MCP server.
+
+**Step 2 (30 mins — Lock / Policy):** Save a baseline with `--save-baseline`, scrub `env` secrets with `jq`, and run `mcp-vuln audit --all-clients` (with `vulnerabilities.json.gz`). Quarantine unpinned `npx -y` servers and upgrade `@modelcontextprotocol/server-filesystem` to `2025.7.1+`.
+
+**Step 3 (Ongoing — Enforcement):** Schedule a weekly Jamf Extension Attribute, Intune proactive remediation, or FleetDM osquery script running `--no-probe-live` from `/tmp`. Alert SecOps on `--fail-on-drift` (exit code `2`) or `mcp-vuln audit --all-clients --format json` findings when new OSV advisories drop.
 
 ---
 
