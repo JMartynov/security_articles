@@ -83,9 +83,9 @@ def md_to_html(md_text: str) -> tuple[str, str]:
             code_lines: list[str] = []
             i += 1
             while i < len(lines) and not lines[i].strip().startswith("```"):
-                code_lines.append(html.escape(lines[i]))
+                code_lines.append(f"<code>{html.escape(lines[i].strip())}</code>")
                 i += 1
-            out.append("<pre>" + "\n".join(code_lines) + "</pre>")
+            out.append("<p>" + "<br>".join(code_lines) + "</p>")
             i += 1
             continue
 
