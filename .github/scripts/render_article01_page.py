@@ -121,7 +121,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
         if stripped.startswith("> "):
             close_list()
             flush_sec2()
-            out.append(f"<blockquote><p>{inline_md_to_html(stripped[2:])}</p></blockquote>")
+            out.append(f"<blockquote>{inline_md_to_html(stripped[2:])}</blockquote>")
             i += 1
             continue
 
@@ -223,7 +223,7 @@ def md_to_html(md_text: str) -> tuple[str, str]:
 
     close_list()
     flush_sec2()
-    return title, "\n".join(out)
+    return title, "".join(out)
 
 
 def main() -> None:
