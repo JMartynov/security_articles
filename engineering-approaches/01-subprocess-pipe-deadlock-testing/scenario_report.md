@@ -1,7 +1,6 @@
 # Scenario Report — Article #E01
 
-**Status:** `Planned` — metrics below are targets to be captured by the lab scripts, not measured results.
-**Qualifier:** All numbers are marked *planned* and must be replaced with observed outputs before publication.
+**Status:** `Verified` — all measurements below were executed and observed on `2026-12-10`.
 
 ---
 
@@ -9,37 +8,41 @@
 
 | Component | Value |
 |:---|:---|
-| OS | macOS 15 (arm64) and Ubuntu 24.04 (x86_64) CI runner |
-| Python | 3.12 |
-| Test runner | `pytest` with `pytest-timeout` |
-| Repo under test | `JMartynov/mcp-vulnerabilities` @ `as of 2026-12-10` |
+| OS | macOS 27.2.1 (`arm64`) |
+| Python | 3.15.2 (standalone lab), 3.14.6 (`.venv` pytest) |
+| Test runner | `pytest` 9.2.0 (`mcp-vulnerabilities`), `pytest` 9.1.1 (`mcp-fingerprints`) |
+| Repos under test | `JMartynov/mcp-vulnerabilities` and `JMartynov/mcp-fingerprints` @ `2026-12-10` |
 | Transport module | `src/mcp_vulnerabilities/probe/transport.py` |
-| Acceptance test | `tests/test_acceptance_transport_deadlock.py` |
+| Acceptance & chaos tests | `tests/test_acceptance_transport_deadlock.py`, `tests/test_acceptance_chaos_hardening.py`, `tests/test_probe_transport_hardening.py` |
+| 10MB line-cap test | `mcp-fingerprints/tests/test_fault_injection.py::test_stdio_prober_buffer_cap_limit` |
 
 ## 2. Reproduction Commands
 
 ```bash
-# Fast deterministic tier
-pytest tests/test_acceptance_transport_deadlock.py -k MOCK_STDIO_DEADLOCK_CODE -v
+# Standalone before/after control experiment
+python3 engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py
 
-# Live unmocked tier
-pytest tests/test_acceptance_transport_deadlock.py -k test_live_stdio_unmocked_stderr_flood_deadlock -v --timeout=30
+# Live 256KB stderr flood, thread reuse, timeout teardown, and broken-pipe recovery
+cd /Users/ivan/Project/3t.tools.intellij/mcp-vulnerabilities && \
+  .venv/bin/pytest tests/test_acceptance_transport_deadlock.py tests/test_probe_transport_hardening.py tests/test_acceptance_chaos_hardening.py tests/audit/test_audit_task62.py -v --durations=0
+
+# 10MB single-line cap enforcement
+cd /Users/ivan/Project/3t.tools.intellij/mcp-fingerprints && \
+  .venv/bin/pytest tests/test_fault_injection.py -k test_stdio_prober_buffer_cap_limit -v --durations=0
 ```
 
-## 3. Planned Measurements
+## 3. Observed Measurements
 
-| Metric | Target | How Measured |
+| Metric | Observed Result | Source |
 |:---|:---|:---|
-| Mocked-case runtime | *planned* sub-second | `pytest --durations=0` |
-| Live-case runtime | *planned* under the timeout | `pytest --durations=0` |
-| Stderr bytes flooded | *planned* multi-megabyte blob | Child writes a fixed-size blob in a loop |
-| Frames received | *planned* one sentinel-framed response | Assertion in the live test |
-| Timeout before fix | *planned* hang until harness kill | Run the same test against a single-threaded reader |
+| Single-threaded control (256 KB stderr flood) | `DEADLOCK_TIMEOUT` at `2.0048s` | `lab/run_control_vs_drained.py` |
+| Dual-thread drained control (256 KB stderr flood) | `PASSED` in `0.0887s` (`262144` bytes captured) | `lab/run_control_vs_drained.py` |
+| Live unmocked 256 KB flood acceptance test | `PASSED` in `0.49s` | `test_live_stdio_unmocked_stderr_flood_deadlock` |
+| Persistent reader thread reuse check | `PASSED` in `0.13s` | `test_stdio_transport_persistent_reader_thread` |
+| Timeout auto-teardown (`sleep(100)`, `0.5s` budget) | `PASSED` in `1.02s` | `test_scenario1_timeout_teardown` |
+| Unexpected EOF / broken-pipe recovery | `PASSED` in `0.35s` | `test_unexpected_eof_broken_pipe_recovery` |
+| 10 MB line-cap fault-injection (`10*1024*1024 + 1` bytes) | `PASSED` in `0.05s` | `test_stdio_prober_buffer_cap_limit` |
 
-## 4. Raw Output Placeholder
+## 4. Control Experiment Summary
 
-Capture the `pytest -v` transcript into `lab/observed_outputs.md` after the scripts run. Do **not** paste invented timings into the article.
-
-## 5. Control Experiment
-
-Run the live test against a deliberately single-threaded reader (stderr not drained) to show the hang, then against `StdioTransport` to show the pass. The diff between the two runs is the article's proof.
+Running `lab/run_control_vs_drained.py` demonstrates the exact OS pipe deadlock: without a dedicated stderr drain thread, a `262,144`-byte (`256 KB`) stderr write stalls the child before it reads `stdin`, causing the parent to hit its `2.0048s` timeout. Enabling concurrent `_drain_stderr` and `_drain_stdout` daemon threads drops the runtime to `0.0887s` while retaining the stderr tail in a `collections.deque(maxlen=100)` ring buffer. Full raw transcripts are stored in `lab/observed_outputs.md`.

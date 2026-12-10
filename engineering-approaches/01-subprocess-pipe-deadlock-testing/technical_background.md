@@ -1,57 +1,52 @@
 # Technical Background — Article #E01
 
-**Verified:** `as of 2026-12-10` against `JMartynov/mcp-vulnerabilities`.
-**Scope:** Read-only dossier of the stdio transport and its acceptance test. No line numbers or timings are asserted without a qualifier.
+**Verified:** `as of 2026-12-10` against `JMartynov/mcp-vulnerabilities` and `JMartynov/mcp-fingerprints`.
+**Scope:** Verified dossier of stdio/SSE transports, 256KB stderr flood deadlock tests, 10MB line-cap enforcement, and broken-pipe / EOF recovery.
 
 ---
 
 ## 1. Repository & Module Map
 
-| Symbol Area | Path |
+| Symbol Area | Repo & Path |
 |:---|:---|
-| Transport implementations | `src/mcp_vulnerabilities/probe/transport.py` |
-| Deadlock acceptance tests | `tests/test_acceptance_transport_deadlock.py` |
+| Transport implementations (`StdioTransport`, `HttpSseTransport`) | `mcp-vulnerabilities`: `src/mcp_vulnerabilities/probe/transport.py` |
+| Deadlock acceptance tests (`MOCK_STDIO_DEADLOCK_CODE`) | `mcp-vulnerabilities`: `tests/test_acceptance_transport_deadlock.py` |
+| Transport hardening & timeout tests | `mcp-vulnerabilities`: `tests/test_probe_transport_hardening.py`, `tests/audit/test_audit_task62.py` |
+| Broken-pipe & malformed RPC chaos tests | `mcp-vulnerabilities`: `tests/test_acceptance_chaos_hardening.py`, `src/mcp_vulnerabilities/proxy/interceptor.py` |
+| 10MB line-cap prober & sandbox reader | `mcp-fingerprints`: `src/mcp_fingerprints/prober.py`, `src/mcp_fingerprints/runtime_sandbox.py` |
+| 10MB buffer-cap fault-injection test | `mcp-fingerprints`: `tests/test_fault_injection.py` |
 
-## 2. Transport Class Hierarchy
+## 2. Transport Class Hierarchy (`mcp-vulnerabilities/probe/transport.py`)
 
-- **`BaseTransport`** — abstract contract implemented by every probe transport. Defines the `start`, `stop`, `send`, and `receive` lifecycle that callers rely on.
-- **`StdioTransport`** — concrete transport that spawns a child process and speaks newline-delimited JSON-RPC over its `stdin`/`stdout` pipes.
-  - `start()` — launches the subprocess and starts the reader threads.
-  - `stop()` — tears down the threads and reaps the process.
-  - `send(payload)` — writes a framed JSON-RPC message to the child's stdin.
-  - `receive()` — returns the next framed message, enforcing a timeout.
-  - `_drain_stdout` — background reader that pulls stdout bytes into the frame parser.
-  - `_drain_stderr` — background reader that continuously drains stderr so the child never blocks on a full stderr pipe.
-  - `last_stderr_lines` — bounded ring buffer of the most recent stderr lines, used for diagnostics when a probe fails.
-- **`HttpSseTransport`** — HTTP/SSE transport. It does not own OS pipes, so the deadlock class described here does not apply; it is referenced as the contrast case.
+- **`BaseTransport(ABC)`** — abstract contract defining `start() -> None`, `stop() -> None`, `send(message: Dict[str, Any]) -> None`, and `receive(timeout: float = 5.0) -> Dict[str, Any]`.
+- **`StdioTransport(BaseTransport)`** — concrete transport spawning `subprocess.Popen(..., stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)`.
+  - `stderr_buffer` — `collections.deque[str]` with `maxlen=100` (bounded 100-line ring buffer).
+  - `last_stderr_lines` (`@property`) — returns `list(self.stderr_buffer)`.
+  - `_drain_stderr()` — daemon thread reading `iter(self.process.stderr.readline, "")` and appending `line.rstrip()` to `self.stderr_buffer`.
+  - `_drain_stdout()` — daemon thread reading `iter(self.process.stdout.readline, "")`, skipping blank lines, parsing JSON with `json.loads(line_str)`, and pushing `(parsed, None)` onto `self._stdout_queue` (`queue.Queue`). Non-JSON lines are appended to `self.stderr_buffer` prefixed with `"stdout noise: "`. On EOF, puts `(None, None)`.
+  - `start()` — launches the child process and starts `_stderr_thread` and `_stdout_thread` as daemon threads.
+  - `stop()` — calls `terminate()`, waits `timeout=2.0`, falls back to `kill()` on `subprocess.TimeoutExpired`, closes `stderr`/`stdin`/`stdout`, sets `self.process = None`, and pushes `(None, None)` onto `self._stdout_queue`.
+  - `send(message)` — writes `json.dumps(message) + "\n"` to `stdin` and flushes.
+  - `receive(timeout: float = 5.0)` — calls `self._stdout_queue.get(timeout=timeout)`. On `queue.Empty`, calls `self.stop()` (auto-teardown) and raises `TransportTimeoutError`. On `msg is None`, raises `TransportError`.
+- **`HttpSseTransport(BaseTransport)`** — HTTP/SSE transport (`timeout: float = 5.0` default). Uses `_SENTINEL = object()` queued onto `self.queue` during `stop()` so blocked `receive()` calls unblock immediately and raise `TransportError("SSE stream closed unexpectedly.")`.
 
 ## 3. Error Surface
 
-- **`TransportError`** — base error raised for transport-level failures (process exit, malformed framing, unreachable endpoint).
-- **`TransportTimeoutError`** — raised when `receive()` exhausts its deadline before a complete frame arrives.
+- **`TransportError(Exception)`** — base transport error.
+- **`TransportTimeoutError(TransportError)`** — raised when `receive()` exceeds `timeout` (triggers `self.stop()` in `StdioTransport`).
+- **`TransportAuthError(TransportError)`** — raised on HTTP 401/403 in `HttpSseTransport`.
+- **`TransportProtocolError(TransportError)`** — raised when `HttpSseTransport` times out waiting for the initial `endpoint` SSE event.
 
-A correct `StdioTransport` fails fast with `TransportTimeoutError` instead of blocking forever when the child stops speaking.
+## 4. 256KB Pipe Deadlock, 10MB Line Cap, and Broken-Pipe Handling
 
-## 4. Framing: `_SENTINEL`
-
-`_SENTINEL` is the frame delimiter used to detect message boundaries on the wire. Tests assert on sentinel-delimited frames rather than partial line reads, which avoids flaky assertions when a payload is split across one or more `read()` calls.
-
-## 5. Acceptance Tests
-
-| Test Symbol | What It Proves |
-|:---|:---|
-| `MOCK_STDIO_DEADLOCK_CODE` | A self-contained Python script string injected as the fake child. The mock writes to stderr in a loop while the transport reads stdout, reproducing the deadlock shape without spawning real workloads. |
-| `test_live_stdio_unmocked_stderr_flood_deadlock` | Spawns a real subprocess with no transport-level mocks, floods stderr past the OS pipe buffer, and asserts that a sentinel-framed response still arrives within the timeout. |
-
-The pair is deliberate: the mocked case runs quickly on every commit, and the live case proves the drain threads behave under the real kernel.
-
-## 6. Why the Deadlock Happens
-
-A pipe holds a bounded amount of unread data (commonly 64 KB on Linux and macOS). If the transport reads only stdout while the child keeps writing to stderr, the child blocks on its stderr `write()` once the buffer is full. The child never reaches its stdout `write()`, the parent never sees a frame, and both sides wait. Draining both streams on independent threads — `_drain_stdout` and `_drain_stderr` — removes the circular wait.
-
-## 7. Facts to Re-Verify Before Publication
-
-- The exact exception inheritance of `TransportTimeoutError` (confirm it derives from `TransportError`).
-- Whether `receive()` exposes a configurable timeout parameter or uses a module-level default.
-- The precise default size of the `last_stderr_lines` ring buffer.
-- Whether `HttpSseTransport` shares the `BaseTransport` lifecycle unchanged.
+1. **256KB Stderr Flood (`mcp-vulnerabilities`):**
+   - `MOCK_STDIO_DEADLOCK_CODE` writes `"A" * 1024 * 256 + "\n"` (256 KB) to `sys.stderr` and flushes before reading `sys.stdin`.
+   - `test_live_stdio_unmocked_stderr_flood_deadlock` spawns a real subprocess via `StdioTransport`, calls `McpProbeClient(transport).connect_and_discover(timeout=5.0)`, and asserts `len(transport.last_stderr_lines) > 0` and `"A" * 100 in transport.last_stderr_lines[-1]`.
+2. **10MB Line Cap (`mcp-fingerprints`):**
+   - `McpStdioProber._read_jsonrpc_response` (`src/mcp_fingerprints/prober.py`) sets `max_bytes = 10 * 1024 * 1024`, reads via `process.stdout.readline(max_bytes)`, and calls `process.kill()` returning `None` if `len(line) >= max_bytes`.
+   - `enqueue_output(out, q, max_bytes=10 * 1024 * 1024)` (`src/mcp_fingerprints/runtime_sandbox.py`) stops reading when `total_bytes > max_bytes`.
+   - `test_stdio_prober_buffer_cap_limit` (`tests/test_fault_injection.py`) injects `b"a" * (10 * 1024 * 1024 + 1)` and asserts `result is None` and `mock_process.kill.assert_called_once()`.
+   - *Verified boundary note:* `StdioTransport._drain_stdout` in `mcp-vulnerabilities` currently calls `readline("")` without a `max_bytes` cap, whereas `mcp-fingerprints` enforces the 10 MB cap.
+3. **Broken Pipes & Unexpected EOF (`mcp-vulnerabilities`):**
+   - `McpStdioProxy.run_stdio` (`src/mcp_vulnerabilities/proxy/interceptor.py`) catches `except (BrokenPipeError, IOError): break` around `stdout.write` and `proc.stdin.write`.
+   - `test_unexpected_eof_broken_pipe_recovery` (`tests/test_acceptance_chaos_hardening.py`) closes `proxy.stdin` immediately and asserts clean exit (`returncode in [0, 1, 2]`) within `timeout=2`.

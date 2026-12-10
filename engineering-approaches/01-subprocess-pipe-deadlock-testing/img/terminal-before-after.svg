@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" rx="14" fill="#0d1117"/>
+  <!-- Window bar -->
+  <rect width="1200" height="44" rx="14" fill="#161b22"/>
+  <circle cx="28" cy="22" r="7" fill="#f85149"/>
+  <circle cx="52" cy="22" r="7" fill="#d29922"/>
+  <circle cx="76" cy="22" r="7" fill="#3fb950"/>
+  <text x="600" y="28" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">E01 Control Experiment &amp; Pytest Verification (macOS arm64)</text>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">
+    <text x="32" y="92" fill="#58a6ff">$ python3 lab/run_control_vs_drained.py</text>
+    <text x="32" y="128" fill="#ff7b72">{"mode": "single_threaded", "status": "DEADLOCK_TIMEOUT", "elapsed_s": 2.0048}</text>
+    <text x="32" y="162" fill="#3fb950">{"mode": "dual_thread_drained", "status": "PASSED", "elapsed_s": 0.0887,</text>
+    <text x="48" y="188" fill="#3fb950">"stderr_lines": 1, "stderr_bytes_last_line": 262144, "response": {"id": 1, "status": "ok"}}</text>
+
+    <line x1="32" y1="220" x2="1168" y2="220" stroke="#30363d" stroke-width="1"/>
+
+    <text x="32" y="260" fill="#58a6ff">$ .venv/bin/pytest tests/test_acceptance_transport_deadlock.py \</text>
+    <text x="48" y="286" fill="#58a6ff">  tests/test_probe_transport_hardening.py tests/test_acceptance_chaos_hardening.py \</text>
+    <text x="48" y="312" fill="#58a6ff">  tests/audit/test_audit_task62.py -v --durations=0</text>
+
+    <text x="32" y="356" fill="#e6edf3">test_live_stdio_unmocked_stderr_flood_deadlock  <tspan fill="#3fb950">PASSED</tspan>  [0.49s]</text>
+    <text x="32" y="388" fill="#e6edf3">test_stdio_transport_persistent_reader_thread   <tspan fill="#3fb950">PASSED</tspan>  [0.13s]</text>
+    <text x="32" y="420" fill="#e6edf3">test_http_sse_transport_queue_and_sentinel      <tspan fill="#3fb950">PASSED</tspan>  [&lt;0.01s]</text>
+    <text x="32" y="452" fill="#e6edf3">test_unexpected_eof_broken_pipe_recovery        <tspan fill="#3fb950">PASSED</tspan>  [0.35s]</text>
+    <text x="32" y="484" fill="#e6edf3">test_malformed_rpc_frame_handling               <tspan fill="#3fb950">PASSED</tspan>  [0.34s]</text>
+    <text x="32" y="516" fill="#e6edf3">test_scenario1_stdio_noise_filtering            <tspan fill="#3fb950">PASSED</tspan>  [0.03s]</text>
+    <text x="32" y="548" fill="#e6edf3">test_scenario1_timeout_teardown                 <tspan fill="#3fb950">PASSED</tspan>  [1.02s]</text>
+    <text x="32" y="586" fill="#3fb950" font-weight="700">============================== 13 passed in 3.00s ==============================</text>
+
+    <line x1="32" y1="620" x2="1168" y2="620" stroke="#30363d" stroke-width="1"/>
+
+    <text x="32" y="660" fill="#58a6ff">$ .venv/bin/pytest tests/test_fault_injection.py -k test_stdio_prober_buffer_cap_limit -v</text>
+    <text x="32" y="696" fill="#e6edf3">test_stdio_prober_buffer_cap_limit              <tspan fill="#3fb950">PASSED</tspan>  [0.05s]</text>
+    <text x="32" y="732" fill="#3fb950" font-weight="700">======================= 1 passed, 3 deselected in 0.05s ========================</text>
+  </g>
+</svg>

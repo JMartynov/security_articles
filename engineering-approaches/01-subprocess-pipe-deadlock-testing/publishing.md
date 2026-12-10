@@ -5,36 +5,44 @@
 | Field | Value |
 |:---|:---|
 | Article ID | `#E01` |
-| Working Title | *Testing Subprocess Pipe Deadlocks: A Pytest Harness for MCP Stdio Transports* |
+| Title | *Testing Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes* |
 | Slug | `01-subprocess-pipe-deadlock-testing` |
-| Subtitle | *Reproducing a stdio pipe deadlock in pytest with a real subprocess, bounded stderr draining, and deterministic sentinel-framed reads.* |
-| Subtitle length | **134 / 255** chars (verified) |
+| Subtitle | *Reproducing a stdio pipe deadlock in pytest with a real subprocess, bounded stderr draining, and deterministic teardown.* |
+| Subtitle length | **121 / 255** chars (verified) |
 | Tags (Dev.to) | `pytest`, `python`, `testing`, `concurrency` |
-| Repo anchor | `JMartynov/mcp-vulnerabilities` |
+| Repo anchor | `JMartynov/mcp-vulnerabilities` + `JMartynov/mcp-fingerprints` |
 | Primary Platform | `Substack` |
-| Status | `Planned` |
+| Status | `Ready` |
 
-## 2. Platform Targets
+## 2. Image Alt Text
 
+- `img/deadlock-topology.png` — *Diagram of a parent test harness blocked on stdout.readline while the child subprocess blocks on stderr.write because the OS stderr pipe buffer is full.*
+- `img/drain-threads.png` — *Architecture diagram showing concurrent _drain_stdout and _drain_stderr daemon threads, _stdout_queue with timeout auto-stop, a 10MB single-line cap, BrokenPipeError loop exit, and a 100-line stderr ring buffer.*
+- `img/pytest-two-tier.png` — *Three-tier pytest matrix showing Tier 1 fault injection (0.05s), Tier 2 live kernel pipes (0.49s flood and 0.13s thread reuse), and Tier 3 EOF and timeout chaos (0.35s to 1.02s).*
+- `img/terminal-before-after.png` — *Terminal capture showing single-threaded DEADLOCK_TIMEOUT at 2.0048s vs dual-thread pass in 0.0887s, plus 13 passed in mcp-vulnerabilities and 1 passed in mcp-fingerprints.*
+
+## 3. Platform Targets
+
+- **Substack** — Primary platform; rendered output staged via `scripts/publish/render_substack.py`.
 - **Medium** — canonical long-form, no pipe tables, converted with `scripts/publish/render_medium.py`.
-- **Substack** — subtitle within 255 chars; no tables; no `<a><code>` links; no language-tagged `text` fences.
 - **Dev.to** — title <= 128 chars; max 4 lowercase alphanumeric tags.
 - **Hacker News / Reddit** — HN title <= 80 chars; Reddit thread links the lab scripts.
 - **LinkedIn / X** — one-post summary each; X <= 280 chars.
 
-## 3. Pre-Publication Checklist
+## 4. Pre-Publication Checklist
 
-- [ ] Subtitle re-counted at **134** chars.
-- [ ] No Markdown pipe tables in the Medium/Substack render.
-- [ ] No `<a><code>...</code></a>` constructs.
-- [ ] No language-tagged `text` fences.
-- [ ] Every metric in the article traces to `scenario_report.md` / `lab/observed_outputs.md`.
-- [ ] `TransportTimeoutError`, `StdioTransport`, `_SENTINEL` spelled exactly as in code.
-- [ ] No first-person anecdote; any scenario framed as hypothetical or cited.
-- [ ] Promoted-repo mentions <= 3.
+- [x] Subtitle re-counted at **121 / 255** chars.
+- [x] No Markdown pipe tables in `article.md` / Substack render.
+- [x] No `<a><code>...</code></a>` constructs.
+- [x] No language-tagged `text` fences.
+- [x] Every metric in `article.md` traces to `scenario_report.md` and `lab/observed_outputs.md`.
+- [x] `TransportTimeoutError`, `StdioTransport`, `_SENTINEL`, `McpStdioProber`, `McpStdioProxy` spelled exactly as in code.
+- [x] No fabricated first-person anecdote; third-person hypothetical framing used.
+- [x] Promoted-repo mentions <= 3 (`JMartynov/mcp-vulnerabilities` and `JMartynov/mcp-fingerprints`).
 
-## 4. Step 8 Review Log
+## 5. Step 8 Review Log
 
 | Round | Reviewer | Focus | Outcome |
 |:---:|:---|:---|:---|
-| — | — | Pending draft | Not started |
+| 1 | Gemini (`Auto` + 4 PNGs) | Prose, 4 attached PNGs, Substack constraints | `CHANGES_REQUIRED` (align Tier 2/3 prose with `pytest-two-tier.png`; tighten Opening/Section 1) |
+| 2 | Gemini (`Auto`) | Verify Tier 2/3 alignment & Opening rewrite | `VERDICT: APPROVED` |
