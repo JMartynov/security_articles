@@ -81,3 +81,33 @@ This document tracks the prioritized writing and publishing plan for `security_a
 - Pivot **`#06`** to *Passing EU AI Act & SOC 2 Audits with Cryptographic MCP Passports* (32 → 38 pts).
 - Sharpen **`#07`** around `readOnlyHint: true` auto-approval bypasses on `delete_*` / `exec_*` tools (36 → 41 pts).
 - Narrow **`#21`** to a 5-minute multi-IDE dotfile audit against 973 OSV advisories (35 → 40 pts).
+
+---
+
+## 4. Engineering Approaches Track (`E01`–`E20`, Primary Destination: Substack)
+
+> **Focus:** Reusable software engineering, testing, CI/CD, data-pipeline, and vulnerability-research patterns (*How did we solve it? Why is it good? Concrete benefits?*) — not tool-usage tutorials.
+> Full 40-candidate evaluation & rubric: [ENGINEERING_ARTICLE_CANDIDATES.md](../reports/ENGINEERING_ARTICLE_CANDIDATES.md).
+
+| Rank | #ID | Short Title | Category | Gemini Score | Destination | Status | Published |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | [E01](../engineering-approaches/01-subprocess-pipe-deadlock-testing/plan.md) | Testing Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes | Testing & Quality Gates | 37/40 | Substack | Planned | Not Published |
+| 2 | [E02](../engineering-approaches/02-two-tier-content-hashing-git-cache/plan.md) | Two-Tier Content Hashing and Parallel Validation Without Git Checkout `mtime` Thrashing | Architecture & Data | 37/40 | Substack | Planned | Not Published |
+| 3 | [E03](../engineering-approaches/03-chaos-tests-state-machines/plan.md) | Chaos Tests for State Machines: Truncated Gzip, Corrupt Backups, Deep JSON, and Concurrent Writes | Testing & Quality Gates | 36/40 | Substack | Planned | Not Published |
+| 4 | [E04](../engineering-approaches/04-ephemeral-duckdb-sqlite-git-json/plan.md) | Querying Git-Backed JSON with Ephemeral DuckDB, SQLite, and In-Memory Fallbacks | Architecture & Data | 35/40 | Substack | Planned | Not Published |
+| 5 | [E05](../engineering-approaches/05-union-find-advisory-fusion/plan.md) | Merging Multi-Source Advisories with Union-Find Aliasing, Severity Arbitration, and Range Unions | Vulnerability Research | 35/40 | Substack | Planned | Not Published |
+| 6 | [E06](../engineering-approaches/06-localhost-only-socket-guard-tests/plan.md) | Stopping Accidental Network Calls in Unit Tests with a Localhost-Only Socket Guard | Testing & Quality Gates | 34/40 | Substack | Planned | Not Published |
+| 7 | [E07](../engineering-approaches/07-time-budgeted-checkpoints-sigterm-tombstones/plan.md) | Surviving CI Timeouts with Time-Budgeted Checkpoints, `SIGTERM` Handlers, and Tombstones | Architecture & Data | 34/40 | Substack | Planned | Not Published |
+| 8 | [E08](../engineering-approaches/08-order-independent-hashing-fuzzy-matching/plan.md) | Order-Independent Schema Hashing and Three-Layer O(1) Fuzzy Matching Across Large Catalogs | Architecture & Data | 34/40 | Substack | Planned | Not Published |
+| 9 | [E09](../engineering-approaches/09-anti-collision-filtering-security-feeds/plan.md) | Filtering Hardware and Mainframe Collisions Out of Multi-Source Security Feeds | Vulnerability Research | 34/40 | Substack | Planned | Not Published |
+| 10 | [E10](../engineering-approaches/10-ast-cli-documentation-parity-gates/plan.md) | Using AST Tests to Fail CI Whenever CLI Flags, Subcommands, or Exit Codes Drift from Docs | Testing & Quality Gates | 33/40 | Substack | Planned | Not Published |
+| 11 | [E11](../engineering-approaches/11-github-actions-workflow-contract-tests/plan.md) | Testing GitHub Actions Workflows as Code: Permissions, Step Order, and Swallowed Errors | Testing & Quality Gates | 33/40 | Substack | Planned | Not Published |
+| 12 | [E12](../engineering-approaches/12-reachability-weighted-taint-scoring/plan.md) | Reachability-Weighted Taint Scoring: Capping Unreachable Noise Without Hiding Real Paths | Vulnerability Research | 33/40 | Substack | Planned | Not Published |
+| 13 | [E13](../engineering-approaches/13-bot-mention-and-cross-repo-guardrails/plan.md) | Stopping Accidental `@Mentions` and Cross-Repo Issue Closures in Automated Bots | CI/CD & Automation | 33/40 | Substack | Planned | Not Published |
+| 14 | [E14](../engineering-approaches/14-post-release-hash-drift-tamper-detection/plan.md) | Catching Post-Release Tampering When Tool Digests Change Without a Version Bump | Vulnerability Research | 33/40 | Substack | Planned | Not Published |
+| 15 | [E15](../engineering-approaches/15-permutation-fuzzing-and-index-budgets/plan.md) | 500x Permutation Fuzzing and Sub-Second Index Budgets for Deterministic Code | Testing & Quality Gates | 32/40 | Substack | Planned | Not Published |
+| 16 | [E16](../engineering-approaches/16-staggered-cross-repo-delta-workflows/plan.md) | Staggered Cross-Repo Workflows Gated by Substantive Security Delta Hashes | CI/CD & Automation | 32/40 | Substack | Planned | Not Published |
+| 17 | [E17](../engineering-approaches/17-two-stage-air-gapped-container-sandbox/plan.md) | Two-Stage Air-Gapped Containers for Safely Inspecting Untrusted Repositories | Vulnerability Research | 32/40 | Substack | Planned | Not Published |
+| 18 | [E18](../engineering-approaches/18-offline-catalog-hex-shards-virtualization/plan.md) | Fast Offline Catalogs via 32 Hex Shards, Stale-While-Revalidate, and DOM Virtualization | Architecture & Data | 32/40 | Substack | Planned | Not Published |
+| 19 | [E19](../engineering-approaches/19-isolating-immutable-contracts-frozen-purls/plan.md) | Isolating Immutable Contracts from Mutable Risk Data with Frozen Models and PURLs | Architecture & Data | 31/40 | Substack | Planned | Not Published |
+| 20 | [E20](../engineering-approaches/20-minimal-breaking-upgrade-target-solver/plan.md) | Computing Minimal-Breaking Upgrade Targets from Discontinuous Version Ranges | Vulnerability Research | 31/40 | Substack | Planned | Not Published |
