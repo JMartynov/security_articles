@@ -1,6 +1,6 @@
 ---
 name: reddit-article
-description: Write and adapt technical engineering articles into safe, non-ban, human-style, source-code-anchored Reddit posts (reddit.md) for r/Python, r/ExperiencedDevs, r/mcp, r/netsec, and r/cybersecurity.
+description: Write and adapt technical engineering articles into safe, non-ban, human-style, source-code-anchored Reddit posts (reddit.md) targeting r/mcp, r/devops, and r/cybersecurity.
 ---
 
 # Reddit Technical Article Writing & Adaptation Skill
@@ -36,8 +36,12 @@ Use this skill whenever writing a new Reddit-targeted technical post or adapting
 
 ## 2. Safe, Anti-Ban & Non-Aggressive Posting Rules
 
-1. **9:1 Community Participation & No Cross-Post Blasting:**
-   - Keep self-referencing posts to a small fraction (`<= 10%`) of overall Reddit activity. Never blast identical copy across 4–5 subreddits simultaneously—stagger posts and tailor the angle/title to each community.
+1. **9:1 Community Participation & Approved Target Subreddits (`r/mcp`, `r/devops`, `r/cybersecurity` Only):**
+   - **Approved Target Pool (Strict):** Only target **one** best-fit primary community per article from these three approved subreddits:
+     1. **`r/mcp`** — MCP tooling, protocol deep dives, server/probe mechanics (supports inline PNGs).
+     2. **`r/devops`** — CI/CD, GitHub Actions, workflow/timeout reliability (supports inline PNGs; requires top personal affiliation disclaimer).
+     3. **`r/cybersecurity`** — SecOps, fleet defense, supply-chain/credential security (no inline PNGs; max `1x/week` & `< 10%` self-promo).
+   - Keep self-referencing posts to `<= 10%` (`9:1`) of overall Reddit activity and never blast identical copy across multiple subreddits simultaneously.
 2. **Strip Newsletter & Marketing Scaffolds:**
    - Remove Substack/Medium headers, subscriber CTAs, "About the tools" promotional footers, and listicle templates ("What to do on Monday"). Write as an engineer sharing a debugging/design write-up, never as a brand.
 3. **Transparent, Minimal Author Disclosure:**

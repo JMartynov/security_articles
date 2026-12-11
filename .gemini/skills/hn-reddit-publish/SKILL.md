@@ -12,7 +12,7 @@ Use this skill when preparing submissions for **Hacker News** (`news.ycombinator
   - No official write API (web submission only).
   - **Title:** Strictly **`<= 80` characters**, neutral technical tone (no marketing hype; use `Show HN:` only when launching a tool/project).
   - **Body / Comment:** Link submission to `canonical_url` + optional top-level plain-text comment (only `*italics*`, 2-space indented code blocks, and links). No inline images.
-* **Reddit (`r/Python`, `r/ExperiencedDevs`, `r/mcp`, `r/netsec`, `r/cybersecurity`):**
+* **Reddit (Approved Targets Only: `r/mcp`, `r/devops`, `r/cybersecurity`):**
   - **Title:** `<= 300` characters (`60–110` recommended); check subreddit rules and required post flair before submitting.
   - **Markup:** Reddit-flavored Markdown supports fenced ```` ``` ```` code blocks (use 4-space indentation if targeting `old.reddit.com`), compact tables (`<= 3–4` cols), blockquotes, and lists (avoid `~~~` fences and raw HTML).
   - For self-contained technical text posts (`reddit.md`), follow the dedicated [`reddit-article`](../reddit-article/SKILL.md) skill (anti-ban guardrails, full-source-code & reproduction referencing, and human peer-to-peer tone).
