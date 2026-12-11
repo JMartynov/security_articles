@@ -17,6 +17,8 @@ references_verified: 2026-12-10
 
 > **TL;DR:** For **Python SDK, CLI, and MCP runtime maintainers** whose CI jobs hang when probing noisy child processes over `stdin`/`stdout`, unread `stderr` pipes stall single-threaded `subprocess` readers once the OS buffer fills. This guide shows how to use a three-tier `pytest` harness—combining `10 MB` line-cap fault injection, live `256 KB` `stderr` flood tests, and `BrokenPipeError` EOF checks—to catch pipe deadlocks, OOMs, and zombie processes before they reach production.
 
+*While building [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities)—an open-source MCP security scanner and probe—I ran into CI hangs caused by noisy child processes filling OS `stderr` pipe buffers. Here is the three-tier `pytest` pattern I used to catch those deadlocks early, and how you can apply it to any Python `subprocess` transport.*
+
 ---
 
 ## 1. The CI Hang That Mocks Never Catch
@@ -176,4 +178,4 @@ Add both a fast mocked 10 MB fault-injection unit test and an unmocked 256 KB li
 
 ---
 
-*Disclosure: The transport patterns and observed test timings in this article come from the open-source [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities) and [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints) repositories, verified locally on 2026-12-10.*
+*About the tools: I created and actively maintain [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints) (an open-source MCP server passport and tool-signature catalog) and [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities) (an open-source MCP security scanner and OSV advisory database), which serve to inventory, fingerprint, and audit MCP servers across developer fleets and CI pipelines. You're welcome to have a look at the repositories, try them out, or share feedback if you're building in this space. (All transport patterns and test timings above were verified locally on 2026-12-10.)*

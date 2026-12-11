@@ -55,6 +55,7 @@ Each article directory `<category>/<NN-slug>/` contains five pre-populated files
 
 - **Persona & Perspective:** A hands-on security engineer who builds tools and writes from verified lab work. Use first person ("I") **only** for real actions actually performed (e.g., running the Lima `labrunner` scenario, verifying CLI flags, or inspecting repo behavior).
 - **No Fabricated First-Person Anecdotes:** **NEVER** invent personal experiences or write first-person ("I") stories about things that never happened to the author (e.g., *"I counted the MCP servers on my own laptop—I'd forgotten about seven of them"*).
+- **Author Origin Note (Top of Article, Required):** Right after the `TL;DR` (or opening hook), include a short, conversational 1–2 sentence origin note grounded in real work on your repositories, naming the product type and linking the repo: *"While building [JMartynov/<repo>](https://github.com/JMartynov/<repo>)—an open-source <short product type>—I ran into <specific problem>. Here is the practical solution that worked and how it transfers to other <target stack> projects."* Keep it factual, human-readable, and non-aggressive.
 - **Hypothetical Third-Party Framing or Real Citations:** When introducing a realistic scenario or persona story:
   - Use explicit third-party / hypothetical literary framing (e.g., *"Imagine an endpoint engineer..."*, *"Picture a corporate IT admin..."*, *"Consider a SecOps team..."*) so it is unmistakably clear the scenario is illustrative, **or**
   - Search for and reference real, verifiable articles/reports on the internet with proper citations—never invent facts, quotes, or incidents about real people.
@@ -103,7 +104,8 @@ Do **not** mention or promote any other repository owned by the author.
 - Mention our tools **at most 2–3 times** per article, keeping ~90% of the article valuable on its own.
 - Use the comparison matrix in the folder's `comparison.md` to name parallel tools (`snyk/agent-scan`, `cisco-ai-defense/mcp-scanner`, `modelcontextprotocol/inspector`, `docker/mcp-gateway`, etc.) fairly and accurately.
 - State what our tool **doesn't** do where relevant. Honesty builds trust.
-- Keep the disclosure footer at the bottom of `article.md`.
+- Keep the **Extended Bottom Invitation Footer** at the bottom of `article.md` (warm, low-pressure, linking both repositories and what they serve to do):
+  > *About the tools: I created and actively maintain [JMartynov/mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints) (an open-source MCP server passport and tool-signature catalog) and [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities) (an open-source MCP security scanner and OSV advisory database), which serve to inventory, fingerprint, and audit MCP servers across developer fleets and CI pipelines. You're welcome to have a look at the repositories, try them out, or share feedback if you're building in this space.*
 
 **Don't**
 - No "best", "only", "#1" claims, no star-count bragging, and no repeated calls to action.

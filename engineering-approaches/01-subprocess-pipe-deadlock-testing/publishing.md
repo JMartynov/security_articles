@@ -38,6 +38,7 @@
 - [x] Every metric in `article.md` traces to `scenario_report.md` and `lab/observed_outputs.md`.
 - [x] `TransportTimeoutError`, `StdioTransport`, `_SENTINEL`, `McpStdioProber`, `McpStdioProxy` spelled exactly as in code.
 - [x] No fabricated first-person anecdote; third-person hypothetical framing used.
+- [x] Top origin note and extended bottom invitation footer present (per `AGENT.md` §2 & §4).
 - [x] Promoted-repo mentions <= 3 (`JMartynov/mcp-vulnerabilities` and `JMartynov/mcp-fingerprints`).
 
 ## 5. Step 8 Review Log
