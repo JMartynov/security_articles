@@ -36,8 +36,11 @@ Use this skill whenever writing a new Reddit-targeted technical post or adapting
 
 ## 2. Safe, Anti-Ban & Non-Aggressive Posting Rules
 
-1. **9:1 Community Participation & No Cross-Post Blasting:**
-   - Keep self-referencing posts to a small fraction (`<= 10%`) of overall Reddit activity. Never blast identical copy across 4–5 subreddits simultaneously—stagger posts and tailor the angle/title to each community.
+1. **9:1 Community Participation & 1-to-3 Staggered Distribution:**
+   - Every article targets **3 Reddit communities (1 Primary + 2 Staggered Alternates)** tailored to its topic (e.g., `r/Python`, `r/mcp`, `r/ExperiencedDevs`, `r/netsec`, `r/cybersecurity`, `r/devops`, `r/dataengineering`).
+   - Keep self-referencing posts to `<= 10%` (`9:1`) of overall Reddit activity. **Never** blast identical copy across all 3 subreddits simultaneously:
+     1. Publish to **Primary** first and reply to comments for `30–60` minutes.
+     2. Wait `24–72` hours before posting to **Alternate 1**, then **Alternate 2**, adjusting the **Title**, **Opening Hook**, and **Flair** to each subreddit's rules (e.g., `r/ExperiencedDevs` requires architecture/trade-off framing rather than tool showcases).
 2. **Strip Newsletter & Marketing Scaffolds:**
    - Remove Substack/Medium headers, subscriber CTAs, "About the tools" promotional footers, and listicle templates ("What to do on Monday"). Write as an engineer sharing a debugging/design write-up, never as a brand.
 3. **Transparent, Minimal Author Disclosure:**
