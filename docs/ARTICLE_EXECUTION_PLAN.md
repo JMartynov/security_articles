@@ -91,7 +91,7 @@ This document tracks the prioritized writing and publishing plan for `security_a
 
 | Rank | #ID | Short Title | Category | Gemini Score | Destination | Status | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [E01](../engineering-approaches/01-subprocess-pipe-deadlock-testing/plan.md) | Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes | Testing & Quality Gates | 37/40 | Substack | Ready | Not Published |
+| 1 | [E01](../engineering-approaches/01-subprocess-pipe-deadlock-testing/plan.md) | Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes | Testing & Quality Gates | 37/40 | Substack | Published | [Substack](https://imartynov.substack.com/p/testing-python-streaming-subprocesses) |
 | 2 | [E02](../engineering-approaches/02-two-tier-content-hashing-git-cache/plan.md) | Two-Tier Content Hashing and Parallel Validation Without Git Checkout `mtime` Thrashing | Architecture & Data | 37/40 | Substack | Planned | Not Published |
 | 3 | [E03](../engineering-approaches/03-chaos-tests-state-machines/plan.md) | Chaos Tests for State Machines: Truncated Gzip, Corrupt Backups, Deep JSON, and Concurrent Writes | Testing & Quality Gates | 36/40 | Substack | Planned | Not Published |
 | 4 | [E04](../engineering-approaches/04-ephemeral-duckdb-sqlite-git-json/plan.md) | Querying Git-Backed JSON with Ephemeral DuckDB, SQLite, and In-Memory Fallbacks | Architecture & Data | 35/40 | Substack | Planned | Not Published |

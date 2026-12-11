@@ -13,8 +13,13 @@
 | Tags (Substack) | `python`, `Software Engineering`, `Concurrency`, `testing`, `DevOps` |
 | Repo anchor | `JMartynov/mcp-vulnerabilities` + `JMartynov/mcp-fingerprints` |
 | Primary Platform | `Substack` |
+| Substack Post ID | `228861287` |
 | Substack Draft URL | `https://imartynov.substack.com/publish/post/228861287` |
-| Status | `Draft Staged (Substack)` |
+| Substack Dashboard URL | `https://imartynov.substack.com/publish/posts/detail/228861287/share-center` |
+| Published URL | `https://imartynov.substack.com/p/testing-python-streaming-subprocesses` |
+| Share URL | `https://imartynov.substack.com/p/testing-python-streaming-subprocesses?r=4rg7k6&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true` |
+| Published At | `2026-12-11 12:50` (local) |
+| Status | `Published (Substack)` |
 
 ## 2. Image Alt Text
 
@@ -25,7 +30,7 @@
 
 ## 3. Platform Targets
 
-- **Substack** — Primary platform; rendered output staged via `scripts/publish/render_substack.py`.
+- **Substack** — **Published** (`2026-12-11 12:50`) at `https://imartynov.substack.com/p/testing-python-streaming-subprocesses` (Post ID `228861287`, 5 tags: `python`, `Software Engineering`, `Concurrency`, `testing`, `DevOps`; 4 PNG diagrams uploaded to `substackcdn.com`; staged via Chrome draft workflow and sent via Substack Publish dialog).
 - **Medium** — canonical long-form, no pipe tables, converted with `scripts/publish/render_medium.py`.
 - **Dev.to** — title <= 128 chars; max 4 lowercase alphanumeric tags.
 - **Hacker News / Reddit** — HN title <= 80 chars; Reddit thread links the lab scripts.

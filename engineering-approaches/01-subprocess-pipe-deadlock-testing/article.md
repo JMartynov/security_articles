@@ -4,7 +4,7 @@ title: "Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB
 directory: engineering-approaches/01-subprocess-pipe-deadlock-testing
 audience: "Python SDK & CLI maintainers, CI/CD & DevSecOps engineers"
 target_length: "2,000 words"
-status: Ready
+status: Published
 tools_mentioned:
   - JMartynov/mcp-vulnerabilities
   - JMartynov/mcp-fingerprints
