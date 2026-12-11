@@ -95,3 +95,60 @@ Inputs:
 - Verified Reproduction Commands & Outputs: {{REPRO_COMMANDS_AND_SCRIPTS}}
 - Honest Limitations / Backlog: {{KNOWN_LIMITATIONS_OR_BACKLOG}}
 ```
+
+---
+
+## 6. Subreddit-Specific Repo & Tool Capabilities Matrix (Verified `2026-12-11`)
+
+Every rule below was verified directly against each subreddit's live `/submit/` composer and `/about/rules.json` on `2026-12-11`. Always check whether a subreddit allows repo links and inline images **before** drafting `reddit.md`.
+
+### 1. `r/mcp` — **YES (Best & Easiest for MCP Tooling + Repo Deep Dives)**
+- **Composer Capabilities:** Inline `Image`, `Video`, and `Link Embed` **enabled**; flair optional.
+- **Proofed Rules:**
+  - **Rule 1 (*No waitlists*):** *"If you are working on a service, you are welcome to share it with the community after its fully launched... we don't allow links to announcements of future-services."*
+  - **Rule 2 (*No AI generated slop*):** *"AI-generated slop used to promote random services, usually disguised as sensational topics like MCP security... will result in a ban."*
+  - **Rule 3 (*No astroturfing*):** *"Self-promotion is allowed with proper disclosure. Anyone caught promoting their product while pretending to be an unaffiliated user will be permanently banned."*
+  - **Rule 4 (*Use showcase tag to share your work*):** *"If you've built something in the MCP ecosystem, use showcase tag to indicate authorship and intent of demonstrating your work to others."*
+- **How to Post:** Full self-contained article + inline PNG screenshots + direct GitHub links + explicit authorship + Showcase tag.
+
+### 2. `r/devops` — **YES (Self-Contained Discussion + Top Affiliation Disclaimer)**
+- **Composer Capabilities:** Inline `Image` and `Link Embed` **enabled**; flair **required** (`*`).
+- **Proofed Rules:**
+  - **Rule 1 (*Submissions must include discussion information*):** *"Can't be just a link, but also commentary about a link."*
+  - **Rule 4 (*Self Promotion / Vendors / Personal Affiliation Disclaimer*):** *"Self promotion goes in the weekly self promotion thread. Any personal affiliation with a product or tool must be fully disclosed at the top of a post or comment. We won't mind you promoting projects you're part of but if this is your sole purpose in this subreddit we don't want it... Note that posts should be as self-contained as possible and not link to external blogs. This is not a space to funnel traffic."*
+  - **Rule 5 (*Low-Effort / Low-Quality Content Not Allowed*):** Bans AI content dumps and stealth marketing.
+  - **Rule 7 (*No shortened URLs*).**
+- **How to Post:** Put pure tool promos in the weekly self-promotion thread; for main-feed CI/CD architecture articles referencing your repo, put a **clear affiliation disclaimer at the very top**, keep the post **fully self-contained** (do not funnel traffic to an external blog), and embed inline PNGs.
+
+### 3. `r/cybersecurity` — **YES (Problem-First, Max 1x/Week & `< 10%`, No Inline Images)**
+- **Composer Capabilities:** `Link Embed` + `AMA` only (**inline `Image` uploads disabled**); flair **required** (`*`).
+- **Proofed Rules:**
+  - **Rule 2 (*Must be relevant to cybersecurity professionals*).**
+  - **Rule 5 (*No advertising*):** *"Educational articles or blogs that contain advertisement to a service are to flair their posts with 'Corporate Blog.' Soliciting DMs/calls/etc... may also result in a ban."*
+  - **Rule 6 (*No excessive promotion*):** *"All promotion (i.e. self-promotion) on this subreddit must be both: Under 10% of your posts and comments on this subreddit. Once per week at most per promoted entity."*
+- **How to Post:** Lead with the SecOps defense/problem, disclose authorship transparently, link PNGs via GitHub `blob/main/...` (since inline images are disabled), and keep self-promo strictly `<= 1x/week` and `< 10%`.
+
+### 4. `r/dataengineering` — **YES (Max 1x/Month, Brand Affiliate Flag, No "Feedback" Solicitation)**
+- **Composer Capabilities:** Inline `Image`, `Video`, and `Link Embed` **enabled**; flair **required** (`*`).
+- **Proofed Rules:**
+  - **Rule 4 (*Limit self-promotion posts/comments to once a month*):** *"We allow self promotion once per month."*
+  - **Rule 5 (*No shill/opaque marketing*):** *"If you work for a company/have any interest in the entity you are promoting, you must clearly state your relationship. For posts, you must distinguish the post with the Brand Affiliate flag and adhere to the promotion limits."*
+  - **Rule 6 (*No recruiting, solicitation, or networking posts*):** Explicitly bans *"Best tester invites"* and *'"Does anybody need this tool?" or "looking for feedback" type posts'*.
+  - **Rule 9 (*No AI generated content/text*):** *"Posting heavily AI generated/assisted content/text into the subreddit is not allowed and will result in a permaban."*
+  - **Rule 11 (*All links are reviewed*):** *"If you post a link, it will be added to our queue. Please do not delete your post or alter it to try and get it to publish."*
+- **How to Post:** Only for data-pipeline articles (e.g. DuckDB/SQLite over Git-backed JSON), max `1x/month`, enable the **Brand Affiliate** switch, and never ask *"looking for feedback?"*.
+
+### 5. `r/netsec` — **NO for Tool Posts (Link-Only Research Articles Only)**
+- **Composer Capabilities:** **Requires `Link Embed`, `Video`, or `AMA`** (plain text-only posts and inline `Image` uploads are **disabled**).
+- **Proofed Rules:**
+  - **Rule 1 (*Always link to the original source*).**
+  - **Rule 8 (*No tool posts*):** *"We do not accept links to tool/exploit code or READMEs - please post these in the monthly discussion/tool thread instead. We do accept links to quality technical posts explaining what is innovative about a tool."*
+  - **Rule 9 (*No AI-generated posts*):** *"LLM-generated posts are not welcome."*
+- **How to Post:** **Never** post a GitHub tool repo or README directly on the main feed. Submit a **link post** to an original, deeply technical research article (e.g., on Substack) explaining the vulnerability/technique, or use the monthly discussion/tool thread for raw repos.
+
+### 6. `r/Python` — **NO for Main-Feed Showcases (Pure Python Engineering or Pinned Showcase Thread Only)**
+- **Composer Capabilities:** Inline `Image` uploads **disabled**; flair **required** (`*`: `Discussion`, `News`, `Showcase`).
+- **Proofed Rules:**
+  - **Rule 1 (*No showcase posts*):** *"Due to an increase of showcases featuring AI content such as working with multiple AI models or wrappers around APIs, this is no longer allowed. Please post your showcases in the appropriate monthly showcase post or a daily thread instead."* (Live Post Guidance also warns that main-feed showcase/GitHub posts *"will most likely be downvoted and reported by the community into oblivion"*.)
+  - **Rule 8 (*No Banned Links*):** *"Banned links can include Medium.com and similar content and paywalled content."*
+- **How to Post:** On the main feed, use **Option A** (pure Python/`pytest` engineering post-mortem with `Discussion` flair, **no** repo links or project-showcase framing; let interested readers find repos via your Reddit profile or comment replies). Put direct repo showcases only in the pinned monthly showcase thread.
