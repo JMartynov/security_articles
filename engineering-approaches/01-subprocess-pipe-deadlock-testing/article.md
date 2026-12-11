@@ -1,8 +1,21 @@
-# Testing Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes
+---
+id: E01
+title: "Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes"
+directory: engineering-approaches/01-subprocess-pipe-deadlock-testing
+audience: "Python SDK & CLI maintainers, CI/CD & DevSecOps engineers"
+target_length: "2,000 words"
+status: Ready
+tools_mentioned:
+  - JMartynov/mcp-vulnerabilities
+  - JMartynov/mcp-fingerprints
+references_verified: 2026-12-10
+---
+
+# Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes
 
 *Reproducing a stdio pipe deadlock in pytest with a real subprocess, bounded stderr draining, and deterministic teardown.*
 
-> **TL;DR:** Unread `stderr` pipes stall single-threaded `subprocess` readers once a child fills the OS buffer before writing `stdout`. A three-tier `pytest` harness catches 256 KB pipe deadlocks, 10 MB single-line OOMs, and broken pipes before CI hangs.
+> **TL;DR:** For **Python SDK, CLI, and MCP runtime maintainers** whose CI jobs hang when probing noisy child processes over `stdin`/`stdout`, unread `stderr` pipes stall single-threaded `subprocess` readers once the OS buffer fills. This guide shows how to use a three-tier `pytest` harness—combining `10 MB` line-cap fault injection, live `256 KB` `stderr` flood tests, and `BrokenPipeError` EOF checks—to catch pipe deadlocks, OOMs, and zombie processes before they reach production.
 
 ---
 

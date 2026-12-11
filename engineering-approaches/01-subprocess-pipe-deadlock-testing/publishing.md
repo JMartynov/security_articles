@@ -5,7 +5,7 @@
 | Field | Value |
 |:---|:---|
 | Article ID | `#E01` |
-| Title | *Testing Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes* |
+| Title | *Testing Python Streaming Subprocesses Against 256KB Pipe Deadlocks, 10MB Lines, and Broken Pipes* |
 | Slug | `01-subprocess-pipe-deadlock-testing` |
 | Subtitle | *Reproducing a stdio pipe deadlock in pytest with a real subprocess, bounded stderr draining, and deterministic teardown.* |
 | Subtitle length | **121 / 255** chars (verified) |
