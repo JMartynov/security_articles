@@ -24,8 +24,10 @@ Use this skill whenever writing a new Reddit-targeted technical post or adapting
 4. **Character Limits & Feed Fold:**
    - **Title:** `<= 300` characters hard cap (aim for **`60–110` characters**; front-load the concrete problem and outcome in the first **`60–80` characters** before feed truncation).
    - **Body:** `<= 40,000` characters (`<= 10,000` for comments). Front-load the hook in the first 2–3 sentences before the feed "Read More" fold.
-5. **Images:**
-   - Standard Markdown image syntax (`![alt](url)`) does **not** render inline images in Reddit text posts. Keep technical deep dives as **self-contained text posts** (not bare link posts), and rely on crisp prose, minimal code blocks, and GitHub source links.
+5. **Images & Screenshots in Text Posts:**
+   - Standard Markdown image syntax (`![alt](url)`) does **not** render inline images in Reddit Markdown Mode.
+   - However, **New Reddit's Rich Text ("Fancy Pants") editor on desktop web DOES support inline PNG/JPG screenshots and diagrams** (drag-and-drop, paste, or click the image icon; Reddit hosts them on `preview.redd.it` and renders them inline on New Reddit and the mobile app). Note that individual subreddits can disable inline images in text posts.
+   - Therefore, keep technical deep dives as **self-contained text posts** and embed explicit placement markers with captions inside `reddit.md` (e.g., `**[INSERT IMAGE: img/terminal-before-after.png — Caption...]**`), pasting the Markdown first, switching to Rich Text to drop in the PNGs, and ensuring the surrounding prose still stands alone if a target subreddit disables images.
 6. **Links & Flairs:**
    - **Zero** URL shorteners (`bit.ly`, `t.co`) and **zero** UTM/tracking parameters (`?utm_source=...`). Use clean canonical GitHub `blob/main/...` URLs.
    - Always specify a **Target Subreddit** and **Suggested Flair** (e.g., `r/Python`: *Intermediate* or *Showcase*; `r/mcp`: *Technical / Deep Dive* or *Open Source*; `r/ExperiencedDevs`: *Discussion* or *Architecture*). Missing flair often triggers Automoderator removal.
@@ -64,7 +66,9 @@ Use this skill whenever writing a new Reddit-targeted technical post or adapting
 Every technical Reddit post must give readers direct, clickable paths to inspect the full code and reproduce the results locally:
 1. **Clickable GitHub File Links:** Link exact `https://github.com/<owner>/<repo>/blob/main/<path>` URLs for every module discussed.
 2. **Exact Symbol Anchors:** Name the exact classes, functions, constants, and test names (`StdioTransport._drain_stderr`, `McpStdioProber`, `max_bytes = 10 * 1024 * 1024`, `test_live_stdio_unmocked_stderr_flood_deadlock`). Only include line numbers if directly verified in the current file.
-3. **Reproducible Lab & Test Commands:** Include the exact runnable command(s), script paths (`lab/...`), environment assumptions (OS/arch/Python version), and observed output summary.
+3. **Reproducible Lab & Test Commands:** Include both:
+   - A **minimal self-contained copy-paste repro script and fixed script** (when the pattern can be demonstrated in ~10–25 lines of stdlib code) so readers can verify the failure and fix in one command before cloning.
+   - Exact repo script/test paths (`lab/...`), runnable CLI / `pytest` commands, environment assumptions (OS/arch/Python version), and observed output summary.
 4. **Focused Snippets Only:** Paste only the decisive 4–10 lines inline and point readers to the full GitHub files for complete context.
 
 ---
