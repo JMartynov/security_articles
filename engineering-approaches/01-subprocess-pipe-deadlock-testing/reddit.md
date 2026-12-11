@@ -11,7 +11,8 @@ While building an open-source MCP security scanner ([`mcp-vulnerabilities`](http
 
 If a child process writes ~256 KB to `stderr` while the parent only reads `stdout`, the OS kernel pipe buffer fills up (often 16 KB–64 KB on macOS and Linux) and blocks the child inside `write()`. Because `unittest.mock` and `io.StringIO` have no kernel pipe buffer, mocks never trigger that circular wait until you run against real OS pipes.
 
-**[INSERT IMAGE: `img/deadlock-topology.png` — *Circular wait topology: parent blocks on `stdout.readline()` while child blocks on `stderr.write()` once the OS pipe buffer fills.*]**
+![Circular wait topology: parent blocks on stdout.readline() while child blocks on stderr.write()](img/deadlock-topology.png)
+*Figure 1: Circular wait topology — parent blocks on `stdout.readline()` while child blocks on `stderr.write()` once the OS pipe buffer fills. (When posting in Reddit Rich Text editor, drop `img/deadlock-topology.png` here.)*
 
 ### Minimal Repro vs. Fixed Script (Copy-Paste & Run)
 
@@ -106,7 +107,8 @@ if len(line) >= max_bytes:
 
 4. **Clean `BrokenPipeError` exit in proxy loops:** In `McpStdioProxy`, `stdin`/`stdout` forwarding loops catch `(BrokenPipeError, IOError)` and `break` cleanly when a downstream consumer disconnects early or a child crashes mid-frame, instead of spinning or dumping unhandled pipe tracebacks.
 
-**[INSERT IMAGE: `img/drain-threads.png` — *Dual daemon reader architecture (`_drain_stderr` -> 100-line `deque`, `_drain_stdout` -> `_stdout_queue`), 10 MB line cap, `_SENTINEL` wakeup, and `BrokenPipeError` exit.*]**
+![Dual daemon reader architecture showing _drain_stderr, _drain_stdout, 10 MB line cap, _SENTINEL wakeup, and BrokenPipeError exit](img/drain-threads.png)
+*Figure 2: Dual daemon reader architecture (`_drain_stderr` -> 100-line `deque`, `_drain_stdout` -> `_stdout_queue`), 10 MB line cap, `_SENTINEL` wakeup, and `BrokenPipeError` exit. (Drop `img/drain-threads.png` here in Reddit Rich Text editor.)*
 
 ### Splitting the `pytest` Suite into Three Tiers
 
@@ -116,7 +118,8 @@ Testing all three failure modes with one style didn't work well: live subprocess
 - **Tier 2 — Live kernel pipes (`0.49s`):** Spawns an unmocked Python child script that flushes `"A" * 1024 * 256 + "\n"` to `sys.stderr` before entering its `stdin` JSON-RPC loop, exceeding default OS pipe buffers on both macOS and Linux CI runners (`test_live_stdio_unmocked_stderr_flood_deadlock`).
 - **Tier 3 — EOF and timeout chaos (`0.35s`–`1.02s`):** Closes `proxy.stdin` immediately to verify `BrokenPipeError` exit (`test_unexpected_eof_broken_pipe_recovery`), and runs a `time.sleep(100)` child against a `0.5s` timeout to confirm `terminate()`/`kill()` cleanup (`test_scenario1_timeout_teardown`).
 
-**[INSERT IMAGE: `img/pytest-two-tier.png` — *Three-tier `pytest` test matrix covering 10 MB fault injection (`0.05s`), 256 KB live kernel pipe floods (`0.49s`), and EOF/timeout chaos (`0.35s`–`1.02s`).*]**
+![Three-tier pytest test matrix covering 10 MB fault injection, 256 KB live kernel pipe floods, and EOF/timeout chaos](img/pytest-two-tier.png)
+*Figure 3: Three-tier `pytest` test matrix covering 10 MB fault injection (`0.05s`), 256 KB live kernel pipe floods (`0.49s`), and EOF/timeout chaos (`0.35s`–`1.02s`). (Drop `img/pytest-two-tier.png` here in Reddit Rich Text editor.)*
 
 ### Full Source Code & Reproduction
 
@@ -145,7 +148,8 @@ Observed results on macOS `27.2.1` (`arm64`, Python `3.15.2`, `.venv` Python `3.
 - **`mcp-vulnerabilities` live + chaos `pytest` suite:** `13 passed in 3.00s` (`test_live_stdio_unmocked_stderr_flood_deadlock` in `0.49s`, `test_stdio_transport_persistent_reader_thread` in `0.13s`, `test_unexpected_eof_broken_pipe_recovery` in `0.35s`, `test_scenario1_timeout_teardown` in `1.02s`).
 - **`mcp-fingerprints` line-cap check:** `1 passed in 0.05s` (`test_stdio_prober_buffer_cap_limit`).
 
-**[INSERT IMAGE: `img/terminal-before-after.png` — *Terminal output comparing the `2.0048s` single-threaded `DEADLOCK_TIMEOUT` against the `0.0887s` dual-thread pass and `pytest` suites.*]**
+![Terminal output comparing 2.0048s single-threaded DEADLOCK_TIMEOUT against 0.0887s dual-thread pass and pytest suites](img/terminal-before-after.png)
+*Figure 4: Terminal output comparing the `2.0048s` single-threaded `DEADLOCK_TIMEOUT` against the `0.0887s` dual-thread pass and `pytest` suites. (Drop `img/terminal-before-after.png` here in Reddit Rich Text editor.)*
 
 ### Limitations & Open Backlog
 
