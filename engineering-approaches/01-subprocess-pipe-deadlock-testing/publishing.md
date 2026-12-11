@@ -54,3 +54,4 @@
 |:---:|:---|:---|:---|
 | 1 | Gemini (`Auto` + 4 PNGs) | Prose, 4 attached PNGs, Substack constraints | `CHANGES_REQUIRED` (align Tier 2/3 prose with `pytest-two-tier.png`; tighten Opening/Section 1) |
 | 2 | Gemini (`Auto`) | Verify Tier 2/3 alignment & Opening rewrite | `VERDICT: APPROVED` |
+| 1 (Reddit) | Gemini (`Auto` + 4 refreshed PNGs) | `reddit.md` + 4 PNGs, anti-ban tone, isolated repro & source links | `VERDICT: APPROVED` (2 non-blocking polishes applied) |

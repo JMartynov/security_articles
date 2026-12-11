@@ -135,7 +135,7 @@ All implementations, `pytest` suites, and the standalone control lab are open so
   [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py)
   [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py)
 
-To run the standalone control comparison in an isolated Python runtime from the `security_articles` repo root:
+To run the standalone control comparison in an isolated Python runtime from the `security_articles` repo root (equivalent to `python3 -I lab/run_control_vs_drained.py` inside the article directory, as shown in Figure 4):
 
 ```bash
 python3 -I engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py
