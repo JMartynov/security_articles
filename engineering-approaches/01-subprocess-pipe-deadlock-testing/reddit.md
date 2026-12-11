@@ -114,12 +114,12 @@ if len(line) >= max_bytes:
 
 Testing all three failure modes with one style didn't work well: live subprocesses are slow for 10 MB byte-allocation loops, while mocks cannot reproduce kernel pipe deadlocks. Splitting the tests into three tiers kept feedback fast:
 
-- **Tier 1 — Fast fault injection (`0.05s`):** Mocks `process.stdout.readline` to return `b"a" * (10 * 1024 * 1024 + 1)` and asserts `result is None` and `mock_process.kill.assert_called_once()` (`test_stdio_prober_buffer_cap_limit`).
-- **Tier 2 — Live kernel pipes (`0.49s`):** Spawns an unmocked Python child script that flushes `"A" * 1024 * 256 + "\n"` to `sys.stderr` before entering its `stdin` JSON-RPC loop, exceeding default OS pipe buffers on both macOS and Linux CI runners (`test_live_stdio_unmocked_stderr_flood_deadlock`).
-- **Tier 3 — EOF and timeout chaos (`0.35s`–`1.02s`):** Closes `proxy.stdin` immediately to verify `BrokenPipeError` exit (`test_unexpected_eof_broken_pipe_recovery`), and runs a `time.sleep(100)` child against a `0.5s` timeout to confirm `terminate()`/`kill()` cleanup (`test_scenario1_timeout_teardown`).
+- **Tier 1 — Fast fault injection (`0.08s`):** Mocks `process.stdout.readline` to return `b"a" * (10 * 1024 * 1024 + 1)` and asserts `result is None` and `mock_process.kill.assert_called_once()` (`test_stdio_prober_buffer_cap_limit`).
+- **Tier 2 — Live kernel pipes (`0.07s`):** Spawns an unmocked Python child script that flushes `"A" * 1024 * 256 + "\n"` to `sys.stderr` before entering its `stdin` JSON-RPC loop, exceeding default OS pipe buffers on both macOS and Linux CI runners (`test_live_stdio_unmocked_stderr_flood_deadlock`).
+- **Tier 3 — EOF and timeout chaos (`0.34s`–`1.02s`):** Closes `proxy.stdin` immediately to verify `BrokenPipeError` exit (`test_unexpected_eof_broken_pipe_recovery`), and runs a `time.sleep(100)` child against a `0.5s` timeout to confirm `terminate()`/`kill()` cleanup (`test_scenario1_timeout_teardown`).
 
 ![Three-tier pytest test matrix covering 10 MB fault injection, 256 KB live kernel pipe floods, and EOF/timeout chaos](img/pytest-two-tier.png)
-*Figure 3: Three-tier `pytest` test matrix covering 10 MB fault injection (`0.05s`), 256 KB live kernel pipe floods (`0.49s`), and EOF/timeout chaos (`0.35s`–`1.02s`). (Drop `img/pytest-two-tier.png` here in Reddit Rich Text editor.)*
+*Figure 3: Three-tier `pytest` test matrix covering 10 MB fault injection (`0.08s`), 256 KB live kernel pipe floods (`0.07s`), and EOF/timeout chaos (`0.34s`–`1.02s`). (Drop `img/pytest-two-tier.png` here in Reddit Rich Text editor.)*
 
 ### Full Source Code & Reproduction
 
@@ -135,21 +135,21 @@ All implementations, `pytest` suites, and the standalone control lab are open so
   [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py)
   [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py)
 
-To run the standalone control comparison from the `security_articles` repo root:
+To run the standalone control comparison in an isolated Python runtime from the `security_articles` repo root:
 
 ```bash
-python3 engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py
+python3 -I engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py
 ```
 
-Observed results on macOS `27.2.1` (`arm64`, Python `3.15.2`, `.venv` Python `3.14.6`):
+Observed results from the isolated run on macOS (`arm64`, `python3 -I` and isolated `pytest` cache):
 
-- **Single-threaded control (`single_threaded`):** `DEADLOCK_TIMEOUT` at `2.0048s` (parent blocked on `stdout.readline()`, child blocked on `stderr.write()`).
-- **Dual-thread drained (`dual_thread_drained`):** `PASSED` in `0.0887s`, capturing `1` line (`262,144` bytes) in the 100-line ring buffer and decoding the JSON-RPC response cleanly.
-- **`mcp-vulnerabilities` live + chaos `pytest` suite:** `13 passed in 3.00s` (`test_live_stdio_unmocked_stderr_flood_deadlock` in `0.49s`, `test_stdio_transport_persistent_reader_thread` in `0.13s`, `test_unexpected_eof_broken_pipe_recovery` in `0.35s`, `test_scenario1_timeout_teardown` in `1.02s`).
-- **`mcp-fingerprints` line-cap check:** `1 passed in 0.05s` (`test_stdio_prober_buffer_cap_limit`).
+- **Single-threaded control (`single_threaded`):** `DEADLOCK_TIMEOUT` at `2.0053s` (parent blocked on `stdout.readline()`, child blocked on `stderr.write()`).
+- **Dual-thread drained (`dual_thread_drained`):** `PASSED` in `0.1078s`, capturing `1` line (`262,144` bytes) in the 100-line ring buffer and decoding the JSON-RPC response cleanly.
+- **`mcp-vulnerabilities` live + chaos `pytest` suite:** `13 passed in 2.64s` (`test_live_stdio_unmocked_stderr_flood_deadlock` in `0.07s`, `test_stdio_transport_persistent_reader_thread` in `0.13s`, `test_unexpected_eof_broken_pipe_recovery` in `0.34s`, `test_scenario1_timeout_teardown` in `1.02s`).
+- **`mcp-fingerprints` line-cap check:** `1 passed, 3 deselected in 0.08s` (`test_stdio_prober_buffer_cap_limit`).
 
-![Terminal output comparing 2.0048s single-threaded DEADLOCK_TIMEOUT against 0.0887s dual-thread pass and pytest suites](img/terminal-before-after.png)
-*Figure 4: Terminal output comparing the `2.0048s` single-threaded `DEADLOCK_TIMEOUT` against the `0.0887s` dual-thread pass and `pytest` suites. (Drop `img/terminal-before-after.png` here in Reddit Rich Text editor.)*
+![Terminal output comparing 2.0053s single-threaded DEADLOCK_TIMEOUT against 0.1078s dual-thread pass and pytest suites](img/terminal-before-after.png)
+*Figure 4: Isolated environment terminal output comparing the `2.0053s` single-threaded `DEADLOCK_TIMEOUT` against the `0.1078s` dual-thread pass and `pytest` suites. (Drop `img/terminal-before-after.png` here in Reddit Rich Text editor.)*
 
 ### Limitations & Open Backlog
 

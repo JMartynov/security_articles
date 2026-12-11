@@ -5,33 +5,38 @@
   <circle cx="28" cy="22" r="7" fill="#f85149"/>
   <circle cx="52" cy="22" r="7" fill="#d29922"/>
   <circle cx="76" cy="22" r="7" fill="#3fb950"/>
-  <text x="600" y="28" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">E01 Control Experiment &amp; Pytest Verification (macOS arm64)</text>
+  <text x="600" y="28" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">E01 Isolated Environment Verification (python3 -I &amp; isolated pytest cache, macOS arm64)</text>
 
-  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">
-    <text x="32" y="92" fill="#58a6ff">$ python3 lab/run_control_vs_drained.py</text>
-    <text x="32" y="128" fill="#ff7b72">{"mode": "single_threaded", "status": "DEADLOCK_TIMEOUT", "elapsed_s": 2.0048}</text>
-    <text x="32" y="162" fill="#3fb950">{"mode": "dual_thread_drained", "status": "PASSED", "elapsed_s": 0.0887,</text>
-    <text x="48" y="188" fill="#3fb950">"stderr_lines": 1, "stderr_bytes_last_line": 262144, "response": {"id": 1, "status": "ok"}}</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">
+    <text x="32" y="84" fill="#58a6ff">$ python3 -I minimal_repro.py &amp;&amp; python3 -I minimal_fixed.py</text>
+    <text x="32" y="114" fill="#ff7b72">REPRO: DEADLOCK_TIMEOUT: child blocked in stderr.write(), parent blocked in stdout.readline()</text>
+    <text x="32" y="144" fill="#3fb950">FIXED: PASSED: ok | stderr_bytes: 262144</text>
 
-    <line x1="32" y1="220" x2="1168" y2="220" stroke="#30363d" stroke-width="1"/>
+    <line x1="32" y1="168" x2="1168" y2="168" stroke="#30363d" stroke-width="1"/>
 
-    <text x="32" y="260" fill="#58a6ff">$ .venv/bin/pytest tests/test_acceptance_transport_deadlock.py \</text>
-    <text x="48" y="286" fill="#58a6ff">  tests/test_probe_transport_hardening.py tests/test_acceptance_chaos_hardening.py \</text>
-    <text x="48" y="312" fill="#58a6ff">  tests/audit/test_audit_task62.py -v --durations=0</text>
+    <text x="32" y="200" fill="#58a6ff">$ python3 -I lab/run_control_vs_drained.py</text>
+    <text x="32" y="232" fill="#ff7b72">{"mode": "single_threaded", "status": "DEADLOCK_TIMEOUT", "elapsed_s": 2.0053}</text>
+    <text x="32" y="264" fill="#3fb950">{"mode": "dual_thread_drained", "status": "PASSED", "elapsed_s": 0.1078,</text>
+    <text x="48" y="290" fill="#3fb950">"stderr_lines": 1, "stderr_bytes_last_line": 262144, "response": {"id": 1, "status": "ok"}}</text>
 
-    <text x="32" y="356" fill="#e6edf3">test_live_stdio_unmocked_stderr_flood_deadlock  <tspan fill="#3fb950">PASSED</tspan>  [0.49s]</text>
-    <text x="32" y="388" fill="#e6edf3">test_stdio_transport_persistent_reader_thread   <tspan fill="#3fb950">PASSED</tspan>  [0.13s]</text>
-    <text x="32" y="420" fill="#e6edf3">test_http_sse_transport_queue_and_sentinel      <tspan fill="#3fb950">PASSED</tspan>  [&lt;0.01s]</text>
-    <text x="32" y="452" fill="#e6edf3">test_unexpected_eof_broken_pipe_recovery        <tspan fill="#3fb950">PASSED</tspan>  [0.35s]</text>
-    <text x="32" y="484" fill="#e6edf3">test_malformed_rpc_frame_handling               <tspan fill="#3fb950">PASSED</tspan>  [0.34s]</text>
-    <text x="32" y="516" fill="#e6edf3">test_scenario1_stdio_noise_filtering            <tspan fill="#3fb950">PASSED</tspan>  [0.03s]</text>
-    <text x="32" y="548" fill="#e6edf3">test_scenario1_timeout_teardown                 <tspan fill="#3fb950">PASSED</tspan>  [1.02s]</text>
-    <text x="32" y="586" fill="#3fb950" font-weight="700">============================== 13 passed in 3.00s ==============================</text>
+    <line x1="32" y1="316" x2="1168" y2="316" stroke="#30363d" stroke-width="1"/>
 
-    <line x1="32" y1="620" x2="1168" y2="620" stroke="#30363d" stroke-width="1"/>
+    <text x="32" y="348" fill="#58a6ff">$ .venv/bin/pytest -o cache_dir=/tmp/e01_pytest/mv tests/test_acceptance_transport_deadlock.py \</text>
+    <text x="48" y="374" fill="#58a6ff">  tests/test_probe_transport_hardening.py tests/test_acceptance_chaos_hardening.py tests/audit/test_audit_task62.py -v</text>
 
-    <text x="32" y="660" fill="#58a6ff">$ .venv/bin/pytest tests/test_fault_injection.py -k test_stdio_prober_buffer_cap_limit -v</text>
-    <text x="32" y="696" fill="#e6edf3">test_stdio_prober_buffer_cap_limit              <tspan fill="#3fb950">PASSED</tspan>  [0.05s]</text>
-    <text x="32" y="732" fill="#3fb950" font-weight="700">======================= 1 passed, 3 deselected in 0.05s ========================</text>
+    <text x="32" y="414" fill="#e6edf3">test_live_stdio_unmocked_stderr_flood_deadlock  <tspan fill="#3fb950">PASSED</tspan>  [0.07s]</text>
+    <text x="32" y="444" fill="#e6edf3">test_stdio_transport_persistent_reader_thread   <tspan fill="#3fb950">PASSED</tspan>  [0.13s]</text>
+    <text x="32" y="474" fill="#e6edf3">test_http_sse_transport_queue_and_sentinel      <tspan fill="#3fb950">PASSED</tspan>  [&lt;0.01s]</text>
+    <text x="32" y="504" fill="#e6edf3">test_unexpected_eof_broken_pipe_recovery        <tspan fill="#3fb950">PASSED</tspan>  [0.34s]</text>
+    <text x="32" y="534" fill="#e6edf3">test_malformed_rpc_frame_handling               <tspan fill="#3fb950">PASSED</tspan>  [0.37s]</text>
+    <text x="32" y="564" fill="#e6edf3">test_scenario1_stdio_noise_filtering            <tspan fill="#3fb950">PASSED</tspan>  [0.03s]</text>
+    <text x="32" y="594" fill="#e6edf3">test_scenario1_timeout_teardown                 <tspan fill="#3fb950">PASSED</tspan>  [1.02s]</text>
+    <text x="32" y="630" fill="#3fb950" font-weight="700">============================== 13 passed in 2.64s ==============================</text>
+
+    <line x1="32" y1="658" x2="1168" y2="658" stroke="#30363d" stroke-width="1"/>
+
+    <text x="32" y="692" fill="#58a6ff">$ .venv/bin/pytest -o cache_dir=/tmp/e01_pytest/mf tests/test_fault_injection.py -k test_stdio_prober_buffer_cap_limit -v</text>
+    <text x="32" y="726" fill="#e6edf3">test_stdio_prober_buffer_cap_limit              <tspan fill="#3fb950">PASSED</tspan>  [&lt;0.01s]</text>
+    <text x="32" y="762" fill="#3fb950" font-weight="700">======================= 1 passed, 3 deselected in 0.08s ========================</text>
   </g>
 </svg>

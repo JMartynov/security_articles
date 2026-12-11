@@ -6,7 +6,7 @@
   <!-- Tier 1 -->
   <rect x="90" y="190" width="440" height="540" rx="16" fill="#161b22" stroke="#58a6ff" stroke-width="3"/>
   <text x="310" y="250" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Tier 1: Fast Fault Injection</text>
-  <text x="310" y="305" fill="#3fb950" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.05s</text>
+  <text x="310" y="305" fill="#3fb950" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.08s</text>
   <rect x="125" y="350" width="370" height="120" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="310" y="395" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">10MB + 1 byte single line</text>
   <text x="310" y="430" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" text-anchor="middle">Asserts process.kill() &amp; None</text>
@@ -16,7 +16,7 @@
   <!-- Tier 2 -->
   <rect x="580" y="190" width="440" height="540" rx="16" fill="#161b22" stroke="#3fb950" stroke-width="3"/>
   <text x="800" y="250" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Tier 2: Live Kernel Pipes</text>
-  <text x="800" y="305" fill="#3fb950" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.49s</text>
+  <text x="800" y="305" fill="#3fb950" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.07s</text>
   <rect x="615" y="350" width="370" height="120" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="800" y="395" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Unmocked 256KB stderr flood</text>
   <text x="800" y="430" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" text-anchor="middle">Proves real OS pipe drain</text>
@@ -26,7 +26,7 @@
   <!-- Tier 3 -->
   <rect x="1070" y="190" width="440" height="540" rx="16" fill="#161b22" stroke="#d29922" stroke-width="3"/>
   <text x="1290" y="250" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Tier 3: EOF &amp; Timeout Chaos</text>
-  <text x="1290" y="305" fill="#e3b341" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.35s – 1.02s</text>
+  <text x="1290" y="305" fill="#e3b341" font-family="ui-monospace, monospace" font-size="28" font-weight="700" text-anchor="middle">0.34s – 1.02s</text>
   <rect x="1105" y="350" width="370" height="120" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="1290" y="395" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Broken pipe &amp; sleep(100) hang</text>
   <text x="1290" y="430" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" text-anchor="middle">Asserts clean exit &amp; teardown</text>
