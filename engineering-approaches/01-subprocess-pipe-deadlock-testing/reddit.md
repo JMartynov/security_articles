@@ -1,0 +1,97 @@
+# Reddit Post Draft — Article #E01
+
+- **Primary Target:** `r/Python` (Suggested Flair: `Intermediate` or `Showcase`)
+- **Title (98 chars):** `256 KB stderr pipe deadlocks in Python streaming subprocesses (and how we test them in pytest)`
+- **Alternate (`r/mcp` — Flair: `Technical / Deep Dive` or `Open Source`):** `Preventing 256 KB stderr pipe deadlocks and 10 MB line spikes in stdio MCP transports`
+- **Alternate (`r/ExperiencedDevs` — Flair: `Discussion` or `Architecture`):** `Testing streaming Python subprocesses against 256 KB pipe deadlocks, 10 MB lines, and broken pipes`
+
+---
+
+While building an open-source MCP security scanner ([`mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities)), we ran into a classic `subprocess.Popen` trap: unit tests backed by mocks pass, while real child processes that emit noisy startup logs deadlock on OS pipes.
+
+If a child process writes ~256 KB to `stderr` while the parent only reads `stdout`, the OS kernel pipe buffer fills up (often 16 KB–64 KB on macOS and Linux) and blocks the child inside `write()`. Because `unittest.mock` and `io.StringIO` have no kernel pipe buffer, mocks never trigger that circular wait until you run against real OS pipes.
+
+### Why the Usual Shortcuts Shift the Bug
+
+When a streaming Python subprocess hangs on pipes, three common workarounds each trade the deadlock for a different failure mode:
+
+- **`stderr=subprocess.DEVNULL`:** Prevents the `stderr` pipe from filling, but throws away stack traces and startup errors right when a server crashes.
+- **`proc.communicate()`:** Drains `stdout` and `stderr` safely, but waits for EOF—unusable for interactive, line-by-line JSON-RPC transports where the child stays alive across multiple requests.
+- **Unbounded `stdout.readline()`:** Exposes the parent process to memory spikes if a buggy or hostile child emits a multi-megabyte line without a newline.
+
+To harden a streaming `stdio` transport, you need concurrent stream draining, a single-line byte cap, and deterministic timeout / `BrokenPipeError` teardown.
+
+### Transport Design: Dual Drainers, Timeouts, and Broken Pipes
+
+1. **Concurrent `stderr` and `stdout` daemon threads:** `StdioTransport` launches the child with `stdin=PIPE`, `stdout=PIPE`, `stderr=PIPE`, `text=True`, and `bufsize=1`. On `start()`, it spawns two daemon reader threads instead of reading on the caller thread:
+    - `_drain_stderr` reads `iter(self.process.stderr.readline, "")` and appends stripped lines into a `collections.deque(maxlen=100)` ring buffer. A 256 KB burst never blocks the child's `write()`, and `maxlen=100` bounds diagnostic memory.
+    - `_drain_stdout` reads `stdout` lines, parses JSON frames onto `self._stdout_queue`, and routes non-JSON `stdout` noise into `stderr_buffer` with a `"stdout noise: "` prefix so stray logs don't break framing.
+
+```python
+def _drain_stderr(self) -> None:
+    if not self.process or not self.process.stderr:
+        return
+    try:
+        for line in iter(self.process.stderr.readline, ""):
+            if not line:
+                break
+            self.stderr_buffer.append(line.rstrip())
+    except Exception:
+        pass
+```
+
+2. **Bounded `receive()` and auto-teardown:** `receive(timeout=5.0)` waits on `self._stdout_queue.get(timeout=timeout)`. If `queue.Empty` fires, it immediately runs `self.stop()`—calling `terminate()`, waiting `2.0s`, falling back to `kill()`, and closing all three pipes—before raising `TransportTimeoutError` so timed-out tests never leak child processes. For non-pipe transports (`HttpSseTransport`), `stop()` pushes a module-level `_SENTINEL = object()` marker onto the queue so blocked `receive()` callers wake up immediately and raise `TransportError`.
+
+3. **10 MB single-line cap:** In our companion server-fingerprinting repo ([`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints)), `McpStdioProber` passes `max_bytes = 10 * 1024 * 1024` directly to `process.stdout.readline(max_bytes)` and kills the process immediately if `len(line) >= max_bytes`:
+
+```python
+max_bytes = 10 * 1024 * 1024
+line = process.stdout.readline(max_bytes)
+if len(line) >= max_bytes:
+    process.kill()
+    return None
+```
+
+4. **Clean `BrokenPipeError` exit in proxy loops:** In `McpStdioProxy`, `stdin`/`stdout` forwarding loops catch `(BrokenPipeError, IOError)` and `break` cleanly when a downstream consumer disconnects early or a child crashes mid-frame, instead of spinning or dumping unhandled pipe tracebacks.
+
+### Splitting the `pytest` Suite into Three Tiers
+
+Testing all three failure modes with one style didn't work well: live subprocesses are slow for 10 MB byte-allocation loops, while mocks cannot reproduce kernel pipe deadlocks. Splitting the tests into three tiers kept feedback fast:
+
+- **Tier 1 — Fast fault injection (`0.05s`):** Mocks `process.stdout.readline` to return `b"a" * (10 * 1024 * 1024 + 1)` and asserts `result is None` and `mock_process.kill.assert_called_once()` (`test_stdio_prober_buffer_cap_limit`).
+- **Tier 2 — Live kernel pipes (`0.49s`):** Spawns an unmocked Python child script that flushes `"A" * 1024 * 256 + "\n"` to `sys.stderr` before entering its `stdin` JSON-RPC loop, exceeding default OS pipe buffers on both macOS and Linux CI runners (`test_live_stdio_unmocked_stderr_flood_deadlock`).
+- **Tier 3 — EOF and timeout chaos (`0.35s`–`1.02s`):** Closes `proxy.stdin` immediately to verify `BrokenPipeError` exit (`test_unexpected_eof_broken_pipe_recovery`), and runs a `time.sleep(100)` child against a `0.5s` timeout to confirm `terminate()`/`kill()` cleanup (`test_scenario1_timeout_teardown`).
+
+### Full Source Code & Reproduction
+
+All implementations, `pytest` suites, and the standalone control lab are open source if you want to inspect the full files or run the reproduction locally:
+
+- **Transport (`StdioTransport`, `_drain_stderr`, `_drain_stdout`, `receive`, `stop`, `_SENTINEL`):**
+  [`src/mcp_vulnerabilities/probe/transport.py`](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/probe/transport.py)
+- **Proxy loop (`McpStdioProxy`, `BrokenPipeError` / `IOError` handling):**
+  [`src/mcp_vulnerabilities/proxy/interceptor.py`](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/proxy/interceptor.py)
+- **10 MB single-line guard (`McpStdioProber`, `max_bytes = 10 * 1024 * 1024`):**
+  [`src/mcp_fingerprints/prober.py`](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/prober.py)
+- **Standalone reproduction lab (`run_control_vs_drained.py` + `flood_stderr_child.py`):**
+  [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py)
+  [`engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py`](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/flood_stderr_child.py)
+
+To run the standalone control comparison from the `security_articles` repo root:
+
+```bash
+python3 engineering-approaches/01-subprocess-pipe-deadlock-testing/lab/run_control_vs_drained.py
+```
+
+Observed results on macOS `27.2.1` (`arm64`, Python `3.15.2`, `.venv` Python `3.14.6`):
+
+- **Single-threaded control (`single_threaded`):** `DEADLOCK_TIMEOUT` at `2.0048s` (parent blocked on `stdout.readline()`, child blocked on `stderr.write()`).
+- **Dual-thread drained (`dual_thread_drained`):** `PASSED` in `0.0887s`, capturing `1` line (`262,144` bytes) in the 100-line ring buffer and decoding the JSON-RPC response cleanly.
+- **`mcp-vulnerabilities` live + chaos `pytest` suite:** `13 passed in 3.00s` (`test_live_stdio_unmocked_stderr_flood_deadlock` in `0.49s`, `test_stdio_transport_persistent_reader_thread` in `0.13s`, `test_unexpected_eof_broken_pipe_recovery` in `0.35s`, `test_scenario1_timeout_teardown` in `1.02s`).
+- **`mcp-fingerprints` line-cap check:** `1 passed in 0.05s` (`test_stdio_prober_buffer_cap_limit`).
+
+### Limitations & Open Backlog
+
+- **Unbounded `stdout` drain in `StdioTransport`:** `StdioTransport._drain_stdout` in `mcp-vulnerabilities` still calls `readline("")` without a `max_bytes` argument; porting the 10 MB line cap from `mcp-fingerprints` is still open work.
+- **Daemon thread lifetime:** Because `_stderr_thread` and `_stdout_thread` are `daemon=True`, skipping `stop()` or a context manager leaves threads alive until interpreter exit.
+
+For anyone maintaining streaming `stdio` runners in Python: do you stick with daemon reader threads plus explicit timeout teardown, or move straight to `asyncio.create_subprocess_exec` with `StreamReader` limits—and have you hit subtle pipe-buffer or teardown differences on Windows vs. Linux CI runners?

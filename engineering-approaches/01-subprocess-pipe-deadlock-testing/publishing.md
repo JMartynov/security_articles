@@ -33,7 +33,7 @@
 - **Substack** — **Published** (`2026-12-11 12:50`) at `https://imartynov.substack.com/p/testing-python-streaming-subprocesses` (Post ID `228861287`, 5 tags: `python`, `Software Engineering`, `Concurrency`, `testing`, `DevOps`; 4 PNG diagrams uploaded to `substackcdn.com`; staged via Chrome draft workflow and sent via Substack Publish dialog).
 - **Medium** — canonical long-form, no pipe tables, converted with `scripts/publish/render_medium.py`.
 - **Dev.to** — title <= 128 chars; max 4 lowercase alphanumeric tags.
-- **Hacker News / Reddit** — HN title <= 80 chars; Reddit thread links the lab scripts.
+- **Hacker News / Reddit** — HN title <= 80 chars; Reddit native text post drafted in [`reddit.md`](reddit.md) (targeting `r/Python`, alternates for `r/mcp` and `r/ExperiencedDevs`).
 - **LinkedIn / X** — one-post summary each; X <= 280 chars.
 
 ## 4. Pre-Publication Checklist
