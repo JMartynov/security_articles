@@ -10,6 +10,7 @@
 | Subtitle | *Reproducing a stdio pipe deadlock in pytest with a real subprocess, bounded stderr draining, and deterministic teardown.* |
 | Subtitle length | **121 / 255** chars (verified) |
 | Tags (Dev.to) | `pytest`, `python`, `testing`, `concurrency` |
+| Tags (Substack) | `python`, `Software Engineering`, `Concurrency`, `testing`, `DevOps` |
 | Repo anchor | `JMartynov/mcp-vulnerabilities` + `JMartynov/mcp-fingerprints` |
 | Primary Platform | `Substack` |
 | Substack Draft URL | `https://imartynov.substack.com/publish/post/228861287` |

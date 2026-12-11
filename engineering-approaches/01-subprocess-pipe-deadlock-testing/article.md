@@ -8,6 +8,12 @@ status: Ready
 tools_mentioned:
   - JMartynov/mcp-vulnerabilities
   - JMartynov/mcp-fingerprints
+substack_tags:
+  - python
+  - Software Engineering
+  - Concurrency
+  - testing
+  - DevOps
 references_verified: 2026-12-10
 ---
 

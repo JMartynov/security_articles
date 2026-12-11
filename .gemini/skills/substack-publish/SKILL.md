@@ -56,6 +56,22 @@ Use this skill when creating, validating, and staging an article from `security_
      - All uploaded `substackcdn.com` `<img>` elements have `complete === true && naturalWidth > 0`.
    - Run `take_screenshot` on both the `TL;DR` area and a list/code section, and inspect with `read_file` to confirm single-bar `blockquote`, minimal paragraph gaps, inline code pills, and clean typography.
 
-6. **Record Draft URL & Stop:**
+6. **Record Draft URL & Stop (or Proceed to Next-Page Tags Setup):**
    - Record the draft URL (`https://<pub>.substack.com/publish/post/<id>`) in `<category>/<NN-slug>/publishing.md` with status `Draft Staged (Substack)`.
-   - Ask the user to review the draft in Chrome and publish manually.
+   - If the user asks to fill in the **next page** (the **Publish** dialog opened by **Continue**), follow §3 below—still **never** clicking **Send to everyone now**.
+
+---
+
+## 3. Next Page: Publish Dialog (Tags, Audience & Delivery Settings)
+
+When the user opens (or asks you to fill) the **Publish** dialog next to the draft (`dialog "Publish"`):
+
+1. **Select 5 High-Value Tags (`substack_tags`):**
+   - Read the 5 `substack_tags` from `article.md` YAML frontmatter (choosing broad discovery tags + specific technical tags, max 5).
+   - Click `combobox "Select or create tags"` inside the **Publish** dialog.
+   - Insert each tag **sequentially** (`type_text` → `press_key` `Enter`) so none are dropped by fast concurrent input.
+   - Press `Escape` to close the autocomplete dropdown and verify via `take_screenshot` that all 5 tag chips are visible.
+2. **Verify Audience, Comments & Delivery:**
+   - Confirm **Who can see your full post** (`Everyone` unless specified), **Who can comment** (`Everyone`), and **Delivery** (`Send via email and the Substack app`) match the user's intent.
+3. **Never Click `Send to everyone now`:**
+   - Leave the **Publish** dialog open and ready for the user's final click. Ask the user to review the tags and publish manually.
