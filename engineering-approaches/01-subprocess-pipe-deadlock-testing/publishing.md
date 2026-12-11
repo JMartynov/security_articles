@@ -12,7 +12,8 @@
 | Tags (Dev.to) | `pytest`, `python`, `testing`, `concurrency` |
 | Repo anchor | `JMartynov/mcp-vulnerabilities` + `JMartynov/mcp-fingerprints` |
 | Primary Platform | `Substack` |
-| Status | `Ready` |
+| Substack Draft URL | `https://imartynov.substack.com/publish/post/228861287` |
+| Status | `Draft Staged (Substack)` |
 
 ## 2. Image Alt Text
 

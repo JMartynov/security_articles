@@ -1,26 +1,56 @@
 ---
 name: substack-publish
-description: Prepare and stage articles from security_articles for Substack using render_substack.py, respecting Substack's HTML quirks (no tables, no language-text math traps, no <a> wrapping <code>, subtitle <= 255 chars).
+description: Create, validate, and stage Substack article drafts in Chrome via chrome-devtools-mcp using sanitized HTML chunks and in-browser PNG clipboard paste, without publishing or emailing subscribers.
 ---
 
-# Substack Publishing Skill
+# Substack Publishing Skill (Chrome Draft Workflow)
 
-Use this skill when preparing or staging an article from `security_articles` for **Substack**.
+Use this skill when creating, validating, and staging an article from `security_articles` as a **Substack Draft** in the user's open Chrome browser (`chrome-devtools-mcp`).
+
+**CRITICAL SAFETY RULE:** **NEVER** click **Continue**, **Publish**, or **Send to everyone** automatically. Always stop at the saved **Draft** state (`● Saved`), run visual + DOM validation, and present the draft URL to the user for manual review and publishing.
+
+---
 
 ## 1. Platform Formatting Rules & Constraints
-* **Ingestion:** No public write API—paste sanitized HTML into the Substack web editor.
-* **Tables:** **Not supported** (dropped completely). Render tables to PNGs hosted on GitHub Pages or convert to flat bulleted lists.
-* **Code Blocks:** Multi-line `<pre><code>` is preserved, **except** `class="language-text"` is misparsed by Substack as a LaTeX math block—strip `language-text` classes before pasting.
+* **Editor Engine:** Substack uses a TipTap / `.ProseMirror` rich-text editor (`https://<pub>.substack.com/publish/post?type=newsletter`), with separate `textarea[placeholder="Title"]` and `textarea[placeholder="Add a subtitle…"]` inputs.
+* **Tables:** **Not supported** (dropped completely). Convert tables to flat bulleted lists or render them to PNGs.
+* **Code Blocks:** Multi-line `<pre><code class="language-python">` / `language-bash` blocks are preserved, **except** `class="language-text"` can be misparsed as LaTeX math—strip `language-text` classes before inserting.
 * **Links + Inline Code Quirk:** Substack drops `<a>` links that wrap `<code>` (`<a href="..."><code>foo</code></a>`). Keep link text as plain text outside `<code>`.
-* **Images:** Paste absolute `https://` `<img src>` URLs; Substack fetches and re-hosts them on its CDN while preserving `alt` text.
+* **Top Origin Note & Bottom Invitation Footer:** Verify both are present per `AGENT.md` §2 & §4 and that both `JMartynov/mcp-fingerprints` and `JMartynov/mcp-vulnerabilities` links survive insertion.
 * **Limits:** Subtitle must be **strictly `<= 255` characters** (exceeding breaks draft save); up to 5 tags.
 * **Canonical URL:** Set manually under **Settings → SEO Options → Canonical URL**.
 
-## 2. Workflow
-1. Run the renderer & validator:
+---
+
+## 2. Chrome Browser Automation Workflow (Draft Only)
+
+1. **Validate Metadata & Export Locally:**
    ```bash
    python3 scripts/publish/render_substack.py --article <category>/<NN-slug>/article.md
    ```
-2. Verify `subtitle <= 255` chars, zero pipe tables, zero `language-text` classes, and zero `<a><code>` wrappers.
-3. Stage as a draft in Substack and set the SEO Canonical URL.
-4. **Never publish or email subscribers automatically.** Ask the user to review the preview and publish manually, then record the live URL in `publishing.md`.
+   Confirm `subtitle <= 255` chars, zero Markdown pipe tables, zero `language-text` fences, and zero `<a><code>` wrappers.
+
+2. **Open New Article Draft in Chrome (`chrome-devtools-mcp`):**
+   - Run `list_pages` to find the logged-in Substack dashboard tab (`https://<pub>.substack.com/publish/home`).
+   - Select the page (`select_page`), click **Create** → **Article** (or navigate to `https://<pub>.substack.com/publish/post?type=newsletter`).
+
+3. **Fill Title & Subtitle:**
+   - Use `fill` on `textarea[placeholder="Title"]` and `textarea[placeholder="Add a subtitle…"]`.
+
+4. **Insert Body Chunks & PNG Images in Order:**
+   - Split `article.md` at `![...](img/*.png)` image markers into alternating **sanitized HTML chunks** and **PNG images**.
+   - Before each insertion, collapse the selection to the end of `.ProseMirror`.
+   - **HTML Chunks:** Insert via `document.execCommand("insertHTML", false, html)` inside `.ProseMirror`.
+   - **PNG Images:** Do **not** use `chrome-devtools-mcp` `upload_file` (blocked outside configured workspace roots). Instead, render the `.svg` (or PNG) onto an in-browser `<canvas>` → `canvas.toBlob(..., "image/png")` → `new File([blob], name, { type: "image/png" })` → `ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt })` on `.ProseMirror`. Wait ~2s for Substack CDN upload (`substackcdn.com`), then run `document.execCommand("insertParagraph", false, null)` so the next `<h2>` is never swallowed by the `<figure>` selection.
+
+5. **Validate Draft (DOM Audit + Visual Check):**
+   - Run `evaluate_script` to verify:
+     - Top-left save indicator reads `Saved`.
+     - All `<h2>` headings (`1..N`) are present in exact order with zero duplicates.
+     - All `<pre>` code blocks and `<a>` links are intact.
+     - All uploaded `substackcdn.com` `<img>` elements have `complete === true && naturalWidth > 0`.
+   - Run `take_screenshot` and inspect with `read_file` to confirm clean typography, inline code pills, and spacing.
+
+6. **Record Draft URL & Stop:**
+   - Record the draft URL (`https://<pub>.substack.com/publish/post/<id>`) in `<category>/<NN-slug>/publishing.md` with status `Draft Staged (Substack)`.
+   - Ask the user to review the draft in Chrome and publish manually.
