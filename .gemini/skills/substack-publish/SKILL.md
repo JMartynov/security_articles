@@ -39,17 +39,22 @@ Use this skill when creating, validating, and staging an article from `security_
 
 4. **Insert Body Chunks & PNG Images in Order:**
    - Split `article.md` at `![...](img/*.png)` image markers into alternating **sanitized HTML chunks** and **PNG images**.
+   - **Zero inter-tag newlines (`>\n<` → `><`):** Never include literal `\n` characters between HTML block tags (`</p>\n<p>`, `</p>\n<ul>`, `</blockquote>\n<p>`) when calling `document.execCommand("insertHTML", false, html)`—TipTap/ProseMirror converts every inter-tag newline into an empty `<p><img class="ProseMirror-separator"><br></p>` spacer, creating large vertical gaps.
+   - **Single `<blockquote>` only (no nested double orange bars):** Insert `<blockquote>...</blockquote>` cleanly (without wrapping subsequent paragraphs) and verify in the DOM that `pm.querySelectorAll("blockquote blockquote").length === 0`. If TipTap wraps an outer `<blockquote>`, unwrap it immediately.
    - Before each insertion, collapse the selection to the end of `.ProseMirror`.
-   - **HTML Chunks:** Insert via `document.execCommand("insertHTML", false, html)` inside `.ProseMirror`.
-   - **PNG Images:** Do **not** use `chrome-devtools-mcp` `upload_file` (blocked outside configured workspace roots). Instead, render the `.svg` (or PNG) onto an in-browser `<canvas>` → `canvas.toBlob(..., "image/png")` → `new File([blob], name, { type: "image/png" })` → `ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt })` on `.ProseMirror`. Wait ~2s for Substack CDN upload (`substackcdn.com`), then run `document.execCommand("insertParagraph", false, null)` so the next `<h2>` is never swallowed by the `<figure>` selection.
+   - **HTML Chunks:** Insert via `document.execCommand("insertHTML", false, html)` inside `.ProseMirror` (with all blocks joined by `""`).
+   - **PNG Images:** Do **not** use `chrome-devtools-mcp` `upload_file` (blocked outside configured workspace roots). Instead, render the `.svg` (or PNG) onto an in-browser `<canvas>` → `canvas.toBlob(..., "image/png")` → `new File([blob], name, { type: "image/png" })` → `ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt })` on `.ProseMirror`. Wait ~2s for Substack CDN upload (`substackcdn.com`), then move selection to the end of `.ProseMirror` before the next `insertHTML`.
+   - **Post-Insert Empty-Paragraph Cleanup:** Remove any empty `<p>` spacers left by ProseMirror (`p.textContent.trim() === "" && !p.querySelector("img:not(.ProseMirror-separator)")`) and dispatch an `input` event so Substack autosaves minimal paragraph spacing.
 
 5. **Validate Draft (DOM Audit + Visual Check):**
    - Run `evaluate_script` to verify:
      - Top-left save indicator reads `Saved`.
+     - `pm.querySelectorAll("blockquote blockquote").length === 0` (single orange bar only).
+     - Zero empty `<p>` spacer nodes (`p.textContent.trim() === "" && !p.querySelector("img:not(.ProseMirror-separator)")`).
      - All `<h2>` headings (`1..N`) are present in exact order with zero duplicates.
      - All `<pre>` code blocks and `<a>` links are intact.
      - All uploaded `substackcdn.com` `<img>` elements have `complete === true && naturalWidth > 0`.
-   - Run `take_screenshot` and inspect with `read_file` to confirm clean typography, inline code pills, and spacing.
+   - Run `take_screenshot` on both the `TL;DR` area and a list/code section, and inspect with `read_file` to confirm single-bar `blockquote`, minimal paragraph gaps, inline code pills, and clean typography.
 
 6. **Record Draft URL & Stop:**
    - Record the draft URL (`https://<pub>.substack.com/publish/post/<id>`) in `<category>/<NN-slug>/publishing.md` with status `Draft Staged (Substack)`.
