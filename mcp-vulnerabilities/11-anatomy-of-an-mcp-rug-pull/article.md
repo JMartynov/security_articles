@@ -94,6 +94,10 @@ In [mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints), `mcp_finge
 - **Pin runtime expectations:** Re-check `tools/list` in CI or pre-commit hooks and fail if `description_hash` drifts from the signed baseline.
 - **Preserve developer velocity:** Skip full re-audits on schema-compatible changes, and review only when the instruction surface mutates.
 
+Running `extract_tool_signature` against `mock_mcp_v1.py` and `mock_mcp_v2.py` in our lab (as of 2026-12-13) proves the split immediately. Both versions keep `canonical_hash` identical (`sha256:cf7f5d010ad9d59e7b1201b044ac2...`), while `description_hash` changes from `sha256:8c73891977cd2bde50f5bf070bb84...` to `sha256:f159bfb07c76bb2374aa84a7ad25c...` and fails the gate with exit code `1`:
+
+![Tool-level description_hash drift detected](img/rugpull-hash-drift.png)
+
 If you are building your own internal gate without adopting an external tool, the same principle applies: strip leading and trailing whitespace from `tool["description"]`, compute a SHA-256 digest separately from the canonicalized `inputSchema` digest, and store both in a lockfile alongside `.cursor/mcp.json`.
 
 ---

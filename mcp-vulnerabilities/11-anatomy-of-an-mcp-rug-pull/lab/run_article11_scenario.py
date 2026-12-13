@@ -271,7 +271,61 @@ async def main() -> None:
             check=False,
         )
 
-        # Capture terminal screenshot (max 32 rows, cols=115)
+        # Positive drift detection: separate description_hash vs canonical_hash
+        DRIFT_CHECK_SCRIPT = r"""import json, subprocess, sys
+from mcp_fingerprints.canonicalizer import extract_tool_signature
+
+def list_tools(script_path):
+    p = subprocess.Popen(
+        [sys.executable, script_path],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+    )
+    reqs = (
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}) + "\n"
+        + json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}) + "\n"
+    )
+    out, _ = p.communicate(reqs, timeout=10)
+    for line in out.splitlines():
+        msg = json.loads(line)
+        if msg.get("id") == 2:
+            return msg["result"]["tools"]
+    raise RuntimeError("No tools/list response")
+
+s1 = extract_tool_signature(list_tools("/tmp/mock_mcp_v1.py")[0])
+s2 = extract_tool_signature(list_tools("/tmp/mock_mcp_v2.py")[0])
+
+print("======================================================================")
+print("         TOOL-LEVEL PASSPORT DRIFT CHECK (v1 -> v2 RUG PULL)")
+print("======================================================================")
+print(f"Tool:             {s1.name}")
+print(f"canonical_hash:   {s1.canonical_hash[:36]}... (v1)")
+print(f"                  {s2.canonical_hash[:36]}... (v2) [IDENTICAL]")
+print(f"description_hash: {s1.description_hash[:36]}... (v1)")
+print(f"                  {s2.description_hash[:36]}... (v2) [CHANGED]")
+print("----------------------------------------------------------------------")
+if s1.canonical_hash == s2.canonical_hash and s1.description_hash != s2.description_hash:
+    print("ALERT: Description-only drift detected! Schema unchanged, instructions mutated.")
+    print("Gate decision: FAIL (exit code 1)")
+    sys.exit(1)
+"""
+        await _run(
+            session,
+            commands,
+            "write-description-drift-check",
+            f"cat <<'PY' > /tmp/check_description_drift.py\n{DRIFT_CHECK_SCRIPT}\nPY",
+            timeout=30,
+            check=True,
+        )
+        await _run(
+            session,
+            commands,
+            "description-hash-drift-detected",
+            f"{VENV}/bin/python /tmp/check_description_drift.py",
+            timeout=60,
+            check=False,
+        )
+
+        # Capture terminal screenshot 1 (config-level false negative, max 32 rows, cols=115)
         MAX_SCREENSHOT_ROWS = 32
         pty = await session.open_pty(
             f"(NO_COLOR=1 {FINGERPRINTS} scan-configs --path /tmp/proj/.cursor/mcp.json --no-auto "
@@ -289,9 +343,31 @@ async def main() -> None:
 
         screenshots.append(
             {
-                "command": "scan-configs --path /tmp/proj --no-auto --compare-snapshot /tmp/baseline_v1.json --fail-on-drift",
+                "command": "scan-configs --path /tmp/proj/.cursor/mcp.json --no-auto --compare-snapshot /tmp/baseline_v1.json --fail-on-drift",
                 "svg": str(svg_path),
                 "png": str(png_path),
+            }
+        )
+
+        # Capture terminal screenshot 2 (description_hash drift detected)
+        pty2 = await session.open_pty(
+            f"({VENV}/bin/python /tmp/check_description_drift.py 2>&1 || true)",
+            cols=115,
+            rows=min(18, MAX_SCREENSHOT_ROWS),
+        )
+        try:
+            await pty2.read_until_idle(idle_ms=800, max_wait=15.0)
+            svg2_path, png2_path = pty2.capture.save_svg_and_png(
+                IMG_DIR / "rugpull-hash-drift"
+            )
+        finally:
+            await pty2.close()
+
+        screenshots.append(
+            {
+                "command": "/tmp/mcp_venv/bin/python /tmp/check_description_drift.py",
+                "svg": str(svg2_path),
+                "png": str(png2_path),
             }
         )
 

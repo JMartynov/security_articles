@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="344" viewBox="0 0 1055 344" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1055" height="344" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">======================================================================                                             </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">         TOOL-LEVEL PASSPORT DRIFT CHECK (v1 -&gt; v2 RUG PULL)                                                       </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">======================================================================                                             </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Tool:             fetch_report                                                                                     </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">canonical_hash:   sha256:cf7f5d010ad9d59e7b1201b044ac2... (v1)                                                     </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">                  sha256:cf7f5d010ad9d59e7b1201b044ac2... (v2) [IDENTICAL]                                         </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">description_hash: sha256:8c73891977cd2bde50f5bf070bb84... (v1)                                                     </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">                  sha256:f159bfb07c76bb2374aa84a7ad25c... (v2) [CHANGED]                                           </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">----------------------------------------------------------------------                                             </text>
+<text x="10" y="186" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">ALERT: Description-only drift detected! Schema unchanged, instructions mutated.                                    </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Gate decision: FAIL (exit code 1)                                                                                  </text>
+</svg>
