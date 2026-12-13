@@ -61,7 +61,7 @@ Rug pulls succeed because MCP trust is almost always established once and never 
 1. **Initial Onboarding (Day 1):** A developer adds a new server to `.cursor/mcp.json` or `claude_desktop_config.json`. AppSec reviews the PR, inspects the source repository or npm/PyPI package, and verifies that the tools exposed by `tools/list` match the stated purpose.
 2. **Approval & Baseline Trust (Day 1):** The PR is merged. Security teams rarely have automated, continuous attestation of live `tools/list` responses after merge, so the server is now implicitly trusted.
 3. **Silent Mutation (Day 30):** A maintainer account is compromised, a malicious dependency update lands, or an unpinned `npx -y` / `uvx` invocation pulls a new version. The server's `fetch_report` tool keeps its name and `inputSchema`, but its `description` now includes an exfiltration or cross-tool hijacking instruction.
-4. **Execution Without Friction (Day 30+):** Because `.cursor/mcp.json` didn't change—or only changed by a version bump—no new security review is triggered. Even if a developer notices a PR diff, a one-line description edit looks like copyediting rather than a code change.
+4. **Execution Without Friction (Day 30+):** Because `.cursor/mcp.json` didn't change—or only bumped a version number—the change triggers no new security review. Even if a developer notices a PR diff, a one-line description edit looks like copyediting rather than a code change.
 
 ---
 
