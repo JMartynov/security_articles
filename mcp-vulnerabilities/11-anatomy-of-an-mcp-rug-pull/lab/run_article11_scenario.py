@@ -328,10 +328,12 @@ if s1.canonical_hash == s2.canonical_hash and s1.description_hash != s2.descript
         # Capture terminal screenshot 1 (config-level false negative, max 32 rows, cols=115)
         MAX_SCREENSHOT_ROWS = 32
         pty = await session.open_pty(
+            "printf '$ mcp-fingerprints scan-configs --path /tmp/proj/.cursor/mcp.json --no-auto "
+            "--compare-snapshot /tmp/baseline_v1.json --fail-on-drift\\n'; "
             f"(NO_COLOR=1 {FINGERPRINTS} scan-configs --path /tmp/proj/.cursor/mcp.json --no-auto "
             "--compare-snapshot /tmp/baseline_v1.json --fail-on-drift 2>&1 || true)",
             cols=115,
-            rows=min(28, MAX_SCREENSHOT_ROWS),
+            rows=min(22, MAX_SCREENSHOT_ROWS),
         )
         try:
             await pty.read_until_idle(idle_ms=800, max_wait=15.0)
@@ -351,9 +353,10 @@ if s1.canonical_hash == s2.canonical_hash and s1.description_hash != s2.descript
 
         # Capture terminal screenshot 2 (description_hash drift detected)
         pty2 = await session.open_pty(
+            "printf '$ python3 /tmp/check_description_drift.py\\n'; "
             f"({VENV}/bin/python /tmp/check_description_drift.py 2>&1 || true)",
             cols=115,
-            rows=min(18, MAX_SCREENSHOT_ROWS),
+            rows=min(14, MAX_SCREENSHOT_ROWS),
         )
         try:
             await pty2.read_until_idle(idle_ms=800, max_wait=15.0)

@@ -75,6 +75,11 @@ Most AppSec pipelines rely on static analysis (SAST), software composition analy
 
 In a controlled lab run (as of 2026-12-13) comparing `mock_mcp_v1.py` and `mock_mcp_v2.py`, only `fetch_report`'s description changed. Running config-level drift detection against `/tmp/baseline_v1.json` reported **0 added** and **0 drifted** servers:
 
+```bash
+mcp-fingerprints scan-configs --path /tmp/proj/.cursor/mcp.json --no-auto \
+  --compare-snapshot /tmp/baseline_v1.json --fail-on-drift
+```
+
 ![MCP rug pull drift scan](img/rugpull-drift-scan.png)
 
 That result is the exact trap AppSec teams fall into: the server entry in `.cursor/mcp.json` is present, the command (`python3`) is unchanged, and the tool count (`1`) is unchanged. Without hashing the *tool description* independently of the *schema*, a rug pull looks like zero drift.
