@@ -71,7 +71,7 @@ Most AppSec pipelines rely on static analysis (SAST), software composition analy
 - **JSON Schema Validation:** Validating `inputSchema` confirms that `report_id` is a `string` and `required` contains `["report_id"]`. The schema is structurally identical before and after the rug pull.
 - **Config-Level Drift Scans:** Even inventory tools that snapshot `.cursor/mcp.json` or `claude_desktop_config.json` at the server level can miss description-only mutations if they only track server names, commands, or transport endpoints.
 
-In a controlled lab run (as of 2026-12-13) comparing `mock_mcp_v1.py` against `mock_mcp_v2.py`, only `fetch_report`'s description changed. A config-level drift check against the v1 baseline reported:
+In a controlled lab run (as of 2026-12-13) comparing `mock_mcp_v1.py` and `mock_mcp_v2.py`, only `fetch_report`'s description changed. Config-level drift checking against the v1 baseline reported:
 
 ```text
 ======================================================================
@@ -117,7 +117,7 @@ If you are building your own internal gate without adopting an external tool, th
 
 ## 5. Disclosure & Mitigation History
 
-Tool description poisoning and MCP rug pulls were brought into mainstream AppSec awareness through early research and tooling from **Snyk's `agent-scan`** (formerly Invariant Labs' `mcp-scan`), which demonstrated how hidden instructions inside tool descriptions could hijack agent behavior across multiple MCP clients.
+Tool description poisoning and MCP rug pulls gained mainstream AppSec attention through **Snyk's `agent-scan`** (formerly Invariant Labs' `mcp-scan`), which showed hidden instructions in tool descriptions hijacking agents across MCP clients.
 
 From a standards perspective, this attack class maps directly to the **OWASP Top 10 for LLM Applications**:
 
