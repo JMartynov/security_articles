@@ -12,8 +12,8 @@
 | **Comparison File** | [`comparison.md`](comparison.md) |
 | **Primary Audience** | Red teams, AppSec |
 | **Target Word Count** | 1,600 words. |
-| **Current Status** | `Planned` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
-| **Canonical URL** | `-` |
+| **Current Status** | `Published` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
+| **Canonical URL** | `https://dev.to/ivan_martynov/anatomy-of-an-mcp-rug-pull-tool-description-poisoning-without-schema-changes-pc0` |
 | **Tags / Keywords** | `mcp`, `model-context-protocol`, `ai-security`, `llm-security`, `devsecops` |
 
 ---
@@ -22,6 +22,7 @@
 
 | Platform | Status | Publication Date | Published URL | Views / Reactions / Notes |
 |:---|:---:|:---:|:---|:---|
+| Dev.to | Published | 2026-12-13 | https://dev.to/ivan_martynov/anatomy-of-an-mcp-rug-pull-tool-description-poisoning-without-schema-changes-pc0 | Tags: `#mcp`, `#cybersecurity`, `#security`, `#ai` |
 | InfoSec Writeups | Planned | - | - | - |
 | Hacker News | Planned | - | - | - |
 | Hacker News / Reddit | Planned | - | - | - |
@@ -31,13 +32,13 @@
 
 ## 3. Pre-Publication Quality Checklist (per `AGENT.md`)
 
-- [ ] Hook and TL;DR are in the first 150 words
-- [ ] Follows [`plan.md`](plan.md) outline
-- [ ] Every CLI command and code snippet verified against current repo
-- [ ] Every external fact has a numbered reference; all GitHub links resolve
-- [ ] Only `JMartynov/mcp-fingerprints` and `JMartynov/mcp-vulnerabilities` are promoted (≤ 3 mentions)
-- [ ] At least one alternative tool named fairly using [`comparison.md`](comparison.md)
-- [ ] Limitations of our tool stated honestly where relevant
-- [ ] PoCs are harmless; scanning is scoped to owned systems
-- [ ] Counts carry an "as of YYYY-MM-DD" qualifier
-- [ ] Disclosure footer present at the bottom of [`article.md`](article.md)
+- [x] Hook and TL;DR are in the first 150 words
+- [x] Follows [`plan.md`](plan.md) outline
+- [x] Every CLI command and code snippet verified against current repo
+- [x] Every external fact has a numbered reference; all GitHub links resolve
+- [x] Only `JMartynov/mcp-fingerprints` and `JMartynov/mcp-vulnerabilities` are promoted (≤ 3 mentions)
+- [x] At least one alternative tool named fairly using [`comparison.md`](comparison.md)
+- [x] Limitations of our tool stated honestly where relevant
+- [x] PoCs are harmless; scanning is scoped to owned systems
+- [x] Counts carry an "as of YYYY-MM-DD" qualifier
+- [x] Disclosure footer present at the bottom of [`article.md`](article.md)
