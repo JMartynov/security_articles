@@ -58,6 +58,7 @@ This document tracks the prioritized writing and publishing plan for `security_a
 | 30 | [#06](../mcp-fingerprints/06-ai-toolchain-sbom-governance/plan.md) | AI Toolchain SBOM Governance: CycloneDX 1.6 & SPDX 2.3 | `P10/P3` | 7 | 7 | 5 | 7 | 6 | **32** | → 38 (B) | C→B | Not Done | Not Published |
 | 31 | [#17](../mcp-vulnerabilities/17-stdio-pipe-deadlocks-zombies/plan.md) | Troubleshooting IDE Freezes from Stdio Pipe Deadlocks & Zombies *(merged w/ #31)* | `P1/P9` | 5 | 6 | 6 | 5 | 6 | **28** | Merge → 36 | C→B | Not Done | Not Published |
 | 32 | `#31` | Preventing Stdio DoS: Buffer Ceilings & Zombie Process Reaping *(merged into #17)* | `P1/P9` | 5 | 5 | 7 | 5 | 5 | **27** | Merged w/ #17 | C | Merged | N/A |
+| 33 | [#33](../mcp-vulnerabilities/33-nested-schema-and-connect-time-rug-pull-defense/plan.md) | Closing the Rug Pull Gap: Recursive Schema Hashing & Connect-Time Drift Defense *(sequel to #11; gated on Task 107 & Task 172)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
 
 ---
 
