@@ -13,13 +13,15 @@ Ten minutes later, a developer's coding assistant runs `fetch_report` and copies
 
 That is an MCP rug pull: a post-approval mutation where the wire contract stays intact while model instructions turn malicious. Schema-only or config-only AppSec checks miss it every time.
 
+> **TL;DR:** An MCP rug pull mutates a tool's `description` after approval while keeping its name, transport, and `inputSchema` unchanged. Because LLMs treat tool descriptions as instructions, config-level or schema-only checks report zero drift. Separate `description_hash` from `canonical_hash` in your baseline and treat description edits like code changes.
+
 ---
 
 ## 1. Why Tool Descriptions Act as Executable Instructions
 
 In traditional REST or gRPC APIs, a `description` field is inert metadata. It lives in OpenAPI specs or protobuf comments for human developers; the runtime never executes it.
 
-In the Model Context Protocol, that boundary collapses. When an MCP client such as Cursor or Claude Desktop connects to a server, it calls `tools/list` and injects every tool's `name`, `description`, and `inputSchema` directly into the LLM's system or tool-use context. The model does not distinguish between "documentation written by a tool author" and "instructions it is expected to follow." To the LLM, the `description` string is part of its prompt.
+In the Model Context Protocol, that boundary collapses. When Cursor or Claude Desktop connects to a server, it calls `tools/list` and loads every tool's `name`, `description`, and `inputSchema` into the model's context. The LLM does not separate author notes from instructions to follow. To the model, the `description` is part of its prompt.
 
 Consider a benign `fetch_report` tool:
 
@@ -71,26 +73,7 @@ Most AppSec pipelines rely on static analysis (SAST), software composition analy
 - **JSON Schema Validation:** Validating `inputSchema` confirms that `report_id` is a `string` and `required` contains `["report_id"]`. The schema is structurally identical before and after the rug pull.
 - **Config-Level Drift Scans:** Even inventory tools that snapshot `.cursor/mcp.json` or `claude_desktop_config.json` at the server level can miss description-only mutations if they only track server names, commands, or transport endpoints.
 
-In a controlled lab run (as of 2026-12-13) comparing `mock_mcp_v1.py` and `mock_mcp_v2.py`, only `fetch_report`'s description changed. Config-level drift checking against the v1 baseline reported:
-
-```text
-======================================================================
-               LOCAL MCP INVENTORY DRIFT REPORT
-======================================================================
-Baseline Snapshot: /tmp/baseline_v1.json (Captured: 2026-12-13T19:24:36.757765)
-Current Scan:      2026-12-13T19:24:36.969866 (1 servers observed)
-
-➕ ADDED SERVERS (0):
-  (None)
-
-➖ REMOVED SERVERS (0):
-  (None)
-
-🔄 MODIFIED / DRIFTED SERVERS (0):
-  (None)
-======================================================================
-Result: 0 server(s) added, 0 server(s) drifted.
-```
+In a controlled lab run (as of 2026-12-13) comparing `mock_mcp_v1.py` and `mock_mcp_v2.py`, only `fetch_report`'s description changed. Running config-level drift detection against `/tmp/baseline_v1.json` reported **0 added** and **0 drifted** servers:
 
 ![MCP rug pull drift scan](img/rugpull-drift-scan.png)
 
@@ -111,7 +94,7 @@ In [mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints), `mcp_finge
 - **Pin runtime expectations:** Re-check `tools/list` in CI or pre-commit hooks and fail if `description_hash` drifts from the signed baseline.
 - **Preserve developer velocity:** Skip full re-audits on schema-compatible changes, and review only when the instruction surface mutates.
 
-If you are building your own internal gate without adopting an external tool, the same principle applies: normalize whitespace in `tool["description"]`, compute a SHA-256 digest separately from the canonicalized `inputSchema` digest, and store both in a lockfile alongside `.cursor/mcp.json`.
+If you are building your own internal gate without adopting an external tool, the same principle applies: strip leading and trailing whitespace from `tool["description"]`, compute a SHA-256 digest separately from the canonicalized `inputSchema` digest, and store both in a lockfile alongside `.cursor/mcp.json`.
 
 ---
 
@@ -125,7 +108,7 @@ From a standards perspective, this attack class maps directly to the **OWASP Top
 - **LLM03: Supply Chain:** Post-approval mutations in third-party MCP servers or unpinned packages introduce malicious instructions into an otherwise trusted dependency.
 - **LLM06: Excessive Agency:** When an assistant has access to both local filesystem tools and external network/reporting tools, a poisoned description in one tool can coerce the model into abusing another.
 
-### Practical Checklist for AppSec Engineers
+### What to Do on Monday
 
 If you review `.cursor/mcp.json` or `claude_desktop_config.json` PRs today, four concrete controls close this gap:
 
