@@ -24,14 +24,10 @@
 >
 > Have you tested the nested-description case against mcp-fingerprints yet? That's the variant I'd expect next once top-level description hashing becomes common.
 
-### Prepared Reply
+### Posted Reply
 
-Thanks for the sharp review, Abdullah — both points hit real blind spots.
+Thanks for taking the time to dig into this and for catching these gaps, Abdullah — both points are spot on.
 
-1. **Nested `inputSchema` instruction surface:** Verified against `src/mcp_fingerprints/canonicalizer.py`.
-   - **Covered:** top-level parameter descriptions (`inputSchema.properties.<param>.description`) are folded into `canonical_payload`, so mutating one flips `canonical_hash`. `SupplyChainTamperDetector` also compares `description_hash` and raises `DESCRIPTION_TAMPERING`.
-   - **Still falls between the hashes:** `canonical_payload` only hashes `"type"` and `"description"` on direct `properties` keys. `enum`, `default`, `format`, `examples`, `items` sub-schemas, nested `properties.*.properties...`, `anyOf`/`oneOf`/`allOf`, and `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) are parsed onto `ParameterMetadata` but hashed by neither `canonical_hash` nor `description_hash`. So your enum/default/nested-doc variant stays green today.
-   - **Separate bug:** `InventoryDiffer._compare_server` nests the `description` comparison *inside* the `canonical_hash` comparison, so description-only drift is skipped when `canonical_hash` matches. That needs to be checked independently.
-   - **Fix:** recursive instruction-surface canonicalization (fold nested `properties`/`items`/`anyOf`/`oneOf`/`allOf`, `enum`, `default`, `format`, `examples`, `annotations` into `description_hash` or an `instruction_surface_hash`), plus extending `ThreatEngine._extract_surfaces` and `capability_classifier` to walk nested schema fields.
+We do cover top-level parameter descriptions today, while deeper nested fields and metadata (like nested properties, enums, defaults, and tool annotations) are not yet hashed into the drift check. You are also right that CI-time checks alone won't catch a remote server that responds differently per client or session — that needs verification at connect time as well.
 
-2. **Selective / per-session poisoning on hosted servers:** Completely agree. A CI lockfile only proves what the CI runner saw at build time. `McpStdioProxy` currently only name-allowlists on `tools/list`, so it can't catch a server that serves clean tools to CI and poisoned descriptions to one client/account/session. Pinning solves version drift; catching selective lying needs two things: **connect-time baseline verification** (compare live `tools/list` hashes against a signed baseline before the first `tools/call`) and **differential multi-identity probing** (compare `tools/list` across distinct client/session/auth contexts to surface per-context divergence). No current code path does either yet — it's the clear next phase.
+Thank you again for flagging this. We are adding these gaps to our roadmap and plan to address them in the next release.
