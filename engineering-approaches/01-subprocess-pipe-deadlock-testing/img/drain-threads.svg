@@ -21,7 +21,7 @@
   <rect x="530" y="470" width="460" height="200" rx="14" fill="#161b22" stroke="#58a6ff" stroke-width="3"/>
   <text x="760" y="515" fill="#58a6ff" font-family="ui-monospace, monospace" font-size="22" font-weight="700" text-anchor="middle">_drain_stderr (daemon)</text>
   <text x="760" y="560" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Continuously drains stderr pipe</text>
-  <text x="760" y="595" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Zero pipe-buffer stalls (0.0887s)</text>
+  <text x="760" y="595" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">Zero pipe-buffer stalls (0.1078s)</text>
 
   <!-- Queues / Ring Buffer -->
   <rect x="1120" y="235" width="400" height="150" rx="14" fill="#161b22" stroke="#3fb950" stroke-width="2"/>

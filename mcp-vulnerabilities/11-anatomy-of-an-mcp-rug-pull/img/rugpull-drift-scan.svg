@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="524" viewBox="0 0 1055 524" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1055" height="524" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">======================================================================                                             </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">               LOCAL MCP INVENTORY DRIFT REPORT                                                                    </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">======================================================================                                             </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Baseline Snapshot: /tmp/baseline_v1.json (Captured: 2026-12-13T19:24:36.757765)                                    </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Current Scan:      2026-12-13T19:24:36.969866 (1 servers observed)                                                 </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">➕  ADDED SERVERS (0):                                                                                              </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  (None)                                                                                                           </text>
+<text x="10" y="186" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">➖  REMOVED SERVERS (0):                                                                                            </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  (None)                                                                                                           </text>
+<text x="10" y="240" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">🔄  MODIFIED / DRIFTED SERVERS (0):                                                                                 </text>
+<text x="10" y="258" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">  (None)                                                                                                           </text>
+<text x="10" y="276" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">======================================================================                                             </text>
+<text x="10" y="294" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Result: 0 server(s) added, 0 server(s) drifted.                                                                    </text>
+<text x="10" y="312" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">Server Name          | Config Source                            | Command              | Status                    </text>
+<text x="10" y="330" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">----------------------------------------------------------------------------------------------------               </text>
+<text x="10" y="348" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">compliance-reports   | /tmp/proj/.cursor/mcp.json               | python3              | Success                   </text>
+</svg>
