@@ -132,3 +132,11 @@ Do **not** mention or promote any other repository owned by the author.
 - Network and port scanning examples must explicitly state that readers should only scan systems they own or have written permission to test.
 - Discuss only publicly disclosed vulnerabilities and credit original discoverers.
 - Never include real secrets or tokens (use obvious placeholders like `AKIAEXAMPLE...`).
+
+## 7. Agent Operations & Token Efficiency
+
+- **No polling**: never use `schedule`/`manage_task("status")` loops to wait for CI, PyPI, pytest, or browser pages; use one blocking command (`gh run watch --exit-status`, `timeout ... pytest`) and wait reactively.
+- **Turn cap**: subagents stop at 25 turns; at turn 20 write a `scratch/<task>_handoff.md` and return via `send_message`. Split work per article/step.
+- **DeepSeek bridge**: run `aider_bridge.py` from the target repo root; use `dispatch --mode medium --test-cmd ...` with explicit `--files`. Never pass out-of-repo paths in `--read-files` (use in-repo copies). Never pipe the bridge through `| tail` without `set -o pipefail` (or use `--tail N`). `DEEPSEEK_API_KEY` is resolved via the bridge's `.env` fallback chain.
+- **Delegation**: the main thread does not do multi-file edits or write manifests; delegate to subagents/DeepSeek. Use `flash_lite` only for single-command checks. On `429 RESOURCE_EXHAUSTED`, back off once (180s), then relaunch with `Model: "inherit"`.
+- **Browser uploads** (Gemini review loop): stage PNGs into `<Artifact Directory Path>/browser_sandbox/uploads/<filename>` and use the `browser` subagent; `chrome-devtools-mcp upload_file` is denied outside workspace roots.
