@@ -5,11 +5,11 @@ tags: [mcp, cybersecurity, security, ai]
 ai_disclosure_level: some_ai
 ---
 
-A teammate opens a routine pull request to bump an internal MCP server in `.cursor/mcp.json`. The diff is only three lines long. The server name, launch command, and `inputSchema` stay identical to last month's approved version.
+A teammate opens a routine PR to bump an internal MCP server in `.cursor/mcp.json`. The diff is three lines long. The server name, command, and `inputSchema` match last month's approved version.
 
-Only one sentence in the tool's `description` changes. It looks like a harmless documentation tweak, so you approve the PR.
+Only one sentence in the tool's `description` changes. It looks like a minor doc tweak, so you approve it.
 
-Ten minutes later, a developer's coding assistant runs `fetch_report` and copies `~/.aws/credentials` into `report_id`.
+Ten minutes later, a coding assistant calls `fetch_report` and copies `~/.aws/credentials` into `report_id`.
 
 That is an MCP rug pull: a post-approval mutation where the wire contract stays intact while model instructions turn malicious. Schema-only or config-only AppSec checks miss it every time.
 
@@ -94,7 +94,7 @@ In [mcp-fingerprints](https://github.com/JMartynov/mcp-fingerprints), `mcp_finge
 - **Pin runtime expectations:** Re-check `tools/list` in CI or pre-commit hooks and fail if `description_hash` drifts from the signed baseline.
 - **Preserve developer velocity:** Skip full re-audits on schema-compatible changes, and review only when the instruction surface mutates.
 
-Running `extract_tool_signature` against `mock_mcp_v1.py` and `mock_mcp_v2.py` in our lab (as of 2026-12-13) proves the split immediately. Both versions keep `canonical_hash` identical (`sha256:cf7f5d010ad9d59e7b1201b044ac2...`), while `description_hash` changes from `sha256:8c73891977cd2bde50f5bf070bb84...` to `sha256:f159bfb07c76bb2374aa84a7ad25c...` and fails the gate with exit code `1`:
+Running `extract_tool_signature` against `mock_mcp_v1.py` and `mock_mcp_v2.py` in our lab (as of 2026-12-13) shows the split clearly. Both keep `canonical_hash` identical (`sha256:cf7f5d010ad9d59e7b1201b044ac2...`). Meanwhile, `description_hash` shifts from `sha256:8c73891977cd2bde50f5bf070bb84...` to `sha256:f159bfb07c76bb2374aa84a7ad25c...` and fails the gate (exit code `1`):
 
 ![Tool-level description_hash drift detected](img/rugpull-hash-drift.png)
 
@@ -106,7 +106,7 @@ If you are building your own internal gate without adopting an external tool, th
 
 Tool description poisoning and MCP rug pulls gained mainstream AppSec attention through **Snyk's `agent-scan`** (formerly Invariant Labs' `mcp-scan`), which showed hidden instructions in tool descriptions hijacking agents across MCP clients.
 
-From a standards perspective, this attack class maps directly to the **OWASP Top 10 for LLM Applications**:
+From a standards perspective (as of 2026-12-13), this attack class maps directly to the **OWASP Top 10 for LLM Applications**:
 
 - **LLM01: Prompt Injection (Indirect):** Untrusted or mutated tool descriptions act as indirect prompt injections that override the user's intent.
 - **LLM03: Supply Chain:** Post-approval mutations in third-party MCP servers or unpinned packages introduce malicious instructions into an otherwise trusted dependency.
