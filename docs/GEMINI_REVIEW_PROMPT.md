@@ -1,6 +1,6 @@
 # Step 8 — Gemini Final Review Prompt Template
 
-Use this prompt in the **"Mcp security"** Gemini notebook (`https://gemini.google.com/notebook/e9d7204b-0fda-4239-b8a0-e3c6c1071294`) with the model set to **Auto** and all screenshots referenced in `article.md` (`img/*.png`) attached/pasted directly into the dialogue.
+Use this prompt in the **"Mcp security"** Gemini notebook (`https://gemini.google.com/notebook/e9d7204b-0fda-4239-b8a0-e3c6c1071294`) in external Chrome (`chrome-devtools-mcp`) with the model set to **Auto**. **STRICT CONDITION:** Do **NOT** use base64 or encoded files—attach all screenshots referenced in `article.md` (`img/*.png`) via real macOS clipboard image copy/paste (`osascript` `«class PNGf»` + `Cmd+V`) and paste the prompt via `pbcopy` + `Cmd+V`.
 
 ---
 
