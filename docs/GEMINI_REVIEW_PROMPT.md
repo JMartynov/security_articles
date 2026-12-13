@@ -17,7 +17,8 @@ Evaluate **only** reader value, persona fit, hook, and structure:
 1. **First-30-Seconds Value (~first 150 words):** Does the opening immediately answer *"What's in it for me?"* with a real day-to-day problem, stakes, and a crisp `TL;DR:`—without throat-clearing intros or product-pitch fluff?
 2. **Customer Problem & Existing-Tool Friction:** Does it center on real practitioner pain points (`plan.md` Primary & Secondary Personas) and honest workflow friction rather than selling a tool?
 3. **Section Arc & "What to Do on Monday":** Does the flow move cleanly from problem → proof → action, ending with a concrete **`### What to Do on Monday`** checklist?
-4. **Length & Scannability:** Is word count within target (`±20%`), with clear headings and short paragraphs (`≤ 3–4 lines`)?
+4. **Clear Illustrative Example:** Is the main example clear, concrete, and does it directly illustrate the core idea of the article?
+5. **Length & Scannability:** Is word count within target (`±20%`), with clear headings and short paragraphs (`≤ 3–4 lines`)?
 
 ## Required Response Format
 1. First line: `VERDICT: APPROVED` or `VERDICT: CHANGES_REQUIRED`
@@ -65,9 +66,10 @@ You are conducting **Round 3 (Attempt <A> of max 3): Technical Accuracy, Screens
 ## Scope of Round 3
 Evaluate ground truth, visual fidelity, and `AGENT.md` §4–§6 compliance:
 1. **Attached Screenshots (`img/*.png`):** Inspect every pasted PNG screenshot for crisp legibility, zero clipped or garbled ANSI/emoji/Unicode rendering, sensible height, and 1:1 alignment with `article.md` and `scenario_report.md` / `lab/scenario_outputs.json`.
-2. **Technical & Repo Alignment:** Do all commands, outputs, symbol names, versions, and counts match `technical_background.md` and `scenario_report.md` / `lab/scenario_outputs.json`?
-3. **Promotion, Alternatives & Dates:** Are only `JMartynov/mcp-fingerprints` and `JMartynov/mcp-vulnerabilities` promoted (`≤ 3` mentions each), with fair alternative comparisons and `as of YYYY-MM-DD` qualifiers on time-sensitive claims?
-4. **Ethics & Disclosure:** Are PoCs harmless/defensive, and is the required disclosure footer present?
+2. **Clear CLI Usage (If Applicable):** Where tools are used to produce results or screenshots, does the article show a clear, reproducible command line (e.g., exact flags/invocation) rather than only describing it in prose?
+3. **Technical & Repo Alignment:** Do all commands, outputs, symbol names, versions, and counts match `technical_background.md` and `scenario_report.md` / `lab/scenario_outputs.json`?
+4. **Promotion, Alternatives & Dates:** Are only `JMartynov/mcp-fingerprints` and `JMartynov/mcp-vulnerabilities` promoted (`≤ 3` mentions each), with fair alternative comparisons and `as of YYYY-MM-DD` qualifiers on time-sensitive claims?
+5. **Ethics & Disclosure:** Are PoCs harmless/defensive, and is the required disclosure footer present?
 
 ## Required Response Format
 1. First line: `VERDICT: APPROVED` or `VERDICT: CHANGES_REQUIRED`
