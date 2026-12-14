@@ -1,0 +1,39 @@
+# Architectural Decisions: Hash Placement & Connect-Time Trust Model
+
+- **Date:** `2026-12-14`
+- **Context:** Follow-up questions from Dev.to Article #11 ([Comment #1814244](https://dev.to/ivan_martynov/anatomy-of-an-mcp-rug-pull-tool-description-poisoning-without-schema-changes-pc0) & `#1814319`), `mcp-fingerprints` (`Task 107`), and `mcp-vulnerabilities` (`Task 172`).
+
+---
+
+## Decision 1 — Where Do Nested Properties, `enum`, `default`, and `annotations` Go?
+
+### Proposals Evaluated
+| Option | What Goes in `canonical_hash` | What Goes in `description_hash` | Pros | Cons |
+|---|---|---|---|---|
+| **A. Fold Everything into `canonical_hash`** | `name`, all recursive `inputSchema` / `outputSchema` fields, nested descriptions, `enum`, `default`, `annotations` | Top-level `description` only | Single hash catches everything | Poisoned nested docs look like breaking schema changes; breaks Layer-1 `toolset_canonical_hash` catalog matching on harmless doc edits |
+| **B. Fold All Nested Fields + `enum`/`default`/`annotations` into `description_hash`** | Top-level `name`, `type`, `required`, flat property types | Top-level + nested descriptions, `enum`, `default`, `annotations` | Keeps `canonical_hash` minimal | Mixes structural value constraints (`enum`, `default`, nested `properties` types) into an instruction-text hash |
+| **C. Structural vs. Instruction Split (CHOSEN)** | **Recursive wire & validation contract:** `name`, `outputSchema`, recursive `inputSchema` (`type`, `required`, nested `properties`, `items`, `anyOf`/`oneOf`/`allOf`, `enum`, `default`, `format`) — **stripping all `description`/`title`/`examples` prose** | **Recursive instruction & hint surface:** top-level `description`, all recursive `properties.*.description` / `title` / `examples`, and `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) | Clean semantic boundary: wire/constraint changes flip `canonical_hash`; prose/hint poisoning flips `description_hash`; preserves `canonical_hash` stability across benign doc edits | Requires updating `canonicalizer.py` to strip prose recursively when building `canonical_payload` and collect recursive prose + `annotations` into `description_hash` |
+
+### Final Decision (Option C)
+Adopt **Option C**:
+- **`canonical_hash`** = pure recursive structural/validation contract (`enum`, `default`, nested `properties`, `items`, `anyOf`/`oneOf`/`allOf`, without prose).
+- **`description_hash`** = complete recursive instruction & hint surface (top-level `description`, nested `properties.*.description`/`title`/`examples`, plus `annotations`).
+- **Why:** Matches the mental model AppSec reviewers expect in CI diffs: a poisoned nested parameter doc or flipped `destructiveHint` surfaces unambiguously as **instruction-surface drift** (`description_hash`), while a changed `enum` value or nested parameter type surfaces as a **schema contract change** (`canonical_hash`). Also satisfies OWASP MCP03:2025's requirement to treat `annotations` as untrusted hints and hash the full tool definition.
+
+---
+
+## Decision 2 — Connect-Time Source of Truth (Committed Lockfile vs. Server-Presented Signed Baseline)
+
+### Proposals Evaluated
+| Option | Source of Truth | Pros | Cons |
+|---|---|---|---|
+| **A. Committed Repo Lockfile Only** | Local `.mcp.lock.json` in repo | Simple, zero external trust needed | Breaks immediately when a legitimate hosted/SaaS MCP server ships an update between repo deploys |
+| **B. Server-Presented Signed Baseline Only** | Manifest served by remote MCP endpoint | Allows dynamic server updates | If the remote server is compromised (or self-signs), it can serve a poisoned baseline unless verified against an independent pinned identity |
+| **C. Two-Tier Hybrid Trust Model (CHOSEN)** | **(1) Client-side / org-approved lockfile** (stored *outside* agent-writable dirs) for local `stdio` servers and strict-pinning teams; **(2) Sigstore OIDC-verified publisher attestation** (pinned by publisher repo/identity in org policy, reusing `mcp_vulnerabilities/attestation/verifier.py` + `models.py:sigstore`) for hosted servers that update between deploys | Stops agent self-tampering, works offline/pinned for `stdio`, and supports legitimate hosted server upgrades without trusting an unverified remote endpoint | Slightly more setup for hosted server publishers (must publish a Sigstore bundle alongside releases) |
+
+### Final Decision (Option C)
+Adopt **Option C** (Two-Tier Hybrid Trust Model):
+1. Store local baselines **outside the agent's writable workspace tree** so a compromised agent cannot overwrite its own lockfile.
+2. For `stdio` / pinned servers, verify connect-time `tools/list` (`canonical_hash` + `description_hash`) against the **org/client-side lockfile**.
+3. For dynamic hosted servers, allow updates between deploys **only** when accompanied by a **Sigstore keyless OIDC bundle** (`sigstore >= 3.0.0`, already in `mcp_vulnerabilities/attestation/verifier.py`) whose issuer/identity matches the org's pinned publisher policy—never a self-asserted baseline from the remote server alone.
+4. Surface human-auditable text diffs on any `description_hash` change, plus differential canonicalizer fuzzing (zero-width/bidi/NFC/homoglyphs) and length bounds against client truncation.

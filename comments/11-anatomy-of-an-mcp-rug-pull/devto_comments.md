@@ -50,10 +50,15 @@ Thank you again for flagging this. We are adding these gaps to our roadmap and p
 
 ### Prepared Reply (Draft)
 
-Great follow-up, Abdullah:
+Great follow-up, Abdullah — we evaluated both trade-offs against the codebase and settled on a clean split:
 
-1. **Hash placement:** We lean toward keeping `canonical_hash` strictly for structural wire shape (names, types, required fields, `enum`/`default` constraints) and folding all natural-language instruction text—top-level `description`, nested parameter descriptions, and annotation hints—into `description_hash` (or an instruction-surface hash). That way a poisoned doc edit always surfaces cleanly as instruction drift rather than a schema break.
-2. **Connect-time verification:** Checking against a client-side signed baseline / lockfile (keyed by pinned version or signed server release) avoids trusting a self-asserted baseline from a potentially compromised remote server, while still allowing planned, signed upgrades between deploys.
+1. **Hash placement (Structural vs. Instruction Split):**
+   - **`canonical_hash`** stays purely for the recursive wire and validation contract (`name`, `type`, `required`, nested `properties`, `items`, `anyOf`/`oneOf`/`allOf`, `enum`, `default` — with all prose stripped).
+   - **`description_hash`** takes the complete recursive instruction & hint surface: top-level `description`, all nested parameter/sub-property `description` / `title` / `examples`, and `annotations` (`readOnlyHint`, `destructiveHint`, etc.). That way a poisoned nested doc or flipped hint always surfaces as instruction drift rather than a breaking schema change.
+
+2. **Connect-time source of truth (Two-Tier Hybrid):**
+   - For local `stdio` and pinned servers, the client checks connect-time `tools/list` against a client/org lockfile stored **outside** the agent's writable tree.
+   - For hosted servers that ship legitimate updates between deploys, updates are accepted only when backed by a **Sigstore keyless OIDC bundle** matching the org's pinned publisher identity — never a self-asserted baseline from the remote endpoint alone.
 
 ---
 
