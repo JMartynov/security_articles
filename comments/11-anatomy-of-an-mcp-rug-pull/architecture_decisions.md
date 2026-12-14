@@ -46,3 +46,20 @@ Adopt **Option C** (Two-Tier Hybrid Trust Model):
 2. **Path/Role-Aware `description_hash` + Relocation Diffing:** Bind every extracted instruction string to its JSON path/role (`tool.description`, `param:foo.description`, `annotation:<key>`) so pure moves flip `description_hash`, while the diff layer matches identical normalized strings across paths to report `"Instruction relocated from X to Y"`.
 3. **Mid-Session & Anti-Rollback Enforcement:** Pair connect-time verification with `notifications/tools/list_changed` re-verification, `server_id` binding, and a monotonic `version` floor to prevent rollback to older signed-but-vulnerable releases.
 4. **Canonicalizer Fuzzing & Non-Writable Baselines:** Normalize only JSON key order and line-ending/trailing whitespace—never strip zero-width/bidi/homoglyphs silently (flip `description_hash` + lint); enforce `--baseline-dir` / `--lockfile` outside the agent's writable tree via `Path.resolve()`.
+
+---
+
+## Deeper Code Fact-Check (`2026-12-14`)
+
+Verified every Decision 1 & Decision 2 assumption directly against the implementation:
+
+1. **`verify_sigstore_bundle` Fail-Open Fallback (`mcp_vulnerabilities/attestation/verifier.py:88-116`):**
+   - **Fact:** When `sigstore` is unavailable (`_load_sigstore() is None`) and no `manifest.json` exists in `target_path.parent`, `verify_sigstore_bundle` defaults `verified = True` (`"Sigstore unavailable; verified target SHA-256 digest"`).
+   - **Required Fix for Decision 2:** Tier 2 hosted-server verification **must** pass a strict `require_sigstore=True` flag (fail-closed) rather than reusing the default fallback.
+2. **Proxy Notification & Transport Scope (`mcp_vulnerabilities/proxy/interceptor.py:113-120`):**
+   - **Fact:** `McpStdioProxy.process_server_line` only calls `inspect_response` when `"result" in msg or "error" in msg`, so JSON-RPC notifications (`notifications/tools/list_changed`, which carry `"method"` and no `"result"`/`"error"`) bypass inspection today. Additionally, `McpStdioProxy` only wraps `stdio` subprocesses, not Streamable HTTP/SSE hosted servers.
+   - **Required Fix for Decision 2:** Intercept `notifications/tools/list_changed` in `process_server_line` AND enforce Tier 2 verification in the HTTP/SSE prober/gateway layer as well as `stdio`.
+3. **`mcp-fingerprints` `sigstore` Field (`mcp_fingerprints/models.py:317,402`):**
+   - **Fact:** `sigstore` is stored and serialized in `models.py` only; no verification logic exists in `mcp-fingerprints/src/` yet.
+4. **String `default` / `enum` Nuance (Decision 1 Option C):**
+   - **Fact:** Under Option C, `default` and `enum` live in `canonical_hash`. A prompt-injection string hidden inside `"default"` still flips `canonical_hash` (caught, though surfaced as schema drift), and must also be extracted by `ThreatEngine._extract_surfaces` for heuristic/YARA detection.
