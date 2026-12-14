@@ -24,10 +24,61 @@
 >
 > Have you tested the nested-description case against mcp-fingerprints yet? That's the variant I'd expect next once top-level description hashing becomes common.
 
-### Posted Reply
+### Posted Reply (`id: 1814197`)
 
 Thanks for taking the time to dig into this and for catching these gaps, Abdullah — both points are spot on.
 
 We do cover top-level parameter descriptions today, while deeper nested fields and metadata (like nested properties, enums, defaults, and tool annotations) are not yet hashed into the drift check. You are also right that CI-time checks alone won't catch a remote server that responds differently per client or session — that needs verification at connect time as well.
 
 Thank you again for flagging this. We are adding these gaps to our roadmap and plan to address them in the next release.
+
+---
+
+## Comment #2 — Abdullah Naseer (Follow-Up)
+
+- **Comment ID:** `1814244`
+
+### Original Comment
+
+> Appreciate the straight answer, Ivan — "top-level covered, nested not yet" is exactly the kind of boundary users need stated plainly instead of discovering it in an incident.
+>
+> One design question for the next release: when you fold nested properties, enums, defaults and annotations into the drift check, will they go into description_hash (so a poisoned nested doc reads as instruction-surface drift) or into canonical_hash (so it reads as a schema change)? I'd argue description_hash — the shape didn't change, the instructions did — but it changes what teams see in the diff and how loudly CI should fail.
+>
+> And for connect-time verification: are you thinking the client re-checks against the same committed lockfile on every session, or a signed baseline the server presents? The first is simpler but breaks the moment a legitimate server updates between deploys.
+>
+> Which way are you leaning on the hash placement?
+
+### Prepared Reply (Draft)
+
+Great follow-up, Abdullah:
+
+1. **Hash placement:** We lean toward keeping `canonical_hash` strictly for structural wire shape (names, types, required fields, `enum`/`default` constraints) and folding all natural-language instruction text—top-level `description`, nested parameter descriptions, and annotation hints—into `description_hash` (or an instruction-surface hash). That way a poisoned doc edit always surfaces cleanly as instruction drift rather than a schema break.
+2. **Connect-time verification:** Checking against a client-side signed baseline / lockfile (keyed by pinned version or signed server release) avoids trusting a self-asserted baseline from a potentially compromised remote server, while still allowing planned, signed upgrades between deploys.
+
+---
+
+## Comment #3 — Qingfeng
+
+- **Comment ID:** `1814319`
+- **Timestamp:** `2026-10-20T20:30:15Z`
+
+### Original Comment
+
+> The two-hash split is the right plumbing, and the "top-level now, nested next" answer is the honest kind of boundary that makes the tool usable. Three things I would put ahead of the nested-field work, because they are properties of the hash function itself rather than of its coverage.
+>
+> 1. Test the canonicalizer for completeness, not just for the cases you thought of. A pair of hashes is only as good as the canonicalizer being sound: any change the model can distinguish must flip a hash, and any change it cannot distinguish must not. That is testable by differential fuzzing against a benign tool list — zero-width characters and bidi overrides inside a description (invisible in a PR review, perfectly visible to a tokenizer), NFC vs NFD forms of the same sentence, trailing whitespace, markdown that renders identically but tokenizes differently, JSON key order, homoglyphs. Run each mutation through extract_tool_signature and assert the description hash flips while the canonical one does not. Every mutation that survives review and does not flip is a live attack, and you find them before an attacker does.
+>
+> 2. The hashed bytes are not necessarily the bytes the model saw. If any client truncates a long description to fit context, the effective instruction surface is a prefix of what you hashed — and two servers can hash differently while rendering the same string, or hash identically while one client truncates into the poisoned tail. That is exactly the shape of "the same server behaves differently per client". A cheap guard: assert len(description) < min_truncation_of_supported_clients, fail the connection if it is not, and record the rendered fragment (not the declared field) in the connect-time receipt.
+>
+> 3. Where the baseline lives decides whether the gate is a gate. If the lockfile sits anywhere the agent can write, a poisoned description can be accepted by updating the baseline, and the drift check certifies the new state forever after. Two rules I would state in the docs: the baseline is stored outside the agent's writable tree, and a description-hash change is not a tolerance window but a human accept anchored to the diff string, because a hash mismatch alone is unauditable — the reviewer cannot see what they approved.
+>
+> And before any of that, an import-time lint on description text pays for itself: reject imperatives aimed at the model (IMPORTANT:, you must, do not tell the user), absolute paths, credentials-looking strings and URLs. A description is a promise, not a program, so false positives are cheap and the class of attack in your ~/.aws/credentials example dies at the door.
+>
+> One question on the roadmap: when nested annotations land in description_hash, does the drift gate then fire on a pure move — a sentence relocated from the top-level description into a parameter description with the text unchanged? Same instruction surface, different place in the JSON. I would want that to be green, and it is the case where folding everything into one bucket starts costing you false alarms.
+
+### Prepared Reply (Draft)
+
+Thank you for the thorough breakdown, Qingfeng — those three hash-property points (differential canonicalizer fuzzing for zero-width/bidi/NFC/homoglyphs, length bounds against client truncation, and keeping the baseline outside the agent's writable tree with human-auditable diffs) plus import-time imperative linting are great additions to our roadmap.
+
+On your question about pure moves: in practice, moving an instruction from a top-level tool description into a parameter description *does* change which parameter slot and context the model binds it to, so we treat a relocated sentence as a diff worth surfacing to a reviewer rather than silently ignoring it—while keeping the human-readable diff attached so benign moves are trivial to approve.
+
