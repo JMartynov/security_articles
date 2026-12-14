@@ -66,3 +66,17 @@ Verified every Decision 1 & Decision 2 assumption directly against the implement
 5. **Practical Accessibility & Same-UID Threat Boundary (`2026-12-14` Gemini Turn 1–2):**
    - **Lockfile Resolution Order:** `--lockfile` / `MCP_LOCKFILE_PATH` → read-only MDM/system path (`/etc/mcp-security/`) → user state dir (`~/.local/share/mcp-fingerprints/`) → workspace lockfile (explicitly flagged `workspace_unprotected`). Do not oversell user-owned dirs (`~/.local/share/...`) as a security boundary against a same-UID agent; real tamper resistance relies on MDM/root-owned files, CI branch protection, or pre-fetched offline catalogs (`passports.json.gz`).
    - **Remote Hosted Servers Without Sigstore:** Because most third-party hosted MCP servers do not publish Sigstore OIDC bundles today, **client/org-captured `tools/list` hash baselines + TLS/OAuth endpoint pinning + drift quarantine** is the universal Tier 2 baseline, with Sigstore OIDC bundles (`require_sigstore=True`) as an optional stronger assurance layer when available.
+
+---
+
+## Decision 3 — Multi-MCP & Cross-OS Lockfile Architecture (`2026-12-14` Gemini Turn 1–2)
+
+Supporting **15+ MCP clients** (Claude Desktop, Cursor, Claude Code, VS Code, Windsurf, Cline, Roo Code, Zed) across **macOS, Linux, Windows, and WSL2** is feasible **only with a Two-Level Split** implemented once in a shared `mcp_fingerprints.lockfile` module (consumed by both `snapshot_diff.py` and `mcp-vulnerabilities`):
+
+1. **Level 1 — Portable Server Contract Lockfile (`.mcp.lock.json`):**
+   - Keyed by portable server identity (`package_purl`/version or normalized `https://...` origin) + `canonicalizer_version: "2.0.0"`, storing `canonical_hash` and `description_hash`.
+   - Contains **zero OS-specific `$HOME` / `C:\Users\...` paths** and **redacts `env` values by default**, so teams on macOS, Linux, Windows, and WSL2 share one clean Git/CI lockfile without diff churn or secret leaks.
+2. **Level 2 — Host / OS Client-Binding Index:**
+   - Resolved in precedence order: `--lockfile` / `MCP_LOCKFILE_PATH` → read-only MDM/system path (`/etc/mcp-security/`, `/Library/Application Support/MCP-Security/`, `%ProgramData%\MCP-Security\`) → user state dir (`platformdirs` / XDG) → workspace lockfile (flagged `workspace_unprotected`).
+   - Keyed by the collision-free tuple **`(client_id, scope, project_id, server_name)`**, so `"filesystem"` in Claude Desktop (global) vs. Project A vs. Project B never collides.
+   - Normalizes Windows/WSL2 paths (`/mnt/c/...` ↔ `C:/...`, case-insensitive drive/filesystem rules, symlinks) and runs fleet sweeps from a neutral `cwd` so `cwd=$HOME` never double-counts `~/.cursor/mcp.json`.
