@@ -37,3 +37,12 @@ Adopt **Option C** (Two-Tier Hybrid Trust Model):
 2. For `stdio` / pinned servers, verify connect-time `tools/list` (`canonical_hash` + `description_hash`) against the **org/client-side lockfile**.
 3. For dynamic hosted servers, allow updates between deploys **only** when accompanied by a **Sigstore keyless OIDC bundle** (`sigstore >= 3.0.0`, already in `mcp_vulnerabilities/attestation/verifier.py`) whose issuer/identity matches the org's pinned publisher policy—never a self-asserted baseline from the remote server alone.
 4. Surface human-auditable text diffs on any `description_hash` change, plus differential canonicalizer fuzzing (zero-width/bidi/NFC/homoglyphs) and length bounds against client truncation.
+
+---
+
+## Hardening Refinements (3-Turn Gemini Architecture Review, `2026-12-14`)
+
+1. **Explicit `canonicalizer_version: "2.0.0"`:** Version all signatures and baselines explicitly (`data/fingerprints` migration) so v1 → v2 hash changes remain auditable.
+2. **Path/Role-Aware `description_hash` + Relocation Diffing:** Bind every extracted instruction string to its JSON path/role (`tool.description`, `param:foo.description`, `annotation:<key>`) so pure moves flip `description_hash`, while the diff layer matches identical normalized strings across paths to report `"Instruction relocated from X to Y"`.
+3. **Mid-Session & Anti-Rollback Enforcement:** Pair connect-time verification with `notifications/tools/list_changed` re-verification, `server_id` binding, and a monotonic `version` floor to prevent rollback to older signed-but-vulnerable releases.
+4. **Canonicalizer Fuzzing & Non-Writable Baselines:** Normalize only JSON key order and line-ending/trailing whitespace—never strip zero-width/bidi/homoglyphs silently (flip `description_hash` + lint); enforce `--baseline-dir` / `--lockfile` outside the agent's writable tree via `Path.resolve()`.
