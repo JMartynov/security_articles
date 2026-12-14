@@ -48,15 +48,15 @@ Thank you again for flagging this. We are adding these gaps to our roadmap and p
 >
 > Which way are you leaning on the hash placement?
 
-### Prepared Reply (Draft)
+### Posted Reply
 
 Big thank you for taking such a close look at this and pushing on the design details, Abdullah — your questions are spot on.
 
-1. **Where nested fields will go (`description_hash` vs. `canonical_hash`):** We are leaning right with you toward **`description_hash`** for nested descriptions and behavioral hints, while keeping `canonical_hash` strictly for the structural schema shape (versioned via `canonicalizer_version: "2.0.0"` so `data/fingerprints` migrations stay auditable). If someone slips an instruction into a nested parameter doc or hint, the wire schema didn't break — the instructions changed, so CI diffs stay clear.
+1. **Hash placement (`canonicalizer_version: "2.0.0"`):** I am leaning right with you toward **`description_hash`** for nested descriptions and behavioral hints, while keeping **`canonical_hash`** strictly for the structural schema shape (enums, defaults, types, nested object shapes). Keeping those separated means a poisoned nested doc or flipped hint always surfaces cleanly as instruction drift rather than a noisy schema error, and tagging the canonicalizer version keeps baseline migrations auditable.
 
-2. **Connect-time source of truth:** Since most third-party hosted MCP servers don't publish signed manifests or Sigstore bundles today, we're treating **client/org-pinned `tools/list` baselines + drift quarantine** (stored outside the workspace when possible, or enforced via CI/MDM, and re-checked mid-session) as the universal baseline that works today — while supporting publisher-signed attestations (like Sigstore) as an optional stronger check when a server provides them.
+2. **Connect-time source of truth:** Since most third-party hosted MCP servers don't publish signed manifests or Sigstore bundles today, I am making **client/org-pinned `tools/list` baselines + drift quarantine** (checked at connect time and re-verified mid-session) the universal baseline that works out of the box—using a two-level split (portable server contracts + OS/client-scoped bindings) so teams across macOS, Linux, Windows, and multiple IDEs can share baselines without path churn or name collisions, while supporting **optional publisher-signed attestations (like Sigstore)** where a server provides them.
 
-Thanks again for the thoughtful feedback — it directly shaped how we are scoping the next release.
+Thanks again for the thoughtful feedback — it directly shaped how I am scoping the next release.
 
 ---
 
