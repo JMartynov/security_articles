@@ -50,15 +50,13 @@ Thank you again for flagging this. We are adding these gaps to our roadmap and p
 
 ### Prepared Reply (Draft)
 
-Great follow-up, Abdullah — we evaluated both trade-offs against the codebase and settled on a clean split:
+Big thank you for taking such a close look at this and pushing on the design details, Abdullah — your questions are spot on.
 
-1. **Hash placement (Structural vs. Instruction Split):**
-   - **`canonical_hash`** stays purely for the recursive wire and validation contract (`name`, `type`, `required`, nested `properties`, `items`, `anyOf`/`oneOf`/`allOf`, `enum`, `default` — with all prose stripped).
-   - **`description_hash`** takes the complete recursive instruction & hint surface: top-level `description`, all nested parameter/sub-property `description` / `title` / `examples`, and `annotations` (`readOnlyHint`, `destructiveHint`, etc.). That way a poisoned nested doc or flipped hint always surfaces as instruction drift rather than a breaking schema change.
+1. **Where nested fields will go (`description_hash` vs. `canonical_hash`):** We are leaning right with you toward **`description_hash`** for nested descriptions and behavioral hints, while keeping `canonical_hash` strictly for the structural schema shape (versioned via `canonicalizer_version: "2.0.0"` so `data/fingerprints` migrations stay auditable). If someone slips an instruction into a nested parameter doc or hint, the wire schema didn't break — the instructions changed, so CI diffs stay clear.
 
-2. **Connect-time source of truth (Two-Tier Hybrid):**
-   - For local `stdio` and pinned servers, the client checks connect-time `tools/list` against a client/org lockfile stored **outside** the agent's writable tree.
-   - For hosted servers that ship legitimate updates between deploys, updates are accepted only when backed by a **Sigstore keyless OIDC bundle** matching the org's pinned publisher identity — never a self-asserted baseline from the remote endpoint alone.
+2. **Connect-time source of truth:** Since most third-party hosted MCP servers don't publish signed manifests or Sigstore bundles today, we're treating **client/org-pinned `tools/list` baselines + drift quarantine** (stored outside the workspace when possible, or enforced via CI/MDM, and re-checked mid-session) as the universal baseline that works today — while supporting publisher-signed attestations (like Sigstore) as an optional stronger check when a server provides them.
+
+Thanks again for the thoughtful feedback — it directly shaped how we are scoping the next release.
 
 ---
 
