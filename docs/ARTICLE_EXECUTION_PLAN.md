@@ -59,6 +59,11 @@ This document tracks the prioritized writing and publishing plan for `security_a
 | 31 | [#17](../mcp-vulnerabilities/17-stdio-pipe-deadlocks-zombies/plan.md) | Troubleshooting IDE Freezes from Stdio Pipe Deadlocks & Zombies *(merged w/ #31)* | `P1/P9` | 5 | 6 | 6 | 5 | 6 | **28** | Merge → 36 | C→B | Not Done | Not Published |
 | 32 | `#31` | Preventing Stdio DoS: Buffer Ceilings & Zombie Process Reaping *(merged into #17)* | `P1/P9` | 5 | 5 | 7 | 5 | 5 | **27** | Merged w/ #17 | C | Merged | N/A |
 | 33 | [#33](../mcp-vulnerabilities/33-nested-schema-and-connect-time-rug-pull-defense/plan.md) | Closing the Rug Pull Gap: Recursive Schema Hashing & Connect-Time Drift Defense *(sequel to #11; gated on Task 107 & Task 172)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 34 | [#34](../mcp-vulnerabilities/34-dual-hash-spoof-detection-skeleton-hash/plan.md) | Dual-Hash Spoof Detection: Pairing `description_hash` with UTS #39 `skeleton_hash` in MCP Security *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 35 | [#35](../mcp-vulnerabilities/35-per-client-truncation-matrices-context-clipping/plan.md) | Per-Client Truncation Matrices: Defending Multi-IDE Teams Against Differential Context Clipping in MCP *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 36 | [#36](../mcp-vulnerabilities/36-outside-tree-lockfiles-and-accept-diff/plan.md) | Never Trust an In-Repo MCP Lockfile: Outside-Tree Baselines and Diff-Anchored Approvals (`--accept-diff`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 37 | [#37](../mcp-vulnerabilities/37-context-aware-import-linting-mcp/plan.md) | A Tool Description Is a Promise, Not a Program: Context-Aware Import Linting for MCP (`IMPORT_LINT_REJECTED`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 38 | [#38](../mcp-vulnerabilities/38-slot-rebinding-and-pure-relocation-policy/plan.md) | Slot-Rebinding Attacks in MCP: Detecting `PURE_RELOCATION` and Governing Schema Refactors (`--allow-pure-moves`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
 
 ---
 
