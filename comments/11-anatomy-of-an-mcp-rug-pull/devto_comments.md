@@ -79,9 +79,17 @@ Thanks again for the thoughtful feedback — it directly shaped how I am scoping
 >
 > One question on the roadmap: when nested annotations land in description_hash, does the drift gate then fire on a pure move — a sentence relocated from the top-level description into a parameter description with the text unchanged? Same instruction surface, different place in the JSON. I would want that to be green, and it is the case where folding everything into one bucket starts costing you false alarms.
 
-### Prepared Reply (Draft)
+### Posted Reply (`id: 1818819`)
 
-Thank you for the thorough breakdown, Qingfeng — those three hash-property points (differential canonicalizer fuzzing for zero-width/bidi/NFC/homoglyphs, length bounds against client truncation, and keeping the baseline outside the agent's writable tree with human-auditable diffs) plus import-time imperative linting are great additions to our roadmap.
+Thank you for taking the time to look closely at this, Qingfeng — every one of these points is spot on.
 
-On your question about pure moves: in practice, moving an instruction from a top-level tool description into a parameter description *does* change which parameter slot and context the model binds it to, so we treat a relocated sentence as a diff worth surfacing to a reviewer rather than silently ignoring it—while keeping the human-readable diff attached so benign moves are trivial to approve.
+I already have recursive nested-schema hashing, connect-time lockfile checks, and initial import-time linting in place, and your feedback gave me a clear checklist for the next hardening pass:
+
+1. **Canonicalizer fuzzing:** Adding property-based fuzzing for zero-width/bidi/tag characters, Unicode normalization, Markdown equivalences, and homoglyphs so invisible tampering always flips the hash.
+2. **Truncation guard:** Enforcing an upper length bound across supported clients (failing closed when exceeded) and recording the rendered fragment in the connect-time receipt.
+3. **Outside-tree baselines & human-readable diffs:** Rejecting agent-writable workspace lockfiles in strict mode and anchoring drift approvals to the actual text diff rather than bare hashes.
+4. **Stricter import-time lint:** Blocking generic paths, credential-like tokens, and model-directed imperatives at import/lock time.
+5. **Pure moves:** Keeping the hash path-aware to catch slot-rebinding attacks, while detecting pure sentence relocations cleanly in the diff (with an opt-in flag if a team wants pure moves to stay green).
+
+Thanks again for the thorough review — it directly shaped the next release.
 
