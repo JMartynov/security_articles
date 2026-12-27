@@ -1,6 +1,6 @@
 # Article Execution Plan & Ranking Roadmap
 
-> **Last updated:** `2026-12-08` · **Total scope:** 31 high-signal articles (32 original slots with `#17` + `#31` merged) · **Done:** `1 / 31` (`#01`) · **Published:** `0 / 31`
+> **Last updated:** `2026-12-27` · **Total core scope:** 37 active slots (`#01`–`#38`, with `#17` + `#31` merged) · **Done:** `2 / 37` (`#01`, `#11`) · **Published:** `2 / 37` (`#01` Medium, `#11` Dev.to) · **Engineering Track:** `20` (`E01` Published on Substack) · **New Top 10 Wave:** `10` (`N01–N10`)
 
 This document tracks the prioritized writing and publishing plan for `security_articles`. Every article is ranked by the 50-point multi-dimensional rubric below and executed sequentially by wave/rank under [`AGENT.md`](../AGENT.md).
 
@@ -26,7 +26,7 @@ This document tracks the prioritized writing and publishing plan for `security_a
 
 | Rank | #ID | Short Title | Persona | D1 | D2 | D3 | D4 | D5 | Score | Round 3 Lift | Tier | Status | Published |
 |:---:|:---:|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | [#01](../mcp-fingerprints/01-fingerprinting-shadow-mcp/article.md) | Fingerprinting Shadow MCP Across Developer Fleets | `P5/P6` | 10 | 10 | 8 | 10 | 9 | **47** | — | S | **Done** | Not Published |
+| 1 | [#01](../mcp-fingerprints/01-fingerprinting-shadow-mcp/article.md) | Fingerprinting Shadow MCP Across Developer Fleets | `P5/P6` | 10 | 10 | 8 | 10 | 9 | **47** | — | S | **Done** | [Published (Medium)](https://medium.com/@gorbunovaelena641/fingerprinting-shadow-mcp-how-to-audit-14-ai-agents-across-your-developer-fleet-b8e11e2c232f) |
 | 2 | [#05](../mcp-fingerprints/05-static-ast-extraction/plan.md) | Static AST Extraction Across 9+ Languages Without Execution | `P3/P1` | 10 | 9 | 10 | 10 | 7 | **46** | — | S | Not Done | Not Published |
 | 3 | [#22](../mcp-fingerprints/22-out-of-band-integrity-vs-inline-proxies/plan.md) | Why Out-of-Band Integrity Beats Inline Proxies (2026-07-28) | `P9/P1` | 9 | 9 | 10 | 9 | 8 | **45** | — | S | Not Done | Not Published |
 | 4 | [#25](../mcp-vulnerabilities/25-github-actions-mcp-drift-gate/plan.md) | Step-by-Step: Adding an MCP Drift Gate to GitHub Actions | `P4/P2` | 9 | 10 | 7 | 9 | 10 | **45** | — | S | Not Done | Not Published |
@@ -58,12 +58,12 @@ This document tracks the prioritized writing and publishing plan for `security_a
 | 30 | [#06](../mcp-fingerprints/06-ai-toolchain-sbom-governance/plan.md) | AI Toolchain SBOM Governance: CycloneDX 1.6 & SPDX 2.3 | `P10/P3` | 7 | 7 | 5 | 7 | 6 | **32** | → 38 (B) | C→B | Not Done | Not Published |
 | 31 | [#17](../mcp-vulnerabilities/17-stdio-pipe-deadlocks-zombies/plan.md) | Troubleshooting IDE Freezes from Stdio Pipe Deadlocks & Zombies *(merged w/ #31)* | `P1/P9` | 5 | 6 | 6 | 5 | 6 | **28** | Merge → 36 | C→B | Not Done | Not Published |
 | 32 | `#31` | Preventing Stdio DoS: Buffer Ceilings & Zombie Process Reaping *(merged into #17)* | `P1/P9` | 5 | 5 | 7 | 5 | 5 | **27** | Merged w/ #17 | C | Merged | N/A |
-| 33 | [#33](../mcp-vulnerabilities/33-nested-schema-and-connect-time-rug-pull-defense/plan.md) | Closing the Rug Pull Gap: Recursive Schema Hashing & Connect-Time Drift Defense *(sequel to #11; gated on Task 107 & Task 172)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
-| 34 | [#34](../mcp-vulnerabilities/34-dual-hash-spoof-detection-skeleton-hash/plan.md) | Dual-Hash Spoof Detection: Pairing `description_hash` with UTS #39 `skeleton_hash` in MCP Security *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
-| 35 | [#35](../mcp-vulnerabilities/35-per-client-truncation-matrices-context-clipping/plan.md) | Per-Client Truncation Matrices: Defending Multi-IDE Teams Against Differential Context Clipping in MCP *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
-| 36 | [#36](../mcp-vulnerabilities/36-outside-tree-lockfiles-and-accept-diff/plan.md) | Never Trust an In-Repo MCP Lockfile: Outside-Tree Baselines and Diff-Anchored Approvals (`--accept-diff`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
-| 37 | [#37](../mcp-vulnerabilities/37-context-aware-import-linting-mcp/plan.md) | A Tool Description Is a Promise, Not a Program: Context-Aware Import Linting for MCP (`IMPORT_LINT_REJECTED`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
-| 38 | [#38](../mcp-vulnerabilities/38-slot-rebinding-and-pure-relocation-policy/plan.md) | Slot-Rebinding Attacks in MCP: Detecting `PURE_RELOCATION` and Governing Schema Refactors (`--allow-pure-moves`) *(gated on Task 108 & Task 173)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 33 | [#33](../mcp-vulnerabilities/33-nested-schema-and-connect-time-rug-pull-defense/plan.md) | Closing the Rug Pull Gap: Recursive Schema Hashing & Connect-Time Drift Defense *(sequel to #11; unblocked — Task 107 & Task 172 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 34 | [#34](../mcp-vulnerabilities/34-dual-hash-spoof-detection-skeleton-hash/plan.md) | Dual-Hash Spoof Detection: Pairing `description_hash` with UTS #39 `skeleton_hash` in MCP Security *(unblocked — Task 108 & Task 173 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 35 | [#35](../mcp-vulnerabilities/35-per-client-truncation-matrices-context-clipping/plan.md) | Per-Client Truncation Matrices: Defending Multi-IDE Teams Against Differential Context Clipping in MCP *(unblocked — Task 108 & Task 173 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 36 | [#36](../mcp-vulnerabilities/36-outside-tree-lockfiles-and-accept-diff/plan.md) | Never Trust an In-Repo MCP Lockfile: Outside-Tree Baselines and Diff-Anchored Approvals (`--accept-diff`) *(unblocked — Task 108 & Task 173 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 37 | [#37](../mcp-vulnerabilities/37-context-aware-import-linting-mcp/plan.md) | A Tool Description Is a Promise, Not a Program: Context-Aware Import Linting for MCP (`IMPORT_LINT_REJECTED`) *(unblocked — Task 108 & Task 173 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
+| 38 | [#38](../mcp-vulnerabilities/38-slot-rebinding-and-pure-relocation-policy/plan.md) | Slot-Rebinding Attacks in MCP: Detecting `PURE_RELOCATION` and Governing Schema Refactors (`--allow-pure-moves`) *(unblocked — Task 108 & Task 173 shipped)* | `P3/P7` | — | — | — | — | — | **New** | — | S | Not Done | Not Published |
 
 ---
 
@@ -117,3 +117,22 @@ This document tracks the prioritized writing and publishing plan for `security_a
 | 18 | [E18](../engineering-approaches/18-offline-catalog-hex-shards-virtualization/plan.md) | Fast Offline Catalogs via 32 Hex Shards, Stale-While-Revalidate, and DOM Virtualization | Architecture & Data | 32/40 | Substack | Planned | Not Published |
 | 19 | [E19](../engineering-approaches/19-isolating-immutable-contracts-frozen-purls/plan.md) | Isolating Immutable Contracts from Mutable Risk Data with Frozen Models and PURLs | Architecture & Data | 31/40 | Substack | Planned | Not Published |
 | 20 | [E20](../engineering-approaches/20-minimal-breaking-upgrade-target-solver/plan.md) | Computing Minimal-Breaking Upgrade Targets from Discontinuous Version Ranges | Vulnerability Research | 31/40 | Substack | Planned | Not Published |
+
+---
+
+## 5. New Cross-Repo Top 10 Expansion (`N01`–`N10`, Evaluated `2026-12-27`)
+
+> **Full 30-idea scoring, saturation audit, individual deep-dives, and 6-platform spread:** [NEW_ARTICLE_CANDIDATES_TOP10_2026-12-27.md](../reports/NEW_ARTICLE_CANDIDATES_TOP10_2026-12-27.md) *(Gemini session `10763b8bb0d4ad73`)*.
+
+| Wave | #ID | Idea # | Working Title | Rating (`/50`) | Fit & Diff (`/10`) | Primary Home → Cross-Post | Reddit (1x) | HN Title (`<= 80c`) | Status |
+| :---: | :---: | :---: | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
+| 1 | `N01` | `#2` | Why `127.0.0.1` Is Not a Trust Boundary: Locking Down Localhost AI Bridges | **46** | `9.5` | **Substack** → Dev.to → Medium | `r/cybersecurity` | `Hardening localhost AI bridges against cross-origin command execution` | Planned |
+| 2 | `N02` | `#23+#4` | Signing Data Feeds With Cosign—and Reading Bundles Without TOCTOU Races | **46** | `9.5` | **Dev.to** → Substack → Medium | `r/devops` | `Keyless Cosign for data archives plus TOCTOU-safe bundle verification` | Planned |
+| 3 | `N03` | `#9` | Mutating Tool Contracts Mid-Session: Quarantining `tools/list_changed` in MCP Proxies | **46** | `8.5` | **Substack** → Dev.to → Medium | `r/mcp` | `Quarantining MCP tools/list_changed mutations inside JSON-RPC batches` | Planned |
+| 4 | `N04` | `#12` | Catching Canonicalizer & Tokenizer Drift With Hypothesis + `tiktoken` Oracles | **44** | `9.0` | **Substack** → Medium → Dev.to | `r/cybersecurity` | `Differential fuzzing canonicalizers with Hypothesis and tiktoken` | Planned |
+| 5 | `N05` | `#6` | When Two Safe MCP Servers Collide: Composition-Time Tool Shadowing | **43** | `8.5` | **Substack** → Dev.to → Medium | `r/mcp` | *Skip* | Planned |
+| 6 | `N06` | `#27+#3` | Normalizing 24 AI Client Configs—and Patching YAML, TOML, and JSONC Losslessly | **42** | `8.0` | **Medium** → Dev.to → Substack | `r/devops` | *Skip* | Planned |
+| 7 | `N07` | `#8` | Stop Triaging AI Tools by Raw CVSS: Fusing CISA KEV, EPSS, and OpenSSF Malware | **40** | `8.5` | **Medium** → Substack → Dev.to | `r/cybersecurity` | *Skip* | Planned |
+| 8 | `N08` | `#24` | Stop Turning MCP Catalog Entries Into Shell RCE: Safe Install Recipes in Python | **47** | `9.5` | **Dev.to** → Substack → Medium | `r/cybersecurity` | `Safe install recipes for MCP registries: stopping shell RCE in docs` | Hold (Wave 30) |
+| 9 | `N09` | `#1` | Writing a Zero-Dependency LSP Server in Python: Framing, UTF-16 Offsets, Diagnostics | **44** | `9.0` | **Dev.to** → Substack → Medium | `r/devops` | `Show HN: Pure-stdlib Python LSP server for AI configs with UTF-16 offsets` | Hold (Wave 30) |
+| 10 | `N10` | `#11` | Fuzzing MCP `tools/call` Schemas Without Leaking Host Secrets in Reproducers | **43** | `8.5` | **Dev.to** → Substack → Medium | `r/mcp` | `Seeded mutation fuzzing on MCP tools/call with redacted reproducers` | Hold (Wave 30) |

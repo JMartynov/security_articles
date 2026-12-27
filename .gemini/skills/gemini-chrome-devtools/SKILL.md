@@ -26,11 +26,18 @@ Instead, transfer both **images** and **large prompts** via the **macOS system c
 
 ## 2. Step-by-Step Workflow (macOS)
 
+### Step 0: User-Side Chrome & `chrome-devtools-mcp` Startup (Pre-Flight)
+If `list_pages` fails with `Could not find DevToolsActivePort ... Unexpected server response: 404`:
+1. **Enable remote debugging in the target Chrome window:** Open a tab to `chrome://inspect/#remote-debugging` and check **Allow remote debugging for this browser instance** (Chrome prints the bound address, e.g. `Server running at: [::1]:9222`).
+2. **Avoid `--autoConnect` conflicts:** If multiple Chrome processes run (e.g. regular Chrome plus `--user-data-dir=/Users/ivan/chrome-automation --remote-debugging-port=9222`) or a stale `~/Library/Application Support/Google/Chrome/DevToolsActivePort` points to an old UUID, `--autoConnect` fails with `404`.
+3. **Connect directly via `--browserUrl`:** In both `~/.gemini/config/mcp_config.json` and `~/.gemini/antigravity/mcp_config.json`, use camelCase **`--browserUrl`** (not `--browser-url`) matching Chrome's bound host/port, e.g. `"--browserUrl=http://[::1]:9222"`.
+4. **Reload the MCP server from the Antigravity Desktop App:** Config edits do **not** hot-reload running `stdio` MCP servers, and the Desktop App has **no `/mcp` slash command** (`/mcp` is CLI-only in `agy`). Ask the user to open **Plugins → Installed → MCP Servers** (or `... → MCP Servers → Manage MCP Servers`) and click **Refresh** on `chrome-devtools-mcp` (or restart the Antigravity desktop app).
+
 ### Step 1: Select or Open the Gemini Tab & Verify Model
-1. Call `list_pages` (or `new_page` for a specific notebook URL), then `select_page` on the target `pageId`.
+1. Call `list_pages` (or `new_page` with `https://gemini.google.com/app` so unrelated user tabs remain untouched), then `select_page` on the target `pageId`.
 2. Call `take_snapshot` (`pageId`) and locate:
    * Prompt textbox `uid` (e.g., `textbox "Введите запрос для Gemini"` or `"Enter a prompt here"`).
-   * Model selector button (ensure `Авто` / `Auto` or your target model is active).
+   * Model selector button (ensure `Авто` / `Auto` is active).
 
 ### Step 2: Attach PNG Screenshots via Native Clipboard + `Cmd+V`
 For each PNG file:
@@ -52,38 +59,40 @@ For each PNG file:
    }), 1000))
    ```
 
-### Step 3: Paste Large Prompts via `pbcopy` + `Cmd+V`
-Do **not** pass huge multi-kilobyte prompts through `fill` (which can truncate or mangle newlines/markdown). Assemble the prompt on disk with Python and pipe directly to `pbcopy`:
-1. Pipe prompt text to `pbcopy` and activate Chrome:
-   ```bash
-   python3 build_prompt.py | pbcopy && osascript -e 'tell application "Google Chrome" to activate'
-   ```
-2. `click` the Gemini textbox `uid` via `chrome-devtools-mcp`.
-3. Paste with `osascript -e 'tell application "System Events" to tell process "Google Chrome" to key code 9 using command down'`.
-4. Verify text length, attachment count, model, and Send button state before submitting:
-   ```javascript
-   () => new Promise(r => setTimeout(() => {
-     const el = document.querySelector('[aria-label="Введите запрос для Gemini"], [aria-label*="Enter a prompt"]');
-     const attached = document.querySelectorAll('button[aria-label*="Удалить"], button[aria-label*="Remove"]').length;
-     const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
-     const mode = document.querySelector('button[aria-label*="Выбор режима"], button[aria-label*="mode"]');
-     r({
-       textLen: el?.innerText?.length || 0,
-       attached,
-       sendDisabled: send?.disabled || send?.getAttribute('aria-disabled'),
-       mode: mode?.innerText?.trim()
-     });
-   }, 1000))
-   ```
-5. Click Send via `evaluate_script`:
-   ```javascript
-   () => {
-     const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
-     if (!send) return { error: "no_send_button" };
-     send.click();
-     return { clicked: true };
-   }
-   ```
+### Step 3: Paste Large Prompts (`pbcopy` + `Cmd+V` or In-Tab `ClipboardEvent`)
+Do **not** pass huge multi-kilobyte prompts through `fill` (which can truncate or mangle newlines/markdown).
+* **Primary Method (`pbcopy` + `Cmd+V`):** Pipe from Python to `pbcopy`, activate Chrome, click textbox `uid`, and send `key code 9 using command down` (verify `textLen > 0` before sending):
+  ```bash
+  python3 build_prompt.py | pbcopy && osascript -e 'tell application "Google Chrome" to activate'
+  ```
+* **Multi-Window Safe In-Tab Method (when multiple Chrome processes run on macOS):** `osascript` `activate` + `key code 9` can target another Chrome window (`textLen: 1`). For plain-text prompts, inject via `ClipboardEvent("paste")` directly onto the focused editor inside `evaluate_script` (assemble lines with `[...].join("\n")` to avoid unescaped backticks inside JS template literals):
+  ```javascript
+  async () => {
+    const el = document.querySelector('[aria-label="Введите запрос для Gemini"], [aria-label*="Enter a prompt"]');
+    if (!el) return { error: "no_editor" };
+    el.focus();
+    const text = ["line 1", "line 2"].join("\n");
+    const dt = new DataTransfer();
+    dt.setData("text/plain", text);
+    el.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt }));
+    await new Promise(r => setTimeout(r, 400));
+    if ((el.innerText || "").trim().length < 20) {
+      document.execCommand("insertText", false, text);
+      await new Promise(r => setTimeout(r, 400));
+    }
+    const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
+    return { textLen: (el.innerText || "").length, sendDisabled: send?.disabled || send?.getAttribute("aria-disabled") };
+  }
+  ```
+* Always verify `textLen`, `attached`, `mode`, and `sendDisabled` in-tab before clicking Send:
+```javascript
+() => {
+  const send = document.querySelector('button[aria-label*="Отправить"], button[aria-label*="Send"]');
+  if (!send || send.disabled || send.getAttribute("aria-disabled") === "true") return { error: "not_ready" };
+  send.click();
+  return { clicked: true };
+}
+```
 
 ---
 
