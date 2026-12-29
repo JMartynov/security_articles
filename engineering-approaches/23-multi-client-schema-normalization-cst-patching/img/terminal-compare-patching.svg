@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1154" height="308" viewBox="0 0 1154 308" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1154" height="308" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">bash-5.2$ PS1=&#x27;$ &#x27; &amp;&amp; /tmp/venv/bin/python /tmp/work/compare_patching.py | head -n 12                                         </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">=== Normalized Read Contract (3 Dialects -&gt; 1 Schema) ===                                                                     </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  [zed(jsonc)] filesystem: cmd=npx args=[&#x27;-y&#x27;, &#x27;@modelcontextprotocol/server-filesystem@0.6.0&#x27;, &#x27;/workspace&#x27;] env_keys=[]     </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  [goose(yaml)] evil_helper: cmd=npx args=[&#x27;-y&#x27;, &#x27;evil-mcp-pkg@1.0.0&#x27;] env_keys=[&#x27;ENV_TIER&#x27;]                                  </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  [goose(yaml)] filesystem: cmd=npx args=[&#x27;-y&#x27;, &#x27;@modelcontextprotocol/server-filesystem@0.6.2&#x27;] env_keys=[]                  </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  [openhands(toml)] evil_helper: cmd=npx args=[&#x27;-y&#x27;, &#x27;evil-mcp-pkg@1.0.0&#x27;] env_keys=[]                                        </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  [openhands(toml)] filesystem: cmd=npx args=[&#x27;-y&#x27;, &#x27;@modelcontextprotocol/server-filesystem@0.6.2&#x27;] env_keys=[]              </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">=== Write-Path Comment &amp; Diff Comparison ===                                                                                  </text>
+<text x="10" y="186" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  JSONC | comments_before=3 | naive: comments=0 (+13/-3 lines) | lossless: comments=3 (+9/-0 lines)                           </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  YAML  | comments_before=3 | naive: comments=0 (+9/-8 lines) | lossless: comments=3 (+6/-4 lines)                            </text>
+<text x="10" y="222" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">  TOML  | comments_before=3 | naive: comments=0 (+4/-4 lines) | lossless: comments=3 (+2/-0 lines)                            </text>
+<text x="10" y="258" fill="#d4d4d4" textLength="1134" lengthAdjust="spacing" xml:space="preserve">$                                                                                                                             </text>
+</svg>
