@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="272" viewBox="0 0 1136 272" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1136" height="272" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">$ /tmp/venv/bin/python /tmp/work/bridge_probe_lab.py                                                                        </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">naive_bridge : 200 ACAO=*                                                                                                   </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate1_bind   : REJECTED: Binding to 0.0.0.0 is not allowed. Only loopback addresses are permitted.                          </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate2_origin : {&#x27;evil_domain&#x27;: 403, &#x27;prefix_bypass&#x27;: 403, &#x27;userinfo_bypass&#x27;: 403, &#x27;trusted_default_pages&#x27;: 200}             </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate3_host   : {&#x27;dns_rebind_domain&#x27;: 403, &#x27;ipv6_suffix_bypass&#x27;: 403, &#x27;missing_http11_host&#x27;: 403, &#x27;valid_loopback_v6&#x27;: 200}  </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate4_auth   : missing_token=401 stdio_disabled=403                                                                         </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">cli_origins  : {&#x27;empty_cors_origins&#x27;: [], &#x27;pinned_cors_origins&#x27;: [&#x27;https://app.example.com&#x27;], &#x27;absent_attrs&#x27;: None}         </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate5b_wild  : challenge=403                                                                                                </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve">gate5c_pinned: {&#x27;challenge_status&#x27;: 200, &#x27;session_start_status&#x27;: 200, &#x27;server_info&#x27;: {&#x27;name&#x27;: &#x27;harmless-lab-mcp&#x27;, &#x27;version&#x27;:</text>
+<text x="10" y="186" fill="#d4d4d4" textLength="1116" lengthAdjust="spacing" xml:space="preserve"> &#x27;0.1.0&#x27;}, &#x27;session_stop_status&#x27;: 200}                                                                                      </text>
+</svg>
