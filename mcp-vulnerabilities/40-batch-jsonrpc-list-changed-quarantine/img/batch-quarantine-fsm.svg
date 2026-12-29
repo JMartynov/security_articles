@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="680" fill="#f8fafc" rx="12"/>
+  <rect x="16" y="16" width="1088" height="648" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="44" y="54" font-size="22" font-weight="700" fill="#0f172a">MCP Proxy Quarantine State Machine: Mid-Session tools/list_changed</text>
+  <text x="44" y="78" font-size="13.5" fill="#475569">ProxyPolicyEngine transitions across single messages, JSON-RPC 2.0 batch arrays [...], and HTTP/SSE streams (mcp-vulnerabilities v1.8.34)</text>
+  <line x1="44" y1="94" x2="1076" y2="94" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- State 1: UNVERIFIED -->
+  <rect x="48" y="150" width="220" height="128" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="48" y="150" width="220" height="32" rx="10" fill="#2563eb"/>
+  <rect x="48" y="170" width="220" height="12" fill="#2563eb"/>
+  <text x="158" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. UNVERIFIED (Init)</text>
+  <text x="64" y="204" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">_verified_once = False</text>
+  <text x="64" y="222" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">quarantined    = False</text>
+  <text x="64" y="240" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b">drift_locked   = False</text>
+  <text x="64" y="264" font-size="11.5" font-weight="600" fill="#1d4ed8">--enforce-lockfile blocks call</text>
+
+  <!-- State 2: VERIFIED -->
+  <rect x="440" y="150" width="240" height="128" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <rect x="440" y="150" width="240" height="32" rx="10" fill="#059669"/>
+  <rect x="440" y="170" width="240" height="12" fill="#059669"/>
+  <text x="560" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. VERIFIED (Active)</text>
+  <text x="456" y="204" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#064e3b">_verified_once = True</text>
+  <text x="456" y="222" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#064e3b">quarantined    = False</text>
+  <text x="456" y="240" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#064e3b">drift_locked   = False</text>
+  <text x="456" y="264" font-size="11.5" font-weight="600" fill="#047857">tools/call allowed (+ guardrails)</text>
+
+  <!-- State 3: QUARANTINED -->
+  <rect x="836" y="150" width="236" height="128" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="836" y="150" width="236" height="32" rx="10" fill="#d97706"/>
+  <rect x="836" y="170" width="236" height="12" fill="#d97706"/>
+  <text x="954" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. QUARANTINED (Hold)</text>
+  <text x="852" y="204" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#78350f">_verified_once = True</text>
+  <text x="852" y="222" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-weight="700">quarantined    = True</text>
+  <text x="852" y="240" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#78350f">drift_locked   = False</text>
+  <text x="852" y="264" font-size="11.5" font-weight="600" fill="#b45309">tools/list OK; tools/call -&gt; -32001</text>
+
+  <!-- State 4: DRIFT_LOCKED -->
+  <rect x="370" y="362" width="380" height="124" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <rect x="370" y="362" width="380" height="32" rx="10" fill="#dc2626"/>
+  <rect x="370" y="382" width="380" height="12" fill="#dc2626"/>
+  <text x="560" y="383" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4. DRIFT_LOCKED (Terminal Lock)</text>
+  <text x="386" y="416" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7f1d1d" font-weight="700">drift_locked = True</text>
+  <text x="386" y="434" font-size="11" fill="#991b1b">Triggers: DESCRIPTION / SCHEMA_TAMPERING,</text>
+  <text x="386" y="450" font-size="11" fill="#991b1b">TRUNCATION_BOUND_EXCEEDED, IMPORT_LINT_REJECTED</text>
+  <text x="386" y="472" font-size="11" font-weight="600" fill="#dc2626">tools/call blocked (-32001 CONNECT_TIME_DRIFT_BLOCKED)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="268" y1="214" x2="430" y2="214" stroke="#059669" stroke-width="2"/>
+  <polygon points="438,214 428,209 428,219" fill="#059669"/>
+  <text x="352" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">tools/list OK</text>
+  <text x="352" y="232" text-anchor="middle" font-size="10.5" fill="#475569">lockfile + lint clean</text>
+
+  <!-- Arrow 2 -> 3 (top arc) -->
+  <path d="M 680 184 Q 758 134 828 179" fill="none" stroke="#d97706" stroke-width="2"/>
+  <polygon points="835,184 823,182 829,173" fill="#d97706"/>
+  <text x="758" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">notifications/tools/list_changed</text>
+  <text x="758" y="147" text-anchor="middle" font-size="10.5" fill="#78350f">(single, JSON-RPC batch, or SSE)</text>
+
+  <!-- Arrow 3 -> 2 (bottom arc) -->
+  <path d="M 836 244 Q 758 294 688 249" fill="none" stroke="#059669" stroke-width="2"/>
+  <polygon points="681,244 693,246 687,255" fill="#059669"/>
+  <text x="758" y="294" text-anchor="middle" font-size="11.5" font-weight="600" fill="#065f46">New tools/list clean</text>
+  <text x="758" y="309" text-anchor="middle" font-size="10.5" fill="#475569">(quarantined = False)</text>
+
+  <!-- Self-loop on 3 for tools/call -->
+  <path d="M 920 150 C 905 112, 1003 112, 991 142" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <polygon points="988,150 986,138 996,142" fill="#d97706"/>
+  <text x="954" y="114" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">tools/call -&gt; -32001</text>
+
+  <!-- Arrow 1 -> 4 -->
+  <path d="M 158 278 L 158 424 L 360 424" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <polygon points="368,424 358,419 358,429" fill="#dc2626"/>
+  <text x="262" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#991b1b">Missing / untrusted lockfile</text>
+  <text x="262" y="415" text-anchor="middle" font-size="10.5" fill="#7f1d1d">or connect-time drift / lint fail</text>
+
+  <!-- Arrow 2 -> 4 -->
+  <line x1="560" y1="278" x2="560" y2="352" stroke="#dc2626" stroke-width="1.8"/>
+  <polygon points="560,360 555,350 565,350" fill="#dc2626"/>
+  <rect x="514" y="315" width="92" height="18" rx="4" fill="#ffffff"/>
+  <text x="560" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#991b1b">tools/list drift</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 954 278 L 954 424 L 760 424" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="752,424 762,419 762,429" fill="#dc2626"/>
+  <text x="854" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#991b1b">Re-verify fails (hash drift,</text>
+  <text x="854" y="415" text-anchor="middle" font-size="10.5" fill="#7f1d1d">pure move, truncation, or lint)</text>
+
+  <!-- Bottom Parity Panel -->
+  <rect x="44" y="508" width="1032" height="136" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="64" y="534" font-size="14" font-weight="700" fill="#0f172a">JSON-RPC 2.0 Batch &amp; Transport Parity (Shared ProxyPolicyEngine)</text>
+
+  <!-- Left sub-box: HTTP/SSE -->
+  <rect x="64" y="548" width="484" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80" y="569" font-size="12.5" font-weight="700" fill="#1d4ed8">HTTP + SSE Gateway (McpHttpProxy, Threading Lock)</text>
+  <text x="80" y="588" font-size="11.5" fill="#334155">1. Client POST batch [tools/list, tools/call] splits blocked call (-32001) out locally.</text>
+  <text x="80" y="605" font-size="11.5" fill="#334155">2. Server batch/SSE uses TWO-PASS order: Pass 1 verifies responses; Pass 2</text>
+  <text x="80" y="621" font-size="11.5" fill="#334155">   processes list_changed LAST so [list_changed, tools/list] cannot self-clear.</text>
+
+  <!-- Right sub-box: Stdio -->
+  <rect x="572" y="548" width="484" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="588" y="569" font-size="12.5" font-weight="700" fill="#0f766e">Stdio Subprocess Proxy (McpStdioProxy)</text>
+  <text x="588" y="588" font-size="11.5" fill="#334155">1. process_client_line splits mixed batches into to_server_batch + to_client_batch.</text>
+  <text x="588" y="605" font-size="11.5" fill="#334155">2. process_server_line processes batch items in wire order (also enforces</text>
+  <text x="588" y="621" font-size="11.5" fill="#334155">   fail-closed null tools/list results &amp; optional --sandbox / --canary-detection).</text>
+</svg>

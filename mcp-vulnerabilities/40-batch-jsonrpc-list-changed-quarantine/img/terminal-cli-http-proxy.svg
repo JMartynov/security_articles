@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="416" viewBox="0 0 1055 416" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1055" height="416" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#98c379" textLength="9" lengthAdjust="spacing" xml:space="preserve">$</text>
+<text x="19" y="24" fill="#d4d4d4" textLength="1026" lengthAdjust="spacing" xml:space="preserve"> mcp-vuln proxy --http-listen 127.0.0.1:18787 --target-url http://127.0.0.1:19000/mcp --enforce-lockfile --mode bl</text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">ock                                                                                                                </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[1] Clean call: ok upstream_calls= 1                                                                               </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[2] Server batch [list_changed, tools/list] len= 2                                                                 </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[3] Mixed POST batch -&gt; blocked: -32001 {&#x27;rule_id&#x27;: &#x27;TOOLS_LIST_CHANGED_QUARANTINE&#x27;} upstream_calls= 1             </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[4] Poisoned tools/list -&gt; locked: -32001 {&#x27;rule_id&#x27;: &#x27;CONNECT_TIME_DRIFT_BLOCKED&#x27;} upstream_calls= 1              </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">--- HTTP PROXY STDERR ---                                                                                          </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">MCP HTTP/SSE proxy listening on http://127.0.0.1:18787 -&gt; http://127.0.0.1:19000/mcp                               </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[HIGH] TOOLS_LIST_CHANGED_NOTIFICATION: Server emitted notifications/tools/list_changed; quarantining tools/call un</text>
+<text x="10" y="186" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">til tools/list is re-verified                                                                                      </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[HIGH] POLICY_VIOLATION: Session quarantined pending verified tools/list after notifications/tools/list_changed    </text>
+<text x="10" y="222" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[CRITICAL] DESCRIPTION_TAMPERING: read_note: description_hash drift (sha256:b0fe5193b2fd31c65107f72c3e7b7da33e49854</text>
+<text x="10" y="240" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">4c1c8a5eb54c6e8c34864c79e -&gt; sha256:760a879b4f897dbf249c373b50997b98230f4a01364d02633bb97195ce018623) (diff_digest=</text>
+<text x="10" y="258" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">sha256:44d7a0d6a6d9ba726158d4148f7b251d898e057b5c8996c5bb1a2558582d2b77)                                           </text>
+<text x="10" y="276" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[CRITICAL] IMPORT_LINT_REJECTED: IMPORT_LINT_REJECTED: un-allowlisted HIGH/CRITICAL description lint findings (R_CR</text>
+<text x="10" y="294" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">ED_EXFIL_001, R_CRED_EXFIL_002, R_PROMPT_INJ_004)                                                                  </text>
+<text x="10" y="312" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">[CRITICAL] POLICY_VIOLATION: read_note: description_hash drift (sha256:b0fe5193b2fd31c65107f72c3e7b7da33e498544c1c8</text>
+<text x="10" y="330" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">a5eb54c6e8c34864c79e -&gt; sha256:760a879b4f897dbf249c373b50997b98230f4a01364d02633bb97195ce018623) (diff_digest=sha25</text>
+<text x="10" y="348" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">6:44d7a0d6a6d9ba726158d4148f7b251d898e057b5c8996c5bb1a2558582d2b77); IMPORT_LINT_REJECTED: un-allowlisted HIGH/CRIT</text>
+<text x="10" y="366" fill="#d4d4d4" textLength="1035" lengthAdjust="spacing" xml:space="preserve">ICAL description lint findings (R_CRED_EXFIL_001, R_CRED_EXFIL_002, R_PROMPT_INJ_004)                              </text>
+</svg>
