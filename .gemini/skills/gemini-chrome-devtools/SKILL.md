@@ -39,7 +39,7 @@ If `list_pages` fails with `Could not find DevToolsActivePort ... Unexpected ser
    * Prompt textbox `uid` (e.g., `textbox "Введите запрос для Gemini"` or `"Enter a prompt here"`).
    * Model selector button (ensure `Авто` / `Auto` is active).
 
-### Step 2: Attach PNG Screenshots via Native Clipboard + `Cmd+V`
+### Step 2: Attach PNG Screenshots via Native Clipboard + `Cmd+V` (or In-Browser `<canvas>` Paste)
 For each PNG file:
 1. Put the PNG onto the macOS clipboard and activate Google Chrome:
    ```bash
@@ -52,7 +52,8 @@ For each PNG file:
    ```bash
    osascript -e 'tell application "System Events" to tell process "Google Chrome" to key code 9 using command down'
    ```
-4. Verify the attachment count via `evaluate_script` (wait ~1s for upload chip to render):
+4. **Dual-Chrome / `-1712` Fallback (In-Browser `<canvas>` SVG → PNG `ClipboardEvent`):** When multiple Chrome instances run on macOS and `osascript` `key code 9` misses the target window (`attached === 0`), render each `.svg` visual onto an in-browser `<canvas>` inside `evaluate_script`, call `canvas.toBlob(..., "image/png")`, wrap in `new File([blob], name, { type: "image/png" })`, add to `DataTransfer`, and dispatch `new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt })` directly onto `.ql-editor` (zero base64 context bloat).
+5. Verify the attachment count via `evaluate_script` (wait ~1s for upload chip to render):
    ```javascript
    () => new Promise(r => setTimeout(() => r({
      attached: document.querySelectorAll('button[aria-label*="Удалить"], button[aria-label*="Remove"]').length
