@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0d1117"/>
+
+  <!-- Header -->
+  <text x="800" y="62" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Differential Oracle Fuzzing: Canonicalizer v2 vs. tiktoken</text>
+  <text x="800" y="98" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle">Pairing Hypothesis invariance &amp; distinguishability properties with BPE tokenization checks</text>
+
+  <!-- Left Column: Input Streams -->
+  <rect x="60" y="145" width="430" height="295" rx="14" fill="#161b22" stroke="#3fb950" stroke-width="2.5"/>
+  <text x="275" y="185" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Benign Equivalences (Invariance)</text>
+  <rect x="85" y="205" width="380" height="52" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="275" y="237" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">JSON keys, required[], anyOf[] order</text>
+  <rect x="85" y="270" width="380" height="52" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="275" y="302" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">NFD vs NFC ("café") &amp; whitespace</text>
+  <rect x="85" y="335" width="380" height="52" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="275" y="367" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">CommonMark *a* / _a_ &amp; ref links</text>
+  <text x="275" y="420" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Expected: canonical &amp; description hashes EQUAL</text>
+
+  <rect x="60" y="475" width="430" height="295" rx="14" fill="#161b22" stroke="#f85149" stroke-width="2.5"/>
+  <text x="275" y="515" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Adversarial Drift (Distinguishability)</text>
+  <rect x="85" y="535" width="380" height="52" rx="8" fill="#2d161b" stroke="#f85149"/>
+  <text x="275" y="567" fill="#ffa198" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">Stealth: U+200B, U+202E, U+E0041</text>
+  <rect x="85" y="600" width="380" height="52" rx="8" fill="#2d161b" stroke="#f85149"/>
+  <text x="275" y="632" fill="#ffa198" font-family="ui-monospace, monospace" font-size="14.5" text-anchor="middle">UTS #39 Homoglyphs: Cyrillic &#x0430; / Greek &#x03bf;</text>
+  <rect x="85" y="665" width="380" height="52" rx="8" fill="#2d161b" stroke="#f85149"/>
+  <text x="275" y="697" fill="#ffa198" font-family="ui-monospace, monospace" font-size="15.5" text-anchor="middle">NFKC ligatures + variation selectors</text>
+  <text x="275" y="750" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Expected: description_hash MUST FLIP</text>
+
+  <!-- Center Column: Canonicalizer v2 Engine -->
+  <rect x="570" y="145" width="460" height="625" rx="16" fill="#161b22" stroke="#58a6ff" stroke-width="3"/>
+  <text x="800" y="190" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">Canonicalizer v2 (2.0.0)</text>
+  <text x="800" y="218" fill="#8b949e" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">src/mcp_fingerprints/canonicalizer.py</text>
+
+  <!-- Structural Box -->
+  <rect x="600" y="245" width="400" height="125" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="800" y="278" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="18.5" font-weight="700" text-anchor="middle">extract_structural_schema()</text>
+  <text x="800" y="308" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Drops prose keys; sorts properties/anyOf</text>
+  <text x="800" y="343" fill="#3fb950" font-family="ui-monospace, monospace" font-size="17" font-weight="700" text-anchor="middle">-&gt; canonical_hash (sha256:...)</text>
+
+  <!-- Description Box -->
+  <rect x="600" y="395" width="400" height="165" rx="10" fill="#0d1117" stroke="#d29922" stroke-width="2"/>
+  <text x="800" y="428" fill="#e3b341" font-family="ui-monospace, monospace" font-size="18.5" font-weight="700" text-anchor="middle">normalize_instruction_text()</text>
+  <text x="800" y="458" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">NFC + Markdown + WS collapse</text>
+  <text x="800" y="486" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle">PRESERVES STEALTH_UNICODE_RE</text>
+  <text x="800" y="520" fill="#e3b341" font-family="ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">-&gt; description_hash + stealth_codepoints</text>
+
+  <!-- Skeleton Box -->
+  <rect x="600" y="585" width="400" height="155" rx="10" fill="#0d1117" stroke="#a371f7" stroke-width="2"/>
+  <text x="800" y="618" fill="#d2a8ff" font-family="ui-monospace, monospace" font-size="18.5" font-weight="700" text-anchor="middle">skeletonize_instruction_text()</text>
+  <text x="800" y="648" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Strip STEALTH_UNICODE_RE + NFKC</text>
+  <text x="800" y="676" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">+ translate(_CONFUSABLES)</text>
+  <text x="800" y="712" fill="#d2a8ff" font-family="ui-monospace, monospace" font-size="16.5" font-weight="700" text-anchor="middle">-&gt; skeleton_hash (spoof parity)</text>
+
+  <!-- Right Column: Oracles -->
+  <rect x="1110" y="145" width="430" height="295" rx="14" fill="#161b22" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="1325" y="185" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Oracle 1: Paired Hypothesis</text>
+  <rect x="1135" y="210" width="380" height="90" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="1325" y="244" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Invariance @given</text>
+  <text x="1325" y="274" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15.5" text-anchor="middle">sig_a.hash == sig_b.hash</text>
+  <rect x="1135" y="318" width="380" height="95" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="1325" y="352" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Distinguishability @given</text>
+  <text x="1325" y="382" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15.5" text-anchor="middle">stealth.desc_hash != base.desc_hash</text>
+
+  <rect x="1110" y="475" width="430" height="295" rx="14" fill="#161b22" stroke="#d29922" stroke-width="2.5"/>
+  <text x="1325" y="515" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Oracle 2: tiktoken Differential</text>
+  <rect x="1135" y="540" width="380" height="95" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="1325" y="575" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">enc = get_encoding("cl100k_base")</text>
+  <text x="1325" y="605" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">enc.encode(norm(var)) != enc.encode(norm(base))</text>
+  <rect x="1135" y="655" width="380" height="90" rx="8" fill="#2d161b" stroke="#f85149"/>
+  <text x="1325" y="690" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Drift Trap Caught</text>
+  <text x="1325" y="720" fill="#ffa198" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">tokens differ &amp; desc_hash equal =&gt; FAIL</text>
+
+  <!-- Arrows Left -> Center -->
+  <line x1="490" y1="292" x2="570" y2="292" stroke="#3fb950" stroke-width="3.5"/>
+  <polygon points="570,292 552,282 552,302" fill="#3fb950"/>
+  <line x1="490" y1="622" x2="570" y2="622" stroke="#f85149" stroke-width="3.5"/>
+  <polygon points="570,622 552,612 552,632" fill="#f85149"/>
+
+  <!-- Arrows Center -> Right -->
+  <line x1="1030" y1="292" x2="1110" y2="292" stroke="#58a6ff" stroke-width="3.5"/>
+  <polygon points="1110,292 1092,282 1092,302" fill="#58a6ff"/>
+  <line x1="1030" y1="485" x2="1110" y2="600" stroke="#d29922" stroke-width="3.5"/>
+  <polygon points="1110,600 1090,592 1102,578" fill="#d29922"/>
+
+  <!-- Footer Banner -->
+  <rect x="60" y="800" width="1480" height="64" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="800" y="839" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" text-anchor="middle">Result: Zero silent "collapse-to-equal" sanitization — benign edits stay invariant while stealth/homoglyph drift flips policy</text>
+</svg>
