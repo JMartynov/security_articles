@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="668" viewBox="0 0 920 668" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="920" height="668" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">$ mcp-vuln fix --config cursor_mal.json --snapshot vulns_snapshot.json.gz --write                   </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">2026-12-29 21:31:56,544 [WARNING] Quarantining malicious server figma-helper from config.           </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">======================================================================                              </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve"> MCP CLIENT CONFIG REMEDIATION                                                                      </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">======================================================================                              </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">Server: figma-helper (mcp-server-figma)                                                             </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  Old version: 1.0.0                                                                                </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  New version: QUARANTINED                                                                          </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">----------------------------------------------------------------------                              </text>
+<text x="10" y="222" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">Configuration successfully updated.                                                                 </text>
+<text x="10" y="240" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">Backup saved to: cursor_mal.json.bak.20261229213156                                                 </text>
+<text x="10" y="258" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">$ cat cursor_mal.json                                                                               </text>
+<text x="10" y="276" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">{                                                                                                   </text>
+<text x="10" y="294" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  &quot;mcpServers&quot;: {                                                                                   </text>
+<text x="10" y="312" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">    &quot;figma-helper&quot;: {                                                                               </text>
+<text x="10" y="330" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;command&quot;: &quot;npx&quot;,                                                                             </text>
+<text x="10" y="348" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;args&quot;: [                                                                                     </text>
+<text x="10" y="366" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">        &quot;-y&quot;,                                                                                       </text>
+<text x="10" y="384" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">        &quot;mcp-server-figma@1.0.0&quot;                                                                    </text>
+<text x="10" y="402" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      ],                                                                                            </text>
+<text x="10" y="420" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;disabled&quot;: true,                                                                             </text>
+<text x="10" y="438" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;_quarantined_reason&quot;: &quot;MALICIOUS PACKAGE mcp-server-figma (MAL-2026-5477)&quot;                   </text>
+<text x="10" y="456" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">    },                                                                                              </text>
+<text x="10" y="474" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">    &quot;safe-fetch&quot;: {                                                                                 </text>
+<text x="10" y="492" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;command&quot;: &quot;npx&quot;,                                                                             </text>
+<text x="10" y="510" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      &quot;args&quot;: [                                                                                     </text>
+<text x="10" y="528" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">        &quot;-y&quot;,                                                                                       </text>
+<text x="10" y="546" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">        &quot;mcp-server-fetch@2025.1.17&quot;                                                                </text>
+<text x="10" y="564" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">      ]                                                                                             </text>
+<text x="10" y="582" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">    }                                                                                               </text>
+<text x="10" y="600" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  }                                                                                                 </text>
+<text x="10" y="618" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">}                                                                                                   </text>
+</svg>

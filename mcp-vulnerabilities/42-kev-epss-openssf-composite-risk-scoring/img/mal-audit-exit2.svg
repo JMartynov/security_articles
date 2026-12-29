@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="308" viewBox="0 0 920 308" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="920" height="308" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">$ mcp-vuln audit --config cursor_mal.json --snapshot vulns_snapshot.json.gz                         </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">================================================================================                    </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">☠ CRITICAL ALERT: MALICIOUS SUPPLY CHAIN PACKAGE DETECTED                                           </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">================================================================================                    </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">The following installed package is flagged as deliberate MALWARE by OpenSSF:                        </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  Package:   mcp-server-figma (npm)                                                                 </text>
+<text x="10" y="132" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  Advisory:  MAL-2026-5477                                                                          </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  Origin:    amazon-inspector                                                                       </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">  Details:   Unscoped package squats Figma MCP; postinstall exfiltrates hostname and cwd.           </text>
+<text x="10" y="186" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">ACTION REQUIRED: Immediately terminate all processes and revoke credentials!                        </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">================================================================================                    </text>
+<text x="10" y="222" fill="#d4d4d4" textLength="900" lengthAdjust="spacing" xml:space="preserve">EXIT_CODE=2                                                                                         </text>
+</svg>

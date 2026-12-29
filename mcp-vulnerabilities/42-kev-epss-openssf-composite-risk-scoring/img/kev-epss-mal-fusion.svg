@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,1 L11,6 L0,11 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,1 L11,6 L0,11 Z" fill="#f85149"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,1 L11,6 L0,11 Z" fill="#d29922"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,1 L11,6 L0,11 Z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0d1117"/>
+
+  <!-- Header -->
+  <text x="800" y="56" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Multi-Feed MCP Triage: Fusing OpenSSF Malware, CISA KEV, and EPSS</text>
+  <text x="800" y="92" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" text-anchor="middle">Replacing raw CVSS alert fatigue with deterministic quarantine floors, exploitation overrides, and probability weighting</text>
+
+  <!-- Column 1: Input Signals -->
+  <text x="220" y="145" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" text-anchor="middle">1. INDEPENDENT SIGNALS</text>
+
+  <!-- OpenSSF Box -->
+  <rect x="60" y="170" width="320" height="145" rx="12" fill="#161b22" stroke="#f85149" stroke-width="2.5"/>
+  <text x="220" y="205" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">OpenSSF Malicious (MAL-*)</text>
+  <text x="220" y="236" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">OpenSsfMaliciousSync</text>
+  <text x="220" y="264" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle">npm / PyPI OSV malware feeds</text>
+  <text x="220" y="290" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Often has CVSS = None (unscored)</text>
+
+  <!-- CISA KEV Box -->
+  <rect x="60" y="340" width="320" height="145" rx="12" fill="#161b22" stroke="#d29922" stroke-width="2.5"/>
+  <text x="220" y="375" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">CISA KEV Catalog</text>
+  <text x="220" y="406" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">CisaKevClient (ETag / 304)</text>
+  <text x="220" y="434" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle">Confirmed wild exploitation</text>
+  <text x="220" y="460" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">BOD due date + ransomware flag</text>
+
+  <!-- FIRST EPSS Box -->
+  <rect x="60" y="510" width="320" height="145" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="220" y="545" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">FIRST EPSS API</text>
+  <text x="220" y="576" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">EpssClient (100/batch, 24h TTL)</text>
+  <text x="220" y="604" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle">30-day exploit probability [0..1]</text>
+  <text x="220" y="630" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">High risk: score >= 0.36 or >= 90th pct</text>
+
+  <!-- Raw CVSS Box -->
+  <rect x="60" y="680" width="320" height="130" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="220" y="715" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">OSV + Raw CVSS v3</text>
+  <text x="220" y="746" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15" text-anchor="middle">1,045 advisories (2026-12-27)</text>
+  <text x="220" y="776" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">428 of 659 CVSS-scored >= 7.0 (noisy)</text>
+
+  <!-- Column 2: Decision & Fusion Engine -->
+  <text x="760" y="145" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" text-anchor="middle">2. ORDERED FUSION &amp; QUARANTINE GATES</text>
+
+  <rect x="460" y="170" width="600" height="640" rx="16" fill="#11161d" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Gate 0 -->
+  <rect x="490" y="198" width="540" height="150" rx="12" fill="#2d161b" stroke="#f85149" stroke-width="2.5"/>
+  <text x="515" y="232" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">GATE 0: Malware Quarantine Floor (Pre-CVE)</text>
+  <text x="515" y="262" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">Match ecosystem::package in OpenSsfMaliciousSync?</text>
+  <text x="515" y="292" fill="#ffa198" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Yes -&gt; Exit code 2, score = 10.0, tier = MALICIOUS</text>
+  <text x="515" y="320" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="14">fix: {"disabled": true, "_quarantined_reason": "..."}</text>
+
+  <!-- Gate 1 -->
+  <rect x="490" y="378" width="540" height="145" rx="12" fill="#2b2111" stroke="#d29922" stroke-width="2.5"/>
+  <text x="515" y="412" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">GATE 1: CISA KEV Active Exploitation Override</text>
+  <text x="515" y="442" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">CVE / alias matches CisaKevClient.get_record()?</text>
+  <text x="515" y="472" fill="#f2cc60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Yes -&gt; SARIF level="error", tier = CRITICAL, BOD dueDate</text>
+  <text x="515" y="500" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Bypasses low-CVSS sorting (e.g. CVSS 4.3-8.2 KEV bugs)</text>
+
+  <!-- Gate 2 -->
+  <rect x="490" y="553" width="540" height="228" rx="12" fill="#132235" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="515" y="587" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">GATE 2: CompositeRiskScorer + EPSS Elevation</text>
+  <text x="515" y="620" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="17" font-weight="700">S_threat = CVSS * 0.70 + EPSS * 3.0</text>
+  <text x="515" y="654" fill="#a5d6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">If EPSS.is_high_risk: MEDIUM -&gt; HIGH, HIGH -&gt; CRITICAL</text>
+  <text x="515" y="686" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="14">--min-epss 0.10 drops unexploited theoretical noise</text>
+  <line x1="515" y1="708" x2="1005" y2="708" stroke="#30363d" stroke-width="1.5"/>
+  <text x="515" y="736" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Server trust posture: calculate_trust_score(100 - penalties)</text>
+  <text x="515" y="760" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Reachable uncapped (-2.0 C/H) | Unreachable capped at 15.0</text>
+
+  <!-- Column 3: Prioritized Action Queue -->
+  <text x="1345" y="145" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" text-anchor="middle">3. SECOPS &amp; GRC OUTCOME</text>
+
+  <!-- Outcome 1 -->
+  <rect x="1140" y="198" width="400" height="150" rx="12" fill="#161b22" stroke="#f85149" stroke-width="2.5"/>
+  <text x="1165" y="232" fill="#ff7b72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700">Rank #1: Quarantine Immediately</text>
+  <text x="1165" y="264" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">MAL-2026-5477 (mcp-server-figma)</text>
+  <text x="1165" y="294" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">Zero CVSS, yet top priority &amp; disabled</text>
+  <text x="1165" y="322" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Kill process + rotate local tokens</text>
+
+  <!-- Outcome 2 -->
+  <rect x="1140" y="378" width="400" height="145" rx="12" fill="#161b22" stroke="#d29922" stroke-width="2.5"/>
+  <text x="1165" y="412" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700">Rank #2: Patch Under KEV SLA</text>
+  <text x="1165" y="444" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">CVE-2026-59822 (CVSS 8.2, KEV)</text>
+  <text x="1165" y="474" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">CVE-2026-42271 (CVSS 8.8, KEV)</text>
+  <text x="1165" y="502" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">SARIF error + CISA BOD audit evidence</text>
+
+  <!-- Outcome 3 -->
+  <rect x="1140" y="553" width="400" height="228" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2.5"/>
+  <text x="1165" y="587" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700">Rank #3+: Exploit-Weighted Queue</text>
+  <text x="1165" y="622" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="15">CVSS 7.2 + EPSS 0.85 =&gt; 7.590 (CRIT)</text>
+  <text x="1165" y="652" fill="#8b949e" font-family="ui-monospace, monospace" font-size="15">CVSS 9.8 + EPSS 0.004 =&gt; 6.872 (Wait)</text>
+  <text x="1165" y="692" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">Theoretical 9.8 drops below active</text>
+  <text x="1165" y="716" fill="#79c0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">exploitation candidates in sprint SLA.</text>
+  <text x="1165" y="756" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Filtered cleanly via --min-epss</text>
+
+  <!-- Connecting Arrows Left -> Center (explicit polygons for universal rasterizer support) -->
+  <line x1="380" y1="242" x2="478" y2="242" stroke="#f85149" stroke-width="3"/>
+  <polygon points="490,242 476,235 476,249" fill="#f85149"/>
+
+  <line x1="380" y1="412" x2="478" y2="412" stroke="#d29922" stroke-width="3"/>
+  <polygon points="490,412 476,405 476,419" fill="#d29922"/>
+
+  <line x1="380" y1="582" x2="478" y2="615" stroke="#58a6ff" stroke-width="3"/>
+  <polygon points="490,619 475,621 479,607" fill="#58a6ff"/>
+
+  <line x1="380" y1="745" x2="478" y2="672" stroke="#58a6ff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="490,663 482,678 473,667" fill="#58a6ff"/>
+
+  <!-- Connecting Arrows Center -> Right -->
+  <line x1="1030" y1="273" x2="1128" y2="273" stroke="#f85149" stroke-width="3"/>
+  <polygon points="1140,273 1126,266 1126,280" fill="#f85149"/>
+
+  <line x1="1030" y1="450" x2="1128" y2="450" stroke="#d29922" stroke-width="3"/>
+  <polygon points="1140,450 1126,443 1126,457" fill="#d29922"/>
+
+  <line x1="1030" y1="667" x2="1128" y2="667" stroke="#3fb950" stroke-width="3"/>
+  <polygon points="1140,667 1126,660 1126,674" fill="#3fb950"/>
+
+  <!-- Footer -->
+  <text x="800" y="862" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">Source: JMartynov/mcp-vulnerabilities v1.8.33 (scoring.py, threat_intel/{cisa_kev,epss,openssf_malicious}.py, audit/fixer.py) — Baseline as of 2026-12-27</text>
+</svg>
