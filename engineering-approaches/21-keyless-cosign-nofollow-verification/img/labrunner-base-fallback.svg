@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="272" viewBox="0 0 1100 272" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1100" height="272" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">$ /tmp/venv/bin/python -c &quot;...verify_sigstore_bundle_crypto...&quot;                                                         </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">validate_sigstore_bundle: True []                                                                                       </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">verify_sigstore_bundle_crypto: False [&#x27;sigstore library is not installed; install mcp-fingerprints[sigstore]&#x27;]          </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">$ /tmp/venv/bin/mcp-vuln verify-feed --feed vulnerabilities.json.gz --manifest manifest.json --bundle ... --json        </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">{&quot;verified&quot;: true, &quot;method&quot;: &quot;sha256-manifest&quot;, &quot;artifact&quot;: &quot;/tmp/work/feed_test/vulnerabilities.json.gz&quot;, &quot;signer&quot;: &quot;sh</text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">a256-manifest&quot;, &quot;issuer&quot;: &quot;local&quot;, &quot;timestamp&quot;: &quot;N/A&quot;, &quot;sha256&quot;: &quot;76071597d4fc864b7f52cd9068c6ec37475eb2913e4822d41231bb</text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">5a61d653c3&quot;, &quot;reason&quot;: &quot;SHA-256 digest matches manifest&quot;}                                                               </text>
+</svg>

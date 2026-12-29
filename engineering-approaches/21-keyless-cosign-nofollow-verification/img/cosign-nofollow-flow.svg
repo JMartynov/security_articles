@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="960" viewBox="0 0 1640 960">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+  </defs>
+
+  <rect width="1640" height="960" fill="#0d1117"/>
+
+  <!-- Header -->
+  <text x="820" y="52" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="31" font-weight="700" text-anchor="middle">Keyless Cosign Data-Feed Signing &amp; TOCTOU-Safe Verification</text>
+  <text x="820" y="84" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" text-anchor="middle">mcp-fingerprints release.yml (cosign v3.0.2) + sbom_exporter.py (O_NOFOLLOW + fstat + oneof + lazy [sigstore])</text>
+
+  <!-- Left Panel: CI Signing -->
+  <rect x="36" y="118" width="676" height="804" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="374" y="158" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">1. CI Release Signing (.github/workflows/release.yml)</text>
+  <text x="374" y="186" fill="#8b949e" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">permissions: id-token: write  |  set -euo pipefail (no || true)</text>
+
+  <!-- CI Step 1: Artifacts -->
+  <rect x="64" y="216" width="620" height="126" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="374" y="248" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Catalog Feed &amp; CycloneDX 1.6 SBOM</text>
+  <text x="374" y="282" fill="#3fb950" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">passports.json.gz (6,784 passports) + SHA256SUMS.txt</text>
+  <text x="374" y="314" fill="#58a6ff" font-family="ui-monospace, monospace" font-size="12.5" text-anchor="middle">mcp-fingerprints export-sbom --all --format cyclonedx --output sbom.cdx.json</text>
+
+  <line x1="374" y1="342" x2="374" y2="386" stroke="#58a6ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+  <!-- CI Step 2: Cosign -->
+  <rect x="64" y="394" width="620" height="168" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="374" y="428" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Pinned Keyless Cosign (cosign-release: "v3.0.2")</text>
+  <text x="374" y="462" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">cosign sign-blob --yes --bundle sbom.cdx.json.sigstore.json sbom.cdx.json</text>
+  <text x="374" y="492" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">cosign sign-blob --yes --bundle passports.json.gz.sigstore.json passports.json.gz</text>
+  <text x="374" y="534" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14.5" text-anchor="middle">GitHub OIDC token -&gt; Fulcio ephemeral cert + Rekor inclusion proof</text>
+
+  <line x1="374" y1="562" x2="374" y2="606" stroke="#3fb950" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- CI Step 3: Release Assets -->
+  <rect x="64" y="614" width="620" height="154" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="374" y="648" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">GitHub Release Assets (gh release upload --clobber)</text>
+  <text x="374" y="684" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">passports.json.gz   |   passports.json.gz.sigstore.json</text>
+  <text x="374" y="714" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">sbom.cdx.json       |   sbom.cdx.json.sigstore.json</text>
+  <text x="374" y="744" fill="#8b949e" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">SHA256SUMS.txt      |   RELEASE_DELTA.md (optional)</text>
+
+  <!-- Cross-repo note -->
+  <rect x="64" y="794" width="620" height="96" rx="10" fill="#1c2128" stroke="#e3b341" stroke-width="1.5"/>
+  <text x="374" y="828" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">Contrast: mcp-vulnerabilities sign_release.yml</text>
+  <text x="374" y="856" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">Uses gh-action-sigstore-python@v3.0.0; verify-feed defaults to</text>
+  <text x="374" y="876" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">sha256-manifest fallback unless require_sigstore=True is passed.</text>
+
+  <!-- Bridge Arrow CI -> Verifier -->
+  <line x1="684" y1="691" x2="754" y2="691" stroke="#3fb950" stroke-width="3"/>
+  <line x1="754" y1="691" x2="754" y2="270" stroke="#3fb950" stroke-width="3"/>
+  <line x1="754" y1="270" x2="810" y2="270" stroke="#3fb950" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- Right Panel: Local Verifier -->
+  <rect x="786" y="118" width="818" height="804" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="1195" y="158" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">2. TOCTOU-Safe Verifier (verify_sigstore_bundle_crypto)</text>
+  <text x="1195" y="186" fill="#8b949e" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">src/mcp_fingerprints/sbom_exporter.py  —  fail-closed (ok, errors)</text>
+
+  <!-- Stage 1 -->
+  <rect x="818" y="216" width="538" height="106" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="838" y="246" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">Stage 1: Single-Read Bundle (_read_regular_file_bytes)</text>
+  <text x="838" y="275" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13">lstat() -&gt; O_RDONLY | O_NOFOLLOW -&gt; fstat(fd) S_ISREG</text>
+  <text x="838" y="303" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Reads exact UTF-8 bundle_raw once (no double-open TOCTOU)</text>
+
+  <line x1="1087" y1="322" x2="1087" y2="352" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 2 -->
+  <rect x="818" y="360" width="538" height="104" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="838" y="390" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">Stage 2: Pure-Stdlib Pre-Check (validate_sigstore_bundle)</text>
+  <text x="838" y="419" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13">mediaType prefix + non-empty verificationMaterial</text>
+  <text x="838" y="447" fill="#e3b341" font-family="ui-monospace, monospace" font-size="13">oneof: dsseEnvelope XOR messageSignature (non-empty)</text>
+
+  <line x1="1087" y1="464" x2="1087" y2="494" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 3 -->
+  <rect x="818" y="502" width="538" height="100" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="838" y="532" fill="#58a6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">Stage 3: Artifact Guard &amp; OIDC Constraints</text>
+  <text x="838" y="561" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13">_inspect_regular_file(artifact) via lstat()</text>
+  <text x="838" y="587" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Strip &amp; require non-empty exact SAN identity + OIDC issuer</text>
+
+  <line x1="1087" y1="602" x2="1087" y2="632" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 4 -->
+  <rect x="818" y="640" width="538" height="100" rx="12" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="838" y="670" fill="#e3b341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">Stage 4: Lazy Optional Extra (_load_sigstore)</text>
+  <text x="838" y="699" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13">Imports sigstore&gt;=4.0.0 only after pre-checks pass</text>
+  <text x="838" y="725" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5">Distinguishes ModuleNotFoundError vs incompatible ImportError</text>
+
+  <line x1="1087" y1="740" x2="1087" y2="770" stroke="#3fb950" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Stage 5 -->
+  <rect x="818" y="778" width="538" height="112" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="838" y="810" fill="#3fb950" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">Stage 5: Atomic Artifact Read &amp; Crypto Verify</text>
+  <text x="838" y="840" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13">_read_regular_file_bytes(artifact) -&gt; O_NOFOLLOW + fstat</text>
+  <text x="838" y="868" fill="#3fb950" font-family="ui-monospace, monospace" font-size="13">Bundle.from_json(bundle_raw) + verify_artifact()</text>
+
+  <!-- Fail-Closed Rail -->
+  <rect x="1386" y="216" width="190" height="674" rx="12" fill="#1c1216" stroke="#f85149" stroke-width="2"/>
+  <text x="1481" y="256" fill="#f85149" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Fail Closed</text>
+  <text x="1481" y="284" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13.5" text-anchor="middle">(False, errors)</text>
+
+  <line x1="1356" y1="269" x2="1384" y2="269" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1481" y="330" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Symlink / FIFO /</text>
+  <text x="1481" y="348" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">ELOOP / bad UTF-8</text>
+
+  <line x1="1356" y1="412" x2="1384" y2="412" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1481" y="454" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Bad JSON / missing</text>
+  <text x="1481" y="472" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">or dual oneof field</text>
+
+  <line x1="1356" y1="552" x2="1384" y2="552" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1481" y="592" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Empty SAN identity</text>
+  <text x="1481" y="610" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">or OIDC issuer</text>
+
+  <line x1="1356" y1="690" x2="1384" y2="690" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1481" y="728" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">sigstore absent or</text>
+  <text x="1481" y="746" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">API incompatible</text>
+
+  <line x1="1356" y1="834" x2="1384" y2="834" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1481" y="858" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">Digest / SAN / Rekor</text>
+  <text x="1481" y="876" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">proof mismatch</text>
+</svg>
