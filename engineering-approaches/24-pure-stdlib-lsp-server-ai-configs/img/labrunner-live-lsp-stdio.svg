@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="308" viewBox="0 0 1100 308" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="1100" height="308" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">$ PATH=/tmp/venv/bin:$PATH /tmp/venv/bin/python /tmp/work/demo_live_lsp_stdio.py                                        </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">1. initialize: {&quot;textDocumentSync&quot;:{&quot;openClose&quot;:true,&quot;change&quot;:2,&quot;save&quot;:{&quot;includeText&quot;:true}},&quot;codeActionProvider&quot;:{&quot;code</text>
+<text x="10" y="60" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">ActionKinds&quot;:[&quot;quickfix&quot;]}}                                                                                             </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">2. didOpen diagnostic: code=GHSA-demo-0001 severity=1 range={&#x27;start&#x27;: {&#x27;line&#x27;: 0, &#x27;character&#x27;: 51}, &#x27;end&#x27;: {&#x27;line&#x27;: 0, &#x27;</text>
+<text x="10" y="96" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">character&#x27;: 77}}                                                                                                        </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">3. codeAction[0]: title=&#x27;Upgrade @demo/vulnerable-mcp to 1.2.0&#x27; isPreferred=True edit={&#x27;range&#x27;: {&#x27;start&#x27;: {&#x27;line&#x27;: 0, &#x27;c</text>
+<text x="10" y="132" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">haracter&#x27;: 51}, &#x27;end&#x27;: {&#x27;line&#x27;: 0, &#x27;character&#x27;: 77}}, &#x27;newText&#x27;: &#x27;@demo/vulnerable-mcp@1.2.0&#x27;}                          </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">4. didChange diagnostics after quick-fix: []                                                                            </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="1080" lengthAdjust="spacing" xml:space="preserve">5. shutdown=None exit_code=0 stderr=&#x27;&#x27;                                                                                  </text>
+</svg>

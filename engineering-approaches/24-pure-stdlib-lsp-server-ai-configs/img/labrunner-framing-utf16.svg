@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="344" viewBox="0 0 992 344" font-family="'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace" font-size="15px">
+<rect x="0" y="0" width="992" height="344" fill="#1e1e1e"/>
+<text x="10" y="24" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">$ python3 /tmp/work/demo_framing_and_utf16.py                                                               </text>
+<text x="10" y="42" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">=== 1. Split Content-Length Stdio Framing ===                                                               </text>
+<text x="10" y="60" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Frame bytes: 90 | Body bytes: 68 | Short read() calls: 23                                                   </text>
+<text x="10" y="78" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Decoded intact: True                                                                                        </text>
+<text x="10" y="96" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Rejected non-dict JSON []: InvalidRequestError: Payload must be a JSON object                               </text>
+<text x="10" y="114" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Rejected duplicate header: ValueError: Duplicate Content-Length header                                      </text>
+<text x="10" y="150" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">=== 2. UTF-16 Surrogate Pairs &amp; U+2028 Line Breaks ===                                                      </text>
+<text x="10" y="168" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">LSP position for &#x27;1.0.0&#x27;: line=1, character=51..56                                                          </text>
+<text x="10" y="186" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Naive splitlines()+codepoint slice: &#x27;able-&#x27; (WRONG)                                                         </text>
+<text x="10" y="204" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">UTF-16 _position_to_offset slice:   &#x27;1.0.0&#x27; (EXACT)                                                         </text>
+<text x="10" y="222" fill="#d4d4d4" textLength="972" lengthAdjust="spacing" xml:space="preserve">Patched line: {&quot;mcpServers&quot;:{&quot;🚀 &quot;:{&quot;args&quot;:[&quot;@demo/vulnerable-mcp@1.2.0&quot;]}}}                                 </text>
+</svg>

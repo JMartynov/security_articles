@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="560" fill="#f8fafc" rx="12"/>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Pure-Stdlib Python LSP Pipeline (mcp-vuln lsp --stdio)</text>
+  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#475569">Content-Length Exact-Byte Framing · UTF-16 Surrogate-Pair Offsets · Comment-Masked Diagnostics</text>
+
+  <!-- Box 1: Editor Client -->
+  <rect x="28" y="96" width="188" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="96" width="188" height="36" rx="10" fill="#1e293b"/>
+  <text x="122" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">IDE / Editor Client</text>
+  <text x="122" y="156" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Cursor · VS Code · Zed</text>
+  <rect x="42" y="172" width="160" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="122" y="191" text-anchor="middle" font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#0f172a">Content-Length: 142</text>
+  <text x="122" y="207" text-anchor="middle" font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#0f172a">\r\n\r\n{"jsonrpc":"2.0",...}</text>
+  <text x="122" y="223" text-anchor="middle" font-size="10" fill="#64748b">UTF-16 positions (🚀 = 2 units)</text>
+  <text x="122" y="255" text-anchor="middle" font-size="11" fill="#475569">didOpen / didChange (change=2)</text>
+  <text x="122" y="274" text-anchor="middle" font-size="11" fill="#475569">textDocument/codeAction</text>
+  <text x="122" y="293" text-anchor="middle" font-size="11" fill="#475569">shutdown / exit</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="216" y1="185" x2="256" y2="185" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <text x="236" y="175" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">stdin</text>
+
+  <!-- Box 2: transport.py -->
+  <rect x="258" y="96" width="244" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="258" y="96" width="244" height="36" rx="10" fill="#2563eb"/>
+  <text x="380" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">transport.py (105 lines · Stdlib)</text>
+  <text x="274" y="156" font-size="12" font-weight="700" fill="#0f172a">1. read_message(in_stream)</text>
+  <text x="284" y="175" font-size="11" fill="#334155">• ASCII header parse + duplicate check</text>
+  <text x="284" y="192" font-size="11" fill="#334155">• Bounds: 0 ≤ len ≤ 16 MiB</text>
+  <text x="274" y="216" font-size="12" font-weight="700" fill="#0f172a">2. _read_exact(stream, size)</text>
+  <text x="284" y="235" font-size="11" fill="#334155">• Loops read(remaining) on short pipes</text>
+  <text x="274" y="259" font-size="12" font-weight="700" fill="#0f172a">3. JSON &amp; Type Guard</text>
+  <text x="284" y="278" font-size="11" fill="#334155">• Bad JSON → ValueError (-32700)</text>
+  <text x="284" y="295" font-size="11" fill="#334155">• Non-dict → InvalidRequestError (-32600)</text>
+  <text x="284" y="312" font-size="11" fill="#334155">• write_message() → UTF-8 + flush()</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="502" y1="185" x2="542" y2="185" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 3: server.py -->
+  <rect x="544" y="96" width="268" height="230" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="544" y="96" width="268" height="36" rx="10" fill="#0f766e"/>
+  <text x="678" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">server.py (282 lines · Stdlib)</text>
+  <text x="560" y="156" font-size="12" font-weight="700" fill="#0f172a">McpConfigLspServer.run()</text>
+  <text x="570" y="175" font-size="11" fill="#334155">• Lifecycle: initialize → shutdown → exit</text>
+  <text x="570" y="192" font-size="11" fill="#334155">• Recovers on -32700 / -32600 / -32601</text>
+  <text x="560" y="216" font-size="12" font-weight="700" fill="#0f172a">_position_to_offset(line, utf16_char)</text>
+  <text x="570" y="235" font-size="11" fill="#334155">• Splits strictly on \r\n | \r | \n (not U+2028)</text>
+  <text x="570" y="252" font-size="11" fill="#334155">• +2 UTF-16 units if ord(ch) &gt; 0xFFFF</text>
+  <text x="560" y="276" font-size="12" font-weight="700" fill="#0f172a">_apply_content_changes()</text>
+  <text x="570" y="295" font-size="11" fill="#334155">• Clamps inverted ranges (start &gt; end)</text>
+  <text x="570" y="312" font-size="11" fill="#334155">• Updates _documents[uri] = (text, ver)</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="812" y1="185" x2="852" y2="185" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box 4: diagnostics.py -->
+  <rect x="854" y="96" width="238" height="230" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="854" y="96" width="238" height="36" rx="10" fill="#7c3aed"/>
+  <text x="973" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">diagnostics.py (947 lines)</text>
+  <text x="870" y="156" font-size="12" font-weight="700" fill="#0f172a">1. parse_config_text()</text>
+  <text x="880" y="175" font-size="11" fill="#334155">• JSON / JSONC / YAML / TOML</text>
+  <text x="880" y="192" font-size="11" fill="#334155">• Skips CLAUDE.md; safe on errors</text>
+  <text x="870" y="216" font-size="12" font-weight="700" fill="#0f172a">2. _mask_comments()</text>
+  <text x="880" y="235" font-size="11" fill="#334155">• Blanks //, /* */, # (1:1 offsets)</text>
+  <text x="870" y="259" font-size="12" font-weight="700" fill="#0f172a">3. Diagnostics &amp; Quick Fixes</text>
+  <text x="880" y="278" font-size="11" fill="#334155">• _utf16_len() exact LSP Range</text>
+  <text x="880" y="295" font-size="11" fill="#334155">• Surgical version bump / pin</text>
+  <text x="880" y="312" font-size="11" fill="#334155">• Quarantine fallback (Fixer)</text>
+
+  <!-- Bottom Stream Isolation Guardrail Box -->
+  <rect x="28" y="372" width="1064" height="154" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="50" y="400" font-size="14" font-weight="700" fill="#9a3412">Stream Isolation Boundary (cli/handlers/lsp.py · 57 lines)</text>
+  <text x="50" y="424" font-size="12" fill="#431407">• raw_out = sys.stdout.buffer  →  reserved exclusively for write_message() binary Content-Length frames</text>
+  <text x="50" y="446" font-size="12" fill="#431407">• sys.stdout = sys.stderr + _configure_stderr_logging()  →  stray print() or logger output never corrupts the JSON-RPC pipe</text>
+
+  <!-- UTF-16 Example Strip inside bottom box -->
+  <rect x="50" y="464" width="1020" height="44" rx="6" fill="#ffffff" stroke="#fdba74"/>
+  <text x="66" y="483" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#0f172a">Line: {"mcpServers":{"🚀":{"args":["@demo/vulnerable-mcp@1.0.0"]}}}</text>
+  <text x="66" y="499" font-size="11" fill="#9a3412">Python str index of "1.0.0" = 50  |  LSP UTF-16 character = 51  ("🚀" U+1F680 = 1 codepoint, 2 UTF-16 code units)</text>
+
+  <!-- Return path arrow -->
+  <path d="M 380 326 L 380 348 L 122 348 L 122 329" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="250" y="343" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">stdout (publishDiagnostics / codeAction)</text>
+</svg>
