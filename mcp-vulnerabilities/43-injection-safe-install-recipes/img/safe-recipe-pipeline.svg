@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="560" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">Injection-Safe MCP Install Recipe Pipeline (audit/recipes.py + docs/app.js)</text>
+  <text x="40" y="66" font-size="14" fill="#475569">Four fail-closed gates separate untrusted catalog metadata from shell, JSON, and HTML sinks</text>
+
+  <!-- Box 0: Untrusted Input -->
+  <rect x="40" y="105" width="210" height="190" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="40" y="105" width="210" height="34" rx="10" fill="#334155"/>
+  <rect x="40" y="128" width="210" height="11" fill="#334155"/>
+  <text x="145" y="128" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Untrusted Catalog Entry</text>
+  <text x="56" y="164" font-size="12.5" font-family="monospace" fill="#1e293b">ecosystem: "npm"</text>
+  <text x="56" y="186" font-size="12.5" font-family="monospace" fill="#1e293b">package_name: "..."</text>
+  <text x="56" y="208" font-size="12.5" font-family="monospace" fill="#1e293b">version: "..."</text>
+  <text x="56" y="230" font-size="12.5" font-family="monospace" fill="#1e293b">env_vars: [...]</text>
+  <text x="56" y="252" font-size="12.5" font-family="monospace" fill="#1e293b">is_vulnerable: bool</text>
+  <text x="56" y="274" font-size="12.5" font-family="monospace" fill="#1e293b">advisory_ids: [...]</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="250" y1="200" x2="290" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 1: Stage 1 Char & Boundary Gate -->
+  <rect x="294" y="105" width="225" height="190" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="294" y="105" width="225" height="34" rx="10" fill="#2563eb"/>
+  <rect x="294" y="128" width="225" height="11" fill="#2563eb"/>
+  <text x="406" y="128" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1. Char &amp; Boundary Gate</text>
+  <text x="310" y="164" font-size="12" font-weight="600" fill="#1e3a8a">_reject_forbidden_chars()</text>
+  <text x="310" y="186" font-size="12" fill="#334155">• Rejects ASCII ctrl &amp; spaces</text>
+  <text x="310" y="206" font-size="12" fill="#334155">• Blocks ; | &amp; $ ` ( ) &lt; &gt; \ ' "</text>
+  <text x="310" y="226" font-size="12" fill="#334155">• Blocks .. // and leading -</text>
+  <text x="310" y="250" font-size="11.5" font-family="monospace" fill="#475569">normalize_ecosystem()</text>
+  <text x="310" y="272" font-size="11.5" font-family="monospace" fill="#475569">derive_server_name()</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="519" y1="200" x2="559" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 2: Stage 2 Ecosystem & Pinning -->
+  <rect x="563" y="105" width="250" height="190" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="563" y="105" width="250" height="34" rx="10" fill="#0284c7"/>
+  <rect x="563" y="128" width="250" height="11" fill="#0284c7"/>
+  <text x="688" y="128" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2. Ecosystem &amp; Pinning</text>
+  <text x="579" y="164" font-size="12" font-weight="600" fill="#0c4a6e">validate_package_name()</text>
+  <text x="579" y="184" font-size="12" fill="#334155">• npm, pypi, cargo, go, maven, docker</text>
+  <text x="579" y="208" font-size="12" font-weight="600" fill="#0c4a6e">validate_pinned_version()</text>
+  <text x="579" y="228" font-size="12" fill="#334155">• Blocks latest, 1.x, 1.0-nightly</text>
+  <text x="579" y="248" font-size="12" fill="#334155">• Allows exact ver &amp; sha256:...</text>
+  <text x="579" y="272" font-size="12" font-weight="600" fill="#0c4a6e">validate_env_vars() &amp; advisory_ids</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="813" y1="200" x2="853" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 3: Stage 3 Policy Gate -->
+  <rect x="857" y="105" width="303" height="190" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="857" y="105" width="303" height="34" rx="10" fill="#d97706"/>
+  <rect x="857" y="128" width="303" height="11" fill="#d97706"/>
+  <text x="1008" y="128" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3. Vulnerability Policy Gate</text>
+  <text x="873" y="164" font-size="12" font-weight="600" fill="#92400e">generate_install_recipe()</text>
+  <text x="873" y="186" font-size="12" fill="#334155">• Checks is_vulnerable flag</text>
+  <text x="873" y="206" font-size="12" fill="#334155">• Blocks cli_command &amp; client_configs</text>
+  <text x="873" y="226" font-size="12" fill="#334155">  when vulnerable (no unsafe copy-paste)</text>
+  <text x="873" y="248" font-size="12" fill="#334155">• Rejects semver downgrade on fix</text>
+  <text x="873" y="270" font-size="12" fill="#334155">• Attaches validated recommended_recipe</text>
+
+  <!-- Fail-Closed Rejection Path (Down from Stages 1 & 2) -->
+  <line x1="406" y1="295" x2="406" y2="385" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="688" y1="295" x2="688" y2="385" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="406" y1="385" x2="688" y2="385" stroke="#dc2626" stroke-width="2"/>
+  <line x1="547" y1="385" x2="547" y2="418" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="294" y="422" width="519" height="100" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <text x="553" y="450" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">Fail-Closed Rejection: RecipeValidationError (Python) / null (JS)</text>
+  <text x="553" y="474" font-size="12.5" fill="#7f1d1d" text-anchor="middle">Refuses $(id), newlines, --option flags, &lt;script&gt;, latest, 1.x, 1.0-nightly, or downgrades.</text>
+  <text x="553" y="496" font-size="12.5" fill="#7f1d1d" text-anchor="middle">No partial shell command or JSON snippet is ever constructed.</text>
+
+  <!-- Vulnerable Path from Stage 3 -->
+  <line x1="930" y1="295" x2="930" y2="345" stroke="#d97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="835" y="349" width="185" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="927" y="372" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">Vulnerable Release</text>
+  <text x="927" y="390" font-size="11" fill="#78350f" text-anchor="middle">warning + safe upgrade</text>
+  <text x="927" y="404" font-size="11" fill="#78350f" text-anchor="middle">(cli_command = None)</text>
+
+  <!-- Safe Path from Stage 3 to Stage 4 -->
+  <line x1="1085" y1="295" x2="1085" y2="418" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="1095" y="355" font-size="12" font-weight="700" fill="#065f46">is_safe = True</text>
+
+  <!-- Box 4: Stage 4 Sink Separation -->
+  <rect x="835" y="422" width="325" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="997" y="448" font-size="13.5" font-weight="700" fill="#065f46" text-anchor="middle">4. Sink-Separated Formatters</text>
+  <text x="851" y="470" font-size="12" font-family="monospace" fill="#064e3b">CLI:  shlex.quote() / recipeShellQuote()</text>
+  <text x="851" y="490" font-size="12" font-family="monospace" fill="#064e3b">JSON: json.dumps() (4 AI clients)</text>
+  <text x="851" y="510" font-size="12" font-family="monospace" fill="#064e3b">HTML: html.escape(val, quote=True)</text>
+</svg>
