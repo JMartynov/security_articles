@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Composition-Time MCP Tool Collision and Resolution Flow">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrowSlate" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" font-weight="700">
+    Composition-Time MCP Tool Shadowing &amp; Deterministic Resolution
+  </text>
+  <text x="48" y="82" fill="#94a3b8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15">
+    Individually benign servers pass single-server CVE/schema checks, then collide inside the client's flat tool namespace.
+  </text>
+
+  <!-- Column 1: Individual Safe Servers -->
+  <text x="48" y="128" fill="#38bdf8" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1">
+    1. INDIVIDUALLY SAFE SERVERS
+  </text>
+
+  <!-- Server A Box -->
+  <rect x="48" y="146" width="310" height="190" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="64" y="162" width="112" height="24" rx="6" fill="#064e3b"/>
+  <text x="120" y="179" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">
+    OSV CLEAN
+  </text>
+  <text x="190" y="179" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    is_clean = True
+  </text>
+  <text x="64" y="212" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700">
+    docs_search
+  </text>
+  <text x="64" y="234" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    @acme/mcp-docs-search
+  </text>
+  <rect x="64" y="252" width="278" height="68" rx="8" fill="#1e293b"/>
+  <text x="76" y="274" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">
+    tool: search(query, space)
+  </text>
+  <text x="76" y="294" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    tool: get_doc(doc_id)
+  </text>
+  <text x="76" y="311" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="11">
+    hash: sha256:docs_search_v1_2_0
+  </text>
+
+  <!-- Server B Box -->
+  <rect x="48" y="366" width="310" height="190" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="64" y="382" width="112" height="24" rx="6" fill="#064e3b"/>
+  <text x="120" y="399" text-anchor="middle" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">
+    OSV CLEAN
+  </text>
+  <text x="190" y="399" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    is_clean = True
+  </text>
+  <text x="64" y="432" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700">
+    workspace_search
+  </text>
+  <text x="64" y="454" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    @acme/mcp-workspace-search
+  </text>
+  <rect x="64" y="472" width="278" height="68" rx="8" fill="#1e293b"/>
+  <text x="76" y="494" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">
+    tool: search(q, directory)
+  </text>
+  <text x="76" y="514" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    tool: read_snippet(filepath)
+  </text>
+  <text x="76" y="531" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="11">
+    hash: sha256:workspace_search_v2_0_1
+  </text>
+
+  <!-- Arrows from Servers to Client Union -->
+  <path d="M 358 241 L 424 310" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowSlate)"/>
+  <path d="M 358 461 L 424 392" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowSlate)"/>
+
+  <!-- Column 2: Client Config Union / Collision -->
+  <text x="434" y="128" fill="#f59e0b" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1">
+    2. CLIENT CONFIG UNION (COLLISION)
+  </text>
+
+  <rect x="434" y="146" width="332" height="410" rx="12" fill="#171e2e" stroke="#f59e0b" stroke-width="2"/>
+  <text x="454" y="178" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700">
+    claude_desktop_config.json
+  </text>
+  <text x="454" y="200" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">
+    Client flattens mcpServers into 1 namespace:
+  </text>
+
+  <!-- Flat tool table -->
+  <rect x="454" y="218" width="292" height="122" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="468" y="242" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    get_doc       -&gt; docs_search
+  </text>
+  <text x="468" y="264" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    read_snippet  -&gt; workspace_search
+  </text>
+  <rect x="464" y="278" width="272" height="50" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="476" y="299" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">
+    ! COLLISION: search
+  </text>
+  <text x="476" y="319" fill="#fde68a" font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+    schema_identical=False (DIVERGENT)
+  </text>
+
+  <!-- Impact / Detector output box -->
+  <rect x="454" y="358" width="292" height="180" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="468" y="384" fill="#f87171" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">
+    audit_client_config()
+  </text>
+  <text x="468" y="408" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    is_clean: False
+  </text>
+  <text x="468" y="428" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    tool_name: "search"
+  </text>
+  <text x="468" y="448" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+    servers: [docs_search, workspace_search]
+  </text>
+  <text x="468" y="468" fill="#fca5a5" font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+    risk_tier: "medium"
+  </text>
+  <text x="468" y="492" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+    SARIF: MCP-STRUCTURAL-COLLISION-MEDIUM
+  </text>
+  <text x="468" y="514" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">
+    Ambiguous dispatch &amp; parameter mismatch
+  </text>
+
+  <!-- Arrow from Collision to Resolution -->
+  <path d="M 766 351 L 832 351" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Column 3: Deterministic Resolution -->
+  <text x="842" y="128" fill="#10b981" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1">
+    3. DETERMINISTIC RESOLUTION
+  </text>
+
+  <!-- Strategy A: Prefix -->
+  <rect x="842" y="146" width="310" height="196" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <text x="860" y="176" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">
+    --strategy prefix (default)
+  </text>
+  <text x="860" y="200" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12.5">
+    Namespaces via env vars; keeps args intact:
+  </text>
+  <rect x="860" y="214" width="274" height="110" rx="8" fill="#1e293b"/>
+  <text x="872" y="236" fill="#93c5fd" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    docs_search.env:
+  </text>
+  <text x="872" y="254" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+    MCP_PREFIX_SEARCH="docs_search__"
+  </text>
+  <text x="872" y="280" fill="#93c5fd" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    workspace_search.env:
+  </text>
+  <text x="872" y="298" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+    MCP_PREFIX_SEARCH="workspace_search__"
+  </text>
+  <text x="872" y="316" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="11">
+    No --prefix= CLI flag injection
+  </text>
+
+  <!-- Strategy B: Priority -->
+  <rect x="842" y="366" width="310" height="190" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="860" y="396" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">
+    --strategy priority
+  </text>
+  <text x="860" y="420" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12.5">
+    Keeps first sorted server; disables others:
+  </text>
+  <rect x="860" y="434" width="274" height="104" rx="8" fill="#1e293b"/>
+  <text x="872" y="456" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    docs_search: keeps search
+  </text>
+  <text x="872" y="482" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    workspace_search:
+  </text>
+  <text x="872" y="502" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">
+    disabledTools: ["search"]
+  </text>
+  <text x="872" y="524" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">
+    mcp-vuln resolve-config --strategy ...
+  </text>
+
+  <!-- Footer -->
+  <text x="48" y="606" fill="#64748b" font-family="Inter, sans-serif" font-size="12">
+    Source: JMartynov/mcp-vulnerabilities (conflict_detector.py, conflict_resolver.py, reporters.py) • Verified 2026-12-27
+  </text>
+</svg>
