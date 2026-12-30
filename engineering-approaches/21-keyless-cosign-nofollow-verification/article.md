@@ -52,7 +52,7 @@ Worse, teams that bolt `cosign sign-blob` onto an existing release job often app
 
 ## 2. Keyless Cosign on Raw Archives in GitHub Actions
 
-In `.github/workflows/release.yml` (updated in `mcp-fingerprints` `1.6.8`), release signing removes the legacy `|| true` fallback and exports plus signs both the compressed catalog feed and its CycloneDX 1.6 SBOM:
+In [.github/workflows/release.yml](https://github.com/JMartynov/mcp-fingerprints/blob/main/.github/workflows/release.yml) (updated in `mcp-fingerprints` `1.6.8`), release signing removes the legacy `|| true` fallback and exports plus signs both the compressed catalog feed and its CycloneDX 1.6 SBOM:
 
 ```yaml
 - name: Install cosign
@@ -93,7 +93,7 @@ Four workflow details keep this producer stage predictable:
 * **Scoped asset set:** `SHA256SUMS.txt` and optional `RELEASE_DELTA.md` ship alongside for legacy checksum consumers; they do not carry separate `.sigstore.json` bundles in that asset list.
 * **Job-level OIDC scope:** `release.yml` grants `id-token: write` on the `notify-downstream` job above these steps; keep `id-token: write` scoped strictly to the signing job rather than workflow-wide.
 
-If your CI pipeline prefers pure-Python tooling over the Go `cosign` binary, `mcp-vulnerabilities` uses `sigstore/gh-action-sigstore-python@v3.0.0` in `.github/workflows/sign_release.yml` to emit compatible `*.sigstore.json` bundles across wheels, `vulnerabilities.json.gz`, and `manifest.json`.
+If your CI pipeline prefers pure-Python tooling over the Go `cosign` binary, `mcp-vulnerabilities` uses `sigstore/gh-action-sigstore-python@v3.0.0` in [.github/workflows/sign_release.yml](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/.github/workflows/sign_release.yml) to emit compatible `*.sigstore.json` bundles across wheels, `vulnerabilities.json.gz`, and `manifest.json`.
 
 ---
 
@@ -122,7 +122,7 @@ In our isolated Ubuntu `24.04` Lima test (`lab-n02`, `Python 3.12.3`), `mcp-vuln
 
 ## 4. The Five-Stage `O_NOFOLLOW` + `fstat` + Lazy-Crypto Verifier
 
-To close both the filesystem race and the dependency footprint problem, `src/mcp_fingerprints/sbom_exporter.py` splits verification into five fail-closed stages inside `verify_sigstore_bundle_crypto()`.
+To close both the filesystem race and the dependency footprint problem, [src/mcp_fingerprints/sbom_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/sbom_exporter.py) splits verification into five fail-closed stages inside `verify_sigstore_bundle_crypto()`.
 
 ![Keyless Cosign data-feed signing and five-stage TOCTOU-safe verification flow](img/cosign-nofollow-flow.png)
 
@@ -225,6 +225,12 @@ Before adopting this pattern, account for four real boundaries:
 * **Exact SAN identity coupling:** Exact SAN matching (`...@refs/tags/v1.6.8`) avoids wildcard regex bugs, so consumers must parameterize or update the expected tag ref across releases.
 * **Cross-repo parity gap:** As of `2026-12-27`, `mcp-vulnerabilities` (`verifier.py`) still lacks `O_NOFOLLOW`/`fstat` guards and passes a `dict` to `Bundle.from_json()`, which breaks under `sigstore==4.6.0`.
 
+### Source Code & Reproducible Demo
+
+* **Release signing & Python verifier (`mcp-fingerprints`):** [.github/workflows/release.yml](https://github.com/JMartynov/mcp-fingerprints/blob/main/.github/workflows/release.yml), [src/mcp_fingerprints/sbom_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/sbom_exporter.py), and [tests/test_sbom_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/tests/test_sbom_exporter.py)
+* **Pure-Python release signing (`mcp-vulnerabilities`):** [.github/workflows/sign_release.yml](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/.github/workflows/sign_release.yml) and [src/mcp_vulnerabilities/attestation/verifier.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/attestation/verifier.py)
+* **Standalone TOCTOU & verification lab (`security_articles`):** [lab/demo_toctou_and_validation.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/21-keyless-cosign-nofollow-verification/lab/demo_toctou_and_validation.py) and [lab/run_lab.sh](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/21-keyless-cosign-nofollow-verification/lab/run_lab.sh)
+
 ### What to Do on Monday
 
 1. **5 minutes — Audit release workflows for silent skips and unsigned feeds:**
@@ -235,7 +241,7 @@ Before adopting this pattern, account for four real boundaries:
 2. **30 minutes — Scope OIDC permissions and lock Python file reads:**
    Move `permissions: { id-token: write }` to the signing job only, add `set -euo pipefail`, and pin `sigstore/cosign-installer` and `cosign-release`. In Python, replace `Path.exists()` + `open()` with `os.open(..., os.O_RDONLY | os.O_NOFOLLOW)` + `os.fstat(fd)`. Pass raw UTF-8 `str`/`bytes` (never `json.load()` dicts) to `Bundle.from_json()`.
 3. **Ongoing — Gate PRs with a TOCTOU and fail-closed regression test:**
-   Add a `pytest` suite (modeled on `tests/test_sbom_exporter.py`, `31 passed in 0.14s`) asserting that symlinked bundles/artifacts fail closed, dual `dsseEnvelope` + `messageSignature` bundles fail structural `oneof` checks, and production consumers require `sigstore` instead of silently downgrading to checksums.
+   Add a `pytest` suite (modeled on [tests/test_sbom_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/tests/test_sbom_exporter.py), `31 passed in 0.14s`) asserting that symlinked bundles/artifacts fail closed, dual `dsseEnvelope` + `messageSignature` bundles fail structural `oneof` checks, and production consumers require `sigstore` instead of silently downgrading to checksums.
 
 ---
 
