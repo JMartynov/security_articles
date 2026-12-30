@@ -67,7 +67,7 @@ cases_b = f2.generate_cases(tools)
 assert [c.to_dict(sanitized=False) for c in cases_a] == [c.to_dict(sanitized=False) for c in cases_b]
 ```
 
-In `src/mcp_vulnerabilities/probe/fuzzer.py` (as of `2026-12-29`, `v1.8.40`), `McpMutationFuzzer` uses a local `random.Random(self.seed)` instance instead of mutating global RNG state. It clamps bounds (`HARD_MAX_CASES = 500`, `HARD_MAX_STRING_LENGTH = 65536`, `HARD_MAX_TIMEOUT_SEC = 30.0`) so campaigns cannot exhaust memory or hang CI.
+In [src/mcp_vulnerabilities/probe/fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/probe/fuzzer.py) (as of `2026-12-29`, `v1.8.40`), `McpMutationFuzzer` uses a local `random.Random(self.seed)` instance instead of mutating global RNG state. It clamps bounds (`HARD_MAX_CASES = 500`, `HARD_MAX_STRING_LENGTH = 65536`, `HARD_MAX_TIMEOUT_SEC = 30.0`) so campaigns cannot exhaust memory or hang CI.
 
 Across any discovered tool schema, `generate_cases()` builds deterministic `MutationCase` payloads across seven `MUTATION_CATEGORIES`:
 
@@ -87,7 +87,7 @@ After shuffling candidates with `rng.shuffle(candidates)`, the fuzzer slices up 
 
 Suppose a server emits an unsolicited progress notification right before a `stdio` pipe breaks on `id: 1004`. A naive harness that zips outbound requests with the next inbound line blames the wrong `MutationCase`. Worse, Python evaluates `True == 1` as `True`, so a boolean `id` can falsely match integer `1`.
 
-`ProtocolDebugSession` in `src/mcp_vulnerabilities/probe/debugger.py` prevents both errors across `StdioTransport`, `StreamableHttpTransport`, and `HttpSseTransport`:
+`ProtocolDebugSession` in [src/mcp_vulnerabilities/probe/debugger.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/probe/debugger.py) prevents both errors across `StdioTransport`, `StreamableHttpTransport`, and `HttpSseTransport`:
 
 - **Strict ID matching (`_rpc_ids_equal`):** Checks `type(expected) is type(actual)` before comparing values. Booleans never collide with integers.
 - **Unsolicited and stale tagging:** Records non-matching frames as `direction="event"` with `correlation="unsolicited"` or `correlation="stale"`. It stores them in a bounded `collections.deque` (`max_frames` clamped to `[10, 5000]`) and keeps waiting until the matching `id` arrives or `TransportTimeoutError` fires.
@@ -107,7 +107,7 @@ Redaction runs in three layers:
 2. **Inline pattern scrubbing (`_INLINE_SECRET_PATTERNS`):** Applies eight compiled regexes to string values. They redact `Bearer` tokens, `sk-`, `gh[pousr]_`, `github_pat_`, `AKIA`, `AIza`, `xox[baprs]-`, and `://user:pass@` URL credentials.
 3. **Linear-time PEM block redaction (`_redact_pem_blocks`):** Scans for `"-----BEGIN "` ... `"PRIVATE KEY-----"` and matching `"-----END <label>-----"` markers using `str.find()` in $O(n)$ time.
 
-Multi-line regexes like `-----BEGIN .*?PRIVATE KEY-----.*?-----END .*?-----` can trigger catastrophic backtracking (ReDoS, CWE-1333) on unclosed `"-----BEGIN "` prefixes. Using `str.find()` keeps scrubbing linear even on `"-----BEGIN " * 5000`, as verified in `tests/test_protocol_debugger_and_fuzzer.py`.
+Multi-line regexes like `-----BEGIN .*?PRIVATE KEY-----.*?-----END .*?-----` can trigger catastrophic backtracking (ReDoS, CWE-1333) on unclosed `"-----BEGIN "` prefixes. Using `str.find()` keeps scrubbing linear even on `"-----BEGIN " * 5000`, as verified in [tests/test_protocol_debugger_and_fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_protocol_debugger_and_fuzzer.py).
 
 To prevent stack exhaustion on deeply nested payloads, `sanitize_payload` fails closed at `_depth > 20`. It returns `"<max_depth>"` instead of falling back to `repr()`.
 
@@ -115,7 +115,7 @@ To prevent stack exhaustion on deeply nested payloads, `sanitize_payload` fails 
 
 ## 5. Proof in the Lab, Tool Comparisons, and Honest Trade-Offs
 
-To verify the pipeline end-to-end without relying on a local checkout, I ran a standalone lab inside an isolated, zero-mount Ubuntu Lima VM (`lab-n10`) with `mcp-vulnerabilities==1.8.40` installed from PyPI. A harmless local `stdio` mock server (`lab/mock_secret_mcp_server.py`) intentionally echoed synthetic secrets—a fake `RSA PRIVATE KEY`, `Bearer` token, `https://alice:hunter2@db.local/app` DSN, `api_key`, `ghp_`, `AKIA`, and `sk-` strings—whenever mutated `tools/call` inputs triggered validation errors.
+To verify the pipeline end-to-end without relying on a local checkout, I ran a standalone lab inside an isolated, zero-mount Ubuntu Lima VM (`lab-n10`) with `mcp-vulnerabilities==1.8.40` installed from PyPI. A harmless local `stdio` mock server ([lab/mock_secret_mcp_server.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/25-seeded-mutation-fuzzing-redacted-reproducers/lab/mock_secret_mcp_server.py)) intentionally echoed synthetic secrets—a fake `RSA PRIVATE KEY`, `Bearer` token, `https://alice:hunter2@db.local/app` DSN, `api_key`, `ghp_`, `AKIA`, and `sk-` strings—whenever mutated `tools/call` inputs triggered validation errors.
 
 ```bash
 /tmp/venv/bin/python /tmp/work/run_fuzz_reproducer_lab.py
@@ -138,6 +138,11 @@ To verify the pipeline end-to-end without relying on a local checkout, I ran a s
 - **Ring-buffer and path caveats:** `ProtocolDebugSession` retains at most `5,000` frames in memory unless streamed via `on_frame`, and exported bundles can still contain non-secret internal hostnames or local file paths inside tool arguments.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Fuzzer, debugger & unit tests (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/probe/fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/probe/fuzzer.py), [src/mcp_vulnerabilities/probe/debugger.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/probe/debugger.py), and [tests/test_protocol_debugger_and_fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_protocol_debugger_and_fuzzer.py)
+* **Standalone fuzzing & redaction lab (`security_articles`):** [lab/mock_secret_mcp_server.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/25-seeded-mutation-fuzzing-redacted-reproducers/lab/mock_secret_mcp_server.py) and [lab/run_fuzz_reproducer_lab.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/25-seeded-mutation-fuzzing-redacted-reproducers/lab/run_fuzz_reproducer_lab.py)
 
 ## 6. Defenses & What to Do on Monday
 
