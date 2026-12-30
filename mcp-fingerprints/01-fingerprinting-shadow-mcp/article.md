@@ -104,7 +104,7 @@ A simple `find` or osquery rule checking only `mcp.json` misses Zed (`settings.j
 
 When auditing developer endpoints, **never execute untrusted MCP servers during discovery**. A live probe spawns `stdio` commands on every laptop in your fleet. Always run static config parsing first.
 
-To automate this across 15 clients with no API key, you can use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`). As of `2026-12-08`, `passports.json.gz` holds **6,675 passports**. I tested this workflow in an isolated, zero-mount Ubuntu 24.04 Lima VM. The lab included shadow configs for Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and `~/.mycorp-ai/mcp.json`.
+To automate this across 15 clients with no API key, you can use [`mcp-fingerprints`](https://github.com/JMartynov/mcp-fingerprints) (`v1.4.33`). As of `2026-12-08`, [passports.json.gz](https://github.com/JMartynov/mcp-fingerprints/blob/main/passports.json.gz) holds **6,675 passports**. I tested this workflow in an isolated, zero-mount Ubuntu 24.04 Lima VM. The lab included shadow configs for Cursor, Claude Code, Claude Desktop, Windsurf, Zed, and `~/.mycorp-ai/mcp.json`.
 
 ### Avoiding the `$HOME` Double-Count
 
@@ -135,7 +135,7 @@ Every tool has sharp edges you should know before deploying it to 500 laptops:
 
 An inventory alone only tells SecOps *what* exists. Pairing it with [`mcp-vulnerabilities`](https://github.com/JMartynov/mcp-vulnerabilities) (`v1.7.76`, **973 OSV 1.6.0 advisories** as of `2026-12-08`) turns raw config paths into actionable CVE triage.
 
-In the Ubuntu 24.04 lab, the PyPI wheel shipped without a local advisory database, so I fetched `vulnerabilities.json.gz` first:
+In the Ubuntu 24.04 lab, the PyPI wheel shipped without a local advisory database, so I fetched [vulnerabilities.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/vulnerabilities.json.gz) first:
 
 ```bash
 curl -fsSL -o ~/vulnerabilities.json.gz https://raw.githubusercontent.com/JMartynov/mcp-vulnerabilities/main/vulnerabilities.json.gz
@@ -227,6 +227,12 @@ pip install mcp-fingerprints mcp-vulnerabilities
 On PEP 668 hosts (such as modern Ubuntu or Homebrew Python), use `pipx` or `uvx` instead of system `pip`. If you also want to check custom corporate paths, append `--path ~/.mycorp-ai/mcp.json`.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Client config scanner & drift detector (`mcp-fingerprints`):** [src/mcp_fingerprints/config_scanner.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_scanner.py), [src/mcp_fingerprints/drift_detector.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/drift_detector.py), and [passports.json.gz](https://github.com/JMartynov/mcp-fingerprints/blob/main/passports.json.gz)
+* **Vulnerability feed & auditor (`mcp-vulnerabilities`):** [vulnerabilities.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/vulnerabilities.json.gz) and [src/mcp_vulnerabilities/cli/handlers/audit.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/cli/handlers/audit.py)
+* **Standalone shadow-MCP lab (`security_articles`):** [lab/run_article01_scenario.py](https://github.com/JMartynov/security_articles/blob/main/mcp-fingerprints/01-fingerprinting-shadow-mcp/lab/run_article01_scenario.py)
 
 ## 7. Defenses & What to Do on Monday
 
