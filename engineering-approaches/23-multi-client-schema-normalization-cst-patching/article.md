@@ -73,7 +73,7 @@ Across the two codebases (inspected at `mcp-vulnerabilities` `v1.8.34` and `mcp-
 - **15 core client paths:** `ClientConfigParser.get_standard_config_paths()` probes cross-platform macOS, Linux, Windows, and workspace locations for 15 everyday clients (Claude Desktop, Claude Code, Cursor, Windsurf, Zed, Cline, Roo Code, Goose, Continue, JetBrains Junie, VS Code, Antigravity, OpenHands, Trae, and LM Studio).
 - **24 `--all-clients` adapters:** `UniversalClientConfigScanner.SUPPORTED_CLIENTS` adds 9 more clients (LibreChat, Open WebUI, GitHub Copilot CLI, TypingMind, Chatbox, Bolt, Jan, Enso, and Sourcegraph Cody).
 - **Global package discovery (separate from client profiles):** `UniversalClientConfigScanner.scan_global()` wraps `NpmGlobalScanner` to inspect global `node_modules` and `~/.npm/_npx` caches under `global_npm` and `npx_cache` labels, rather than conflating cache paths with the 24 client configs.
-- **Registry and exporter boundaries:** `ClientRegistry` in `mcp-fingerprints` registers 15 built-in adapters plus `load_custom_config()` for enterprise JSON definitions, while `config_exporter.SUPPORTED_CLIENTS` covers `6` additive export targets (`claude`, `cursor`, `cline`, `zed`, `windsurf`, `docker`).
+- **Registry and exporter boundaries:** `ClientRegistry` in [src/mcp_fingerprints/config_scanner.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_scanner.py) registers 15 built-in adapters plus `load_custom_config()` for enterprise JSON definitions, while [src/mcp_fingerprints/config_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_exporter.py) (`SUPPORTED_CLIENTS`) covers `6` additive export targets (`claude`, `cursor`, `cline`, `zed`, `windsurf`, `docker`).
 
 ### The 5-Step Pre-Parse Hygiene Chain
 
@@ -111,11 +111,11 @@ Two security and UX details sit right inside this normalization step:
 
 ## 4. Write-Path Architecture: Lossless Patching Across YAML, TOML, and JSONC
 
-A single serializer cannot preserve formatting across JSONC, YAML, and TOML. Instead, `ClientConfigFixer` and `config_exporter.py` match the write strategy to both the file format and the edit type.
+A single serializer cannot preserve formatting across JSONC, YAML, and TOML. Instead, `ClientConfigFixer` in [src/mcp_vulnerabilities/audit/fixer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/fixer.py) and [src/mcp_fingerprints/config_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_exporter.py) match the write strategy to both the file format and the edit type.
 
 ### Reproducible Benchmark: Naive Dumpers vs. Lossless Writers
 
-To measure comment retention and diff noise directly, the standalone lab script `lab/compare_patching.py` runs identical mutations against three realistic fixtures: a Zed JSONC file, a Goose YAML file, and an OpenHands TOML file, each carrying three comments. Run it locally via `uv`, or inspect the staged `/tmp/work/compare_patching.py` capture from the isolated VM below:
+To measure comment retention and diff noise directly, the standalone lab script [lab/compare_patching.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/23-multi-client-schema-normalization-cst-patching/lab/compare_patching.py) runs identical mutations against three realistic fixtures: a Zed JSONC file, a Goose YAML file, and an OpenHands TOML file, each carrying three comments. Run it locally via `uv`, or inspect the staged `/tmp/work/compare_patching.py` capture from the isolated VM below:
 
 ```bash
 uv run engineering-approaches/23-multi-client-schema-normalization-cst-patching/lab/compare_patching.py
@@ -176,7 +176,7 @@ Passing `--write` created timestamped backups (`*.bak.20261229212518`) via `shut
 
 Supporting 24 clients introduces a subtler failure mode: someone adds client #25 to `SUPPORTED_CLIENTS`, forgets `--client` help or `README.md`, and fleet admins spend an hour debugging why a flag works in one command and fails in another.
 
-In `tests/test_documentation_parity.py`, CI treats CLI documentation as a tested contract. It imports `create_parser()`, inspects `argparse._SubParsersAction` options directly, and parses `cli/parser.py` with Python's `ast` module:
+In [tests/test_documentation_parity.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_documentation_parity.py), CI treats CLI documentation as a tested contract. It imports `create_parser()`, inspects `argparse._SubParsersAction` options directly, and parses [src/mcp_vulnerabilities/cli/parser.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/cli/parser.py) with Python's `ast` module:
 
 ```python
 n = len(UniversalClientConfigScanner.SUPPORTED_CLIENTS)
@@ -193,6 +193,12 @@ Sibling assertions verify that `15` (core paths), `24` (`--all-clients`), and `6
 ## 6. Defenses & What to Do on Monday
 
 Split your rollout between endpoint fleet operations (`P5`) and internal platform CI maintenance (`P4`).
+
+### Source Code & Reproducible Demo
+
+* **Scanner, CST fixer & CLI parity (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/audit/parsers.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/parsers.py), [src/mcp_vulnerabilities/audit/fixer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/fixer.py), [src/mcp_vulnerabilities/cli/parser.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/cli/parser.py), and [tests/test_documentation_parity.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_documentation_parity.py)
+* **Client registry & JSONC exporter (`mcp-fingerprints`):** [src/mcp_fingerprints/config_scanner.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_scanner.py) and [src/mcp_fingerprints/config_exporter.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/config_exporter.py)
+* **Standalone CST patching & adapter labs (`security_articles`):** [lab/compare_patching.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/23-multi-client-schema-normalization-cst-patching/lab/compare_patching.py) and [lab/verify_repo_adapters.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/23-multi-client-schema-normalization-cst-patching/lab/verify_repo_adapters.py)
 
 ### What to Do on Monday
 
