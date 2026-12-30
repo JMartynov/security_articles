@@ -20,5 +20,5 @@ Use this skill when preparing or staging an article from `security_articles` ont
    python3 scripts/publish/render_devto.py --article <category>/<NN-slug>/article.md
    ```
 2. Inspect `exports/<category>/<NN-slug>/devto.md` and `devto_payload.json` (verify `devto_tags`, `canonical_url`, and image URLs).
-3. Stage as a **draft** (`"published": false`) via `POST https://api.dev.to/api/articles` using `DEVTO_API_KEY`.
+3. Stage as a **draft** (`"published": false`) via `POST https://api.dev.to/api/articles` using `DEVTO_API_KEY`, or in external Chrome (`https://dev.to/new`) per `devto-publishing` (set **AI Disclosure options** → **AI-Assisted (Some AI)** and **Canonical URL** before saving).
 4. **Never set `"published": true` automatically.** Ask the user to review the Dev.to draft and approve before publishing, then record the live URL in `publishing.md`.
