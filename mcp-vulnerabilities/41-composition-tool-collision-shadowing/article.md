@@ -40,7 +40,7 @@ The blind spot appears when the AI client loads the combined config. Whether you
 
 ## 2. Inside the Flat Namespace
 
-In a flat tool table, generic names are collision magnets. Inspecting `6,749` server passports in `data/passports.json.gz` (as of `2026-12-27`) shows how often legitimate packages reuse identical tool names:
+In a flat tool table, generic names are collision magnets. Inspecting `6,749` server passports in [data/passports.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/passports.json.gz) (as of `2026-12-27`) shows how often legitimate packages reuse identical tool names:
 
 - **`search`:** exposed by `71` distinct packages (including `0xMassi/webclaw`, `@ramidecodes/mcp-server-notion`, and `ai-agent-browser`).
 - **`list_projects`:** exposed by `34` packages (such as `fastmcp-sonarqube-metrics` and `jira_communication_server`).
@@ -142,9 +142,9 @@ Inspect `mcpServers.workspace_search.disabledTools`: `search` is explicitly disa
 Static composition auditing solves a specific gap, and it comes with real constraints you should document in your rollout:
 
 - **Static config scope only:** `audit_client_config` inspects passports or inline `tools` declared in config; it cannot catch servers that register colliding tool names dynamically after handshake via `notifications/tools/list_changed`.
-- **Alphabetical priority tie-breaker:** Because `conflict_detector.py` sorts colliding server keys (`sorted(...)`), `--strategy priority` keeps the alphabetically first `server_key` (`docs_search` beats `workspace_search`). Renaming a key can silently flip which server owns the tool, so always review priority diffs manually.
+- **Alphabetical priority tie-breaker:** Because [src/mcp_vulnerabilities/audit/conflict_detector.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/conflict_detector.py) sorts colliding server keys (`sorted(...)`), `--strategy priority` keeps the alphabetically first `server_key` (`docs_search` beats `workspace_search`). Renaming a key can silently flip which server owns the tool, so always review priority diffs manually.
 - **`MCP_PREFIX_*` runtime assumption:** Setting `MCP_PREFIX_SEARCH` in `env` only renames wire tools if the server or a local gateway wrapper reads `MCP_PREFIX_*`. On unmodified third-party servers, prefer `--strategy priority` with `disabledTools`.
-- **Passport directory vs. `.json.gz` wrapper quirk:** In `v1.8.34`, `load_passport_index()` reads a directory of individual `*.json` passport files cleanly. However, `data/passports.json.gz` wraps entries under a top-level `"passports"` key that `load_passport_index()` does not unwrap automatically. Pass an unpacked passport directory via `--dir` (or unwrap the archive first).
+- **Passport directory vs. `.json.gz` wrapper quirk:** In `v1.8.34`, `load_passport_index()` reads a directory of individual `*.json` passport files cleanly. However, [data/passports.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/passports.json.gz) wraps entries under a top-level `"passports"` key that `load_passport_index()` does not unwrap automatically. Pass an unpacked passport directory via `--dir` (or unwrap the archive first).
 - **Unwired `--detect-collisions` stub on `audit`:** `cli/handlers/audit.py` contains a legacy `detect_collisions` block referencing `c['warning']`, which is not exposed on `mcp-vuln audit` in `cli/parser.py`. Use `mcp-vuln resolve-config` (or `audit_client_config` / `POST /api/v1/scan/config`) directly.
 
 ### Complementary Ecosystem Layers
@@ -157,6 +157,11 @@ Multi-server collision auditing sits alongside—rather than replacing—semanti
 - **MCP-Shield:** Targets description-level tool shadowing and proxy/gateway policy checks rather than static client-config resolution (`disabledTools` / SARIF).
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Conflict detector, resolver & passport catalog (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/audit/conflict_detector.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/conflict_detector.py), [src/mcp_vulnerabilities/audit/conflict_resolver.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/conflict_resolver.py), and [data/passports.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/passports.json.gz)
+* **Standalone tool-collision lab (`security_articles`):** [lab/run_collision_lab.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/41-composition-tool-collision-shadowing/lab/run_collision_lab.py)
 
 ## 6. What to Do on Monday
 
