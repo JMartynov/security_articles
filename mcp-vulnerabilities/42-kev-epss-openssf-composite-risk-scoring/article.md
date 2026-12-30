@@ -36,9 +36,9 @@ Picture a SOC analyst opening Monday's MCP audit export across developer laptops
 
 When GRC asks for proof of risk-based prioritization under SOC 2, ISO 42001, or CISA BOD 22-01 and BOD 26-04, a raw severity dump will not survive review.
 
-The numbers inside the MCP advisory snapshot (`vulnerabilities.json.gz`, OSV `1.6.0` schema) as of `2026-12-27` illustrate why raw CVSS fails:
+The numbers inside the MCP advisory snapshot ([vulnerabilities.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/vulnerabilities.json.gz), OSV `1.6.0` schema) as of `2026-12-27` illustrate why raw CVSS fails:
 
-- **Total advisories:** `1,045` OSV records compiled from `1,047` JSON files in `data/vulnerabilities/` (`1,045` advisories plus `index.json` and `sync_state.json`).
+- **Total advisories:** `1,045` OSV records compiled from `1,047` JSON files in [data/vulnerabilities/](https://github.com/JMartynov/mcp-vulnerabilities/tree/main/data/vulnerabilities) (`1,045` advisories plus `index.json` and `sync_state.json`).
 - **CVSS concentration:** `659` records carry a numeric `cvss_score`, and `428` of them (`76` at `>= 9.0`, `352` at `7.0–8.9`) trigger `HIGH` or `CRITICAL` pages.
 - **Confirmed wild exploitation:** Only `2` advisories in the snapshot (`CVE-2026-42271` and `CVE-2026-59822`, both on PyPI `litellm`) appear in the local `1,867`-entry CISA KEV catalog (`2026.12.23`).
 - **Confirmed malicious packages:** `2` OpenSSF `MAL-*` advisories (`MAL-2026-5477` on `mcp-server-figma` and `MAL-2025-42116` on `wealthsimple-mcp-server`) target MCP tooling directly.
@@ -71,8 +71,8 @@ Instead of averaging every signal into one blurry number, SecOps pipelines need 
 In [JMartynov/mcp-vulnerabilities](https://github.com/JMartynov/mcp-vulnerabilities), three independent threat-intel modules feed an ordered decision flow:
 
 - **Gate 0 — OpenSSF Malware Quarantine Floor (`openssf_malicious.py`):** Before any CVE check runs, `OpenSsfMaliciousSync` matches `"ecosystem::package"` (such as `"npm::mcp-server-figma"`) against `MAL-*` records from OpenSSF OSV archives. Scoping by ecosystem prevents an npm typosquat from triggering false alarms on a clean PyPI package. In catalog scoring, a match locks `composite_risk_score = 10.0` and `quarantine_tier = "MALICIOUS"`. In CLI audits, it prints a critical alert and exits with code `2`.
-- **Gate 1 — CISA KEV Active-Exploitation Override (`cisa_kev.py`):** `CisaKevClient` syncs CISA's catalog with `If-None-Match` (`ETag`) and `If-Modified-Since` caching, falling back to `data/cisa_kev.json` when offline. During pipeline ingestion (`pipeline.py`), matching CVE IDs or aliases stamp `is_cisa_kev: true`, `date_added`, `due_date`, and `ransomware_use`. Downstream SARIF reporters promote KEV findings to `level="error"` with `cisaDueDate` properties regardless of base CVSS tier.
-- **Gate 2 — EPSS Weighting and Tier Elevation (`epss.py` & `scoring.py`):** `EpssClient` queries `https://api.first.org/data/v1/epss` in `100`-CVE batches (throttled to ~10 requests/second with a 24-hour disk cache in `data/epss_cache.json`). `CompositeRiskScorer.calculate_composite_score` then blends severity and likelihood:
+- **Gate 1 — CISA KEV Active-Exploitation Override ([src/mcp_vulnerabilities/threat_intel/cisa_kev.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/threat_intel/cisa_kev.py)):** `CisaKevClient` syncs CISA's catalog with `If-None-Match` (`ETag`) and `If-Modified-Since` caching, falling back to [data/cisa_kev.json](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/cisa_kev.json) when offline. During pipeline ingestion ([src/mcp_vulnerabilities/pipeline.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/pipeline.py)), matching CVE IDs or aliases stamp `is_cisa_kev: true`, `date_added`, `due_date`, and `ransomware_use`. Downstream SARIF reporters promote KEV findings to `level="error"` with `cisaDueDate` properties regardless of base CVSS tier.
+- **Gate 2 — EPSS Weighting and Tier Elevation ([src/mcp_vulnerabilities/threat_intel/epss.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/threat_intel/epss.py) & [src/mcp_vulnerabilities/scoring.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/scoring.py)):** `EpssClient` queries `https://api.first.org/data/v1/epss` in `100`-CVE batches (throttled to ~10 requests/second with a 24-hour disk cache in [data/epss_cache.json](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/epss_cache.json)). `CompositeRiskScorer.calculate_composite_score` then blends severity and likelihood:
 
 ```python
 # src/mcp_vulnerabilities/scoring.py
@@ -158,6 +158,12 @@ Every composite scoring model carries operational edge cases that SecOps and GRC
 - **Secret hygiene in `.bak` quarantine backups:** `fix --write` preserves the pre-patch file in a timestamped `.bak` copy. If client configs hold plaintext `GITHUB_TOKEN` or `AWS_*` keys, restrict backup file permissions or purge backups after verification.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Composite scorer & threat-intel feeds (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/scoring.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/scoring.py), [src/mcp_vulnerabilities/pipeline.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/pipeline.py), [src/mcp_vulnerabilities/threat_intel/cisa_kev.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/threat_intel/cisa_kev.py), [src/mcp_vulnerabilities/threat_intel/epss.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/threat_intel/epss.py), and [src/mcp_vulnerabilities/threat_intel/openssf_malicious.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/threat_intel/openssf_malicious.py)
+* **Advisory & threat-intel snapshots (`mcp-vulnerabilities`):** [vulnerabilities.json.gz](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/vulnerabilities.json.gz), [data/cisa_kev.json](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/cisa_kev.json), [data/epss_cache.json](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/epss_cache.json), and [data/quarantined_malicious_servers.json](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/data/quarantined_malicious_servers.json)
+* **Standalone triage comparison lab (`security_articles`):** [lab/triage_comparison_demo.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/42-kev-epss-openssf-composite-risk-scoring/lab/triage_comparison_demo.py)
 
 ## 6. What to Do on Monday (SecOps & GRC Runbook)
 
