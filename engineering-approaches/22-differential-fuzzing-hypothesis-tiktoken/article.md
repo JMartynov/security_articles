@@ -71,7 +71,7 @@ Meanwhile, `tiktoken` (`cl100k_base`) is lossless over UTF-8. Inserting `U+200B`
 
 ## 2. Splitting the Hash Contract Before Fuzzing It
 
-Before writing property tests, separate three distinct jobs that a single hash cannot serve simultaneously. In `src/mcp_fingerprints/canonicalizer.py` (`CANONICALIZER_VERSION = "2.0.0"`), each tool signature emits separate digests:
+Before writing property tests, separate three distinct jobs that a single hash cannot serve simultaneously. In [src/mcp_fingerprints/canonicalizer.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/canonicalizer.py) (`CANONICALIZER_VERSION = "2.0.0"`), each tool signature emits separate digests:
 
 - **`canonical_hash` (structural shape only):** `extract_structural_schema()` drops `_SCHEMA_PROSE_KEYS` (`description`, `title`, `examples`, `$comment`), sorts `properties` and `$defs`, deduplicates `required`, and canonically orders `anyOf`/`oneOf`/`allOf` branches. Rewording a docstring never causes false schema drift.
 - **`description_hash` (stealth-preserving instruction surface):** `normalize_instruction_text()` runs Unicode `NFC`, folds CommonMark `_word_` to `*word*`, resolves reference links (`[text][id]`) to inline links, and collapses ASCII whitespace. Crucially, it **preserves** `STEALTH_UNICODE_RE` (8 intervals: `U+00AD`, `U+200B-U+200F`, `U+202A-U+202E`, `U+2060-U+206F`, `U+FE00-U+FE0F`, `U+FEFF`, `U+E0000-U+E007F`, `U+E0100-U+E01EF`) and records `stealth_codepoints`.
@@ -85,7 +85,7 @@ For open-source MCP maintainers bumping normalizer logic, versioning matters jus
 
 ## 3. Paired Hypothesis Invariance and Distinguishability Strategies
 
-Once the hash contract is split, never write an invariance `@given` test alone. Pair every invariance property with an explicit distinguishability property in `tests/test_canonicalizer_v2.py`:
+Once the hash contract is split, never write an invariance `@given` test alone. Pair every invariance property with an explicit distinguishability property in [tests/test_canonicalizer_v2.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/tests/test_canonicalizer_v2.py):
 
 ```python
 @settings(max_examples=35, deadline=None)
@@ -113,7 +113,7 @@ The companion test `test_hypothesis_distinguishability_stealth_and_homoglyphs` e
 
 - **Stealth codepoint sampling:** Draws from 9 representative stealth bytes (`\u00ad`, `\u200b`, `\u200d`, `\u202e`, `\u2060`, `\ufe0f`, `\ufeff`, `\U000e0041`, `\U000e0100`) and asserts `stealth_sig.description_hash != base_sig.description_hash`.
 - **Confusable pairing:** Draws Cyrillic lookalikes (`a`/`\u0430`, `e`/`\u0435`, `o`/`\u043e`, `p`/`\u0440`) and asserts `homoglyph_sig.description_hash != base_sig.description_hash` while `skeleton_hash` stays equal.
-- **Fast PR budget:** Keeping `max_examples=35` lets all 41 test items in `tests/test_canonicalizer_v2.py` finish in `0.28s` locally (verified `as of 2026-12-27` on Python `3.14.6`, `pytest==9.1.1`, `hypothesis==6.174.1`, `tiktoken==0.14.0`).
+- **Fast PR budget:** Keeping `max_examples=35` lets all 41 test items in [tests/test_canonicalizer_v2.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/tests/test_canonicalizer_v2.py) finish in `0.28s` locally (verified `as of 2026-12-27` on Python `3.14.6`, `pytest==9.1.1`, `hypothesis==6.174.1`, `tiktoken==0.14.0`).
 
 If anyone accidentally inserts `NFKC` or strips `STEALTH_UNICODE_RE` inside `normalize_instruction_text()`, Hypothesis shrinks the counterexample to a short string and breaks the PR immediately.
 
@@ -177,13 +177,18 @@ State these boundaries clearly in AppSec reviews:
 
 ## 6. Defenses & What to Do on Monday
 
+### Source Code & Reproducible Demo
+
+* **Canonicalizer & property tests (`mcp-fingerprints`):** [src/mcp_fingerprints/canonicalizer.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/src/mcp_fingerprints/canonicalizer.py) and [tests/test_canonicalizer_v2.py](https://github.com/JMartynov/mcp-fingerprints/blob/main/tests/test_canonicalizer_v2.py)
+* **Standalone differential oracle lab (`security_articles`):** [lab/differential_oracle_lab.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/22-differential-fuzzing-hypothesis-tiktoken/lab/differential_oracle_lab.py)
+
 ### What to Do on Monday
 
 **Before:** Golden fixtures stay green while lossy normalization hides `U+200B` and Cyrillic lookalikes. **After:** A paired Hypothesis + `cl100k_base` gate (`<1s` in CI) flags collapse-to-equal regressions on every PR.
 
 You can roll out this oracle pattern in three concrete steps without slowing feature teams:
 
-1. **Step 1 (5 mins — Baseline):** Run [differential_oracle_lab.py](lab/differential_oracle_lab.py) against your normalizer and flag any input where `cl100k_base` token IDs shift while your instruction hash stays unchanged.
+1. **Step 1 (5 mins — Baseline):** Run [lab/differential_oracle_lab.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/22-differential-fuzzing-hypothesis-tiktoken/lab/differential_oracle_lab.py) against your normalizer and flag any input where `cl100k_base` token IDs shift while your instruction hash stays unchanged.
 2. **Step 2 (30 mins — Lock & Scope):** Separate structural (`canonical_hash`), stealth-preserving (`description_hash`), and confusable-folded (`skeleton_hash`) digests, and require explicit diff review (`--accept-diff`) whenever instruction digests change.
 3. **Step 3 (Ongoing — CI Gate):** Wire paired invariance + distinguishability `@given` tests into GitHub Actions, pre-seed `TIKTOKEN_CACHE_DIR` in the runner image, and fail or alert on `tiktoken` skips.
 
