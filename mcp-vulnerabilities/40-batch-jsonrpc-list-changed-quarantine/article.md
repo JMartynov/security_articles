@@ -4,7 +4,8 @@ title: "Mutating Tool Contracts Mid-Session: Quarantining tools/list_changed in 
 directory: mcp-vulnerabilities/40-batch-jsonrpc-list-changed-quarantine
 audience: "P1: AI Platform / Agent Engineer (Primary), P9: Cloud / AI Gateway Infrastructure Engineer (Secondary)"
 target_length: "~1,800 words"
-status: Ready
+status: Published
+devto_url: https://dev.to/ivan_martynov/mutating-tool-contracts-mid-session-quarantining-toolslistchanged-in-mcp-proxies-3bm
 tools_mentioned:
   - JMartynov/mcp-vulnerabilities
   - JMartynov/mcp-fingerprints

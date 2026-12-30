@@ -12,7 +12,7 @@
 | **Comparison File** | [`comparison.md`](comparison.md) |
 | **Primary Audience** | `P1: AI Platform / Agent Engineer` *(Secondary: `P9: Cloud / AI Gateway Infrastructure Engineer`)* |
 | **Target Word Count** | `~1,800 words` |
-| **Current Status** | `Ready` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
+| **Current Status** | `Published (Dev.to)` (`Planned` → `Draft` → `Review` → `Ready` → `Published`) |
 | **Draft File** | [`article.md`](article.md) |
 | **Primary Platform** | `Substack` *(canonical)* → `Dev.to` → `Medium` |
 | **Substack Tags (5)** | `MCP`, `AI Security`, `Agent Engineering`, `JSON-RPC`, `AppSec` |
@@ -26,7 +26,7 @@
 | Platform | Status | Publication Date | Published URL | Notes |
 |:---|:---:|:---:|:---|:---|
 | **Substack** *(Primary)* | Planned | - | - | Canonical home; no Markdown pipe tables; subtitle `<= 255` chars |
-| **Dev.to** *(Cross-post)* | Planned | - | - | Set `canonical_url` to Substack; max 4 tags (`mcp`, `security`, `python`, `architecture`) |
+| **Dev.to** *(Cross-post)* | Published | 2026-12-30 | https://dev.to/ivan_martynov/mutating-tool-contracts-mid-session-quarantining-toolslistchanged-in-mcp-proxies-3bm | `canonical_url` set to GitHub Pages; AI-assisted disclosure set; tags: `mcp`, `security`, `python`, `architecture` |
 | **Medium** *(Cross-post)* | Planned | - | - | Convert tables/code via `render_medium.py`; set canonical URL |
 | **Reddit (`r/mcp`)** *(1x)* | Planned | - | - | `Showcase` flair + inline `img/batch-quarantine-fsm.png` |
 | **Hacker News** | Planned | - | - | Exact title (`69c`): `Quarantining MCP tools/list_changed mutations inside JSON-RPC batches` |
