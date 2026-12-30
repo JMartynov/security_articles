@@ -41,10 +41,10 @@ You do not need `pygls` to avoid these bugs—just three small, isolated stdlib 
 
 The Language Server Protocol (LSP 3.17) over `--stdio` does not require an async framework when your server is a request-response config linter. In `mcp-vulnerabilities` (`v1.8.40`, as of `2026-12-29`), the protocol layer is split cleanly from the domain analyzer:
 
-* **`src/mcp_vulnerabilities/lsp/transport.py` (`105` lines · Pure Stdlib):** Reads and writes `Content-Length` framed JSON-RPC 2.0 messages over binary streams.
-* **`src/mcp_vulnerabilities/lsp/server.py` (`282` lines · Pure Stdlib):** Runs the synchronous `McpConfigLspServer` loop, tracks open documents, and maps UTF-16 positions to Python string offsets.
-* **`src/mcp_vulnerabilities/cli/handlers/lsp.py` (`57` lines · Pure Stdlib):** Redirects Python `sys.stdout` and `logging` to `sys.stderr` so binary LSP frames on `stdout` stay clean.
-* **`src/mcp_vulnerabilities/lsp/diagnostics.py` (`947` lines · Reuses Existing CLI Deps):** Masks comments and computes diagnostics and quick-fix `TextEdit` ranges using `pyyaml`, `packaging`, and `ClientConfigFixer` (`ruamel.yaml`, `tomlkit`) already shipped by the CLI.
+* **[src/mcp_vulnerabilities/lsp/transport.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/transport.py) (`105` lines · Pure Stdlib):** Reads and writes `Content-Length` framed JSON-RPC 2.0 messages over binary streams.
+* **[src/mcp_vulnerabilities/lsp/server.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/server.py) (`282` lines · Pure Stdlib):** Runs the synchronous `McpConfigLspServer` loop, tracks open documents, and maps UTF-16 positions to Python string offsets.
+* **[src/mcp_vulnerabilities/cli/handlers/lsp.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/cli/handlers/lsp.py) (`57` lines · Pure Stdlib):** Redirects Python `sys.stdout` and `logging` to `sys.stderr` so binary LSP frames on `stdout` stay clean.
+* **[src/mcp_vulnerabilities/lsp/diagnostics.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/diagnostics.py) (`947` lines · Reuses Existing CLI Deps):** Masks comments and computes diagnostics and quick-fix `TextEdit` ranges using `pyyaml`, `packaging`, and `ClientConfigFixer` (`ruamel.yaml`, `tomlkit`) already shipped by the CLI.
 
 That `444`-line transport and server core (`105 + 282 + 57`) has zero third-party imports. It also runs directly against in-memory `io.BytesIO` buffers in unit tests, with no sockets or subprocesses required.
 
@@ -83,7 +83,7 @@ def _read_exact(stream: BinaryIO, size: int) -> bytes:
 
 Notice one subtle recovery trade-off. In `McpConfigLspServer.run()`, catching `ValueError` sends `-32700` and keeps looping, which works for isolated bad JSON payloads. If a real pipe ever loses byte framing mid-stream, however, closing the connection is safer than trying to resynchronize.
 
-We verified this framing behavior inside an isolated zero-mount Ubuntu `24.04.5 LTS` Lima VM (`Python 3.12.3`) using a standalone pure-stdlib script, `lab/demo_framing_and_utf16.py`:
+We verified this framing behavior inside an isolated zero-mount Ubuntu `24.04.5 LTS` Lima VM (`Python 3.12.3`) using a standalone pure-stdlib script, [lab/demo_framing_and_utf16.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/24-pure-stdlib-lsp-server-ai-configs/lab/demo_framing_and_utf16.py):
 
 ```bash
 python3 /tmp/work/demo_framing_and_utf16.py
@@ -168,7 +168,7 @@ The script spawns `mcp-vuln lsp --stdio` over real pipes and walks a config cont
 
 ![Live mcp-vuln lsp --stdio handshake, diagnostic, quick-fix, and clean shutdown in Ubuntu 24.04.5 LTS](img/labrunner-live-lsp-stdio.png)
 
-* **Unit-test suite:** In `mcp-vulnerabilities` (`v1.8.40`, `ca16124c`), `tests/test_lsp_diagnostics.py` passes `28 passed in 0.30s` across framing, `U+2028`, malformed JSON/YAML/TOML resilience, and `handle_lsp` stream isolation.
+* **Unit-test suite:** In `mcp-vulnerabilities` (`v1.8.40`, `ca16124c`), [tests/test_lsp_diagnostics.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_lsp_diagnostics.py) passes `28 passed in 0.30s` across framing, `U+2028`, malformed JSON/YAML/TOML resilience, and `handle_lsp` stream isolation.
 
 That `444`-line core covers stdio linting end to end, which makes the next question obvious: what do you give up?
 
@@ -192,9 +192,14 @@ If your linter is request-response over stdio, the trade-off holds. Here is how 
 
 ---
 
+### Source Code & Reproducible Demo
+
+* **Pure-stdlib LSP modules (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/lsp/transport.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/transport.py), [src/mcp_vulnerabilities/lsp/server.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/server.py), [src/mcp_vulnerabilities/cli/handlers/lsp.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/cli/handlers/lsp.py), [src/mcp_vulnerabilities/lsp/diagnostics.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/lsp/diagnostics.py), and [tests/test_lsp_diagnostics.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_lsp_diagnostics.py)
+* **Standalone LSP framing & stdio labs (`security_articles`):** [lab/demo_framing_and_utf16.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/24-pure-stdlib-lsp-server-ai-configs/lab/demo_framing_and_utf16.py) and [lab/demo_live_lsp_stdio.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/24-pure-stdlib-lsp-server-ai-configs/lab/demo_live_lsp_stdio.py)
+
 ### What to Do on Monday
 
-* **Step 1 (5 mins — Smoke-test stdio and `stderr`):** Pipe an `initialize` → `shutdown` → `exit` sequence into `mcp-vuln lsp --stdio` (or run `demo_live_lsp_stdio.py`) and confirm `stdout` contains only valid `Content-Length` JSON-RPC frames while logs stay on `stderr`.
+* **Step 1 (5 mins — Smoke-test stdio and `stderr`):** Pipe an `initialize` → `shutdown` → `exit` sequence into `mcp-vuln lsp --stdio` (or run [lab/demo_live_lsp_stdio.py](https://github.com/JMartynov/security_articles/blob/main/engineering-approaches/24-pure-stdlib-lsp-server-ai-configs/lab/demo_live_lsp_stdio.py)) and confirm `stdout` contains only valid `Content-Length` JSON-RPC frames while logs stay on `stderr`.
 * **Step 2 (30 mins — Wire the `444`-line pattern into your CLI):** Copy `transport.py`, `server.py`, and the `sys.stdout.buffer` isolation guard into your CLI's `lsp` subcommand, and verify your formatter/fixer never calls `print()`.
 * **Step 3 (Ongoing — Lock the three invariants in CI):** Add unit tests for `3`-byte chunked pipe reads, `U+2028` inside JSON strings, and non-BMP emoji (`U+1F680`) before a flagged package range, then confirm your Cursor or VS Code Output panel connects with zero framing errors.
 
