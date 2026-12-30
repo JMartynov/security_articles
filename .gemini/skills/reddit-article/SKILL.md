@@ -102,9 +102,11 @@ Inputs:
 
 ---
 
-## 6. Subreddit-Specific Repo & Tool Capabilities Matrix (Verified `2026-12-11`)
+## 6. Subreddit-Specific Repo & Tool Capabilities Matrix (Verified `2026-12-30`)
 
-Every rule below was verified directly against each subreddit's live `/submit/` composer and `/about/rules.json` on `2026-12-11`. Always check whether a subreddit allows repo links and inline images **before** drafting `reddit.md`.
+> **Full 17-subreddit directory, subscriber counts, and topic mapping:** See [`docs/REDDIT_PUBLISHING_GROUPS.md`](../../../docs/REDDIT_PUBLISHING_GROUPS.md).
+
+Every rule below was verified directly against each subreddit's live `/submit/` composer and `/about/rules.json` (and re-verified on `2026-12-30`). Always check whether a subreddit allows repo links and inline images **before** drafting `reddit.md`.
 
 ### 1. `r/mcp` — **YES (Best & Easiest for MCP Tooling + Repo Deep Dives, Re-Verified `2026-12-30`)**
 - **Composer Capabilities:** Inline `Image`, `Video`, and `Link Embed` **enabled**; flair list includes `showcase` (click **View all** in the flair modal to select `showcase`). No extra community-highlight posting restrictions on `/r/mcp/`.
