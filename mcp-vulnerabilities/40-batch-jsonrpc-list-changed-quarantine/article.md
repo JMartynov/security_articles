@@ -150,7 +150,7 @@ Both transports enforce fail-closed checks on malformed or `null` `tools/list` r
 
 I verified this workflow inside an isolated, zero-mount Ubuntu 24.04 Lima VM (`lab-n03`, `Python 3.12.3`) using the PyPI releases of `mcp-vulnerabilities` (`1.8.34`) and `mcp-fingerprints` (`1.6.8`) as of `2026-12-27`. Every test target ran on `127.0.0.1` using a harmless `read_note` mock tool.
 
-First, run the standalone `Stdio` + `HTTP/SSE` reproduction script (`lab/demo_batch_quarantine.py` in this article's folder, staged at `/tmp/demo_batch_quarantine.py` inside `lab-n03`):
+First, run the standalone `Stdio` + `HTTP/SSE` reproduction script ([lab/demo_batch_quarantine.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/40-batch-jsonrpc-list-changed-quarantine/lab/demo_batch_quarantine.py) in this article's folder, staged at `/tmp/demo_batch_quarantine.py` inside `lab-n03`):
 
 ```bash
 /tmp/venv/bin/python /tmp/demo_batch_quarantine.py 2>/dev/null
@@ -206,6 +206,12 @@ Keep four implementation edge cases in mind before deploying inline quarantine:
 - **Control-plane vs. data-plane scope:** Contract quarantine blocks schema and description drift. It does not inspect malicious tool *return values* unless paired with payload guardrails, `--canary-detection`, or container isolation.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Proxy policy engine, stdio interceptor & HTTP/SSE gateway (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/proxy/policy.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/proxy/policy.py), [src/mcp_vulnerabilities/proxy/interceptor.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/proxy/interceptor.py), and [src/mcp_vulnerabilities/proxy/http_proxy.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/proxy/http_proxy.py)
+* **Proxy regression suites (`mcp-vulnerabilities`):** [tests/test_mcp_proxy.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_mcp_proxy.py), [tests/test_proxy_connect_time_lockfile.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_proxy_connect_time_lockfile.py), and [tests/test_task172_http_sse_gateway.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_task172_http_sse_gateway.py)
+* **Standalone batch-quarantine labs (`security_articles`):** [lab/demo_batch_quarantine.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/40-batch-jsonrpc-list-changed-quarantine/lab/demo_batch_quarantine.py) and [lab/run_n03_labrunner.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/40-batch-jsonrpc-list-changed-quarantine/lab/run_n03_labrunner.py)
 
 ### What to Do on Monday
 
