@@ -89,6 +89,7 @@ Every planned article folder MUST scaffold the full bundle below (matching `mcp-
 
 ## 5. GitHub Repositories & Standards to Reference
 - **Source / Promoted Repos (`<= 3` mentions max):** `JMartynov/mcp-fingerprints`, `JMartynov/mcp-vulnerabilities`
+- **Public Source & Demo URLs:** Because `JMartynov/security_articles`, `JMartynov/mcp-fingerprints`, and `JMartynov/mcp-vulnerabilities` are public, all `lab/` demo scripts must be committed to `security_articles` and linked in `article.md` via full `https://github.com/JMartynov/<repo>/blob/main/<path>` URLs alongside every mentioned `mcp-fingerprints` / `mcp-vulnerabilities` source file (plain link text without backticks inside `[...]`).
 - **External References / Standards:** `<RFCs, OSV 1.6.0, Sigstore, DuckDB, etc.>`
 
 ## 6. Local Files in This Article Folder
