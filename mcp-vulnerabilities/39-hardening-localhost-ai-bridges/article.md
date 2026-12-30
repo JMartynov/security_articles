@@ -83,7 +83,7 @@ To make a local bridge safe by default without breaking browser UX, every HTTP r
 
 > **Version & Surface Scope (as of `2026-12-27`):** `mcp-vulnerabilities` `1.8.33` on PyPI includes `--allowed-origin`, `_is_valid_origin`, `_explicit_origins`, and `resolve_bridge_origins`. Post-`v1.8.33` `main` (`7f007729`) adds `_is_valid_host`, `_parse_origin`, `allow_stdio_spawn`, `_challenge_allowed`, `MAX_REQUEST_BODY_BYTES`, and `_sensitive_headers`. Note also that `mcp-vuln bridge` intentionally omits `--allow-stdio-spawn` (keeping `stdio` disabled), while `python -m mcp_vulnerabilities.daemon.bridge` exposes it for explicit opt-in debugging.
 
-Here is how `src/mcp_vulnerabilities/daemon/bridge.py` enforces each gate before touching an MCP server:
+Here is how [src/mcp_vulnerabilities/daemon/bridge.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/daemon/bridge.py) enforces each gate before touching an MCP server:
 
 1. **Gate 1 — Loopback Bind Invariant (`BridgeDaemon.__init__`, `handle_bridge`):** Reject any bind address outside `("127.0.0.1", "::1")`. `BridgeDaemon` raises `ValueError`, and `mcp-vuln bridge --host 0.0.0.0` exits immediately with code `2`.
 2. **Gate 2 — Strict `Origin` Tuple & Explicit Allowlist (`_parse_origin`, `_is_valid_origin`, `resolve_bridge_origins`):** Parse `Origin` into `(scheme, host, port)`, rejecting `userinfo` (`@`), paths, queries, invalid ports, and `Origin: null` (which lacks an `http`/`https` scheme) with `403 Forbidden` and `Vary: Origin` before `OPTIONS` or `/ws/live` dispatch. When `--cors-origins` is passed explicitly (`_explicit_origins = True`), built-in defaults are suppressed—so `--cors-origins ""` produces `[]` and rejects every `Origin`. Validated responses echo the exact `Origin`, never `*`.
@@ -96,7 +96,7 @@ Here is how `src/mcp_vulnerabilities/daemon/bridge.py` enforces each gate before
 
 ## 4. Lab Verification, Comparison & Honest Limitations
 
-I verified all six gates in two steps. First, the local bridge test suite passed (`48 passed in 9.51s` across `tests/daemon/test_bridge*.py` and `tests/test_protocol_debugger_and_fuzzer.py`). Then I ran `lab/bridge_probe_lab.py` inside a zero-mount Ubuntu `24.04` Lima VM (`lab-n01`) on `mcp-vulnerabilities` `@main` (`7f007729`).
+I verified all six gates in two steps. First, the local bridge test suite passed (`48 passed in 9.51s` across `tests/daemon/test_bridge*.py` and [tests/test_protocol_debugger_and_fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_protocol_debugger_and_fuzzer.py)). Then I ran [lab/bridge_probe_lab.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/39-hardening-localhost-ai-bridges/lab/bridge_probe_lab.py) inside a zero-mount Ubuntu `24.04` Lima VM (`lab-n01`) on `mcp-vulnerabilities` `@main` (`7f007729`).
 
 First, live CLI and `curl` probes against the daemon confirm that `0.0.0.0` binds fail with exit code `2`, wildcard `--allow-stdio-spawn` suppresses `/api/v1/auth/challenge` (`403`), and pinned origins reject prefix spoofs (`403`) and DNS-rebinding `Host` headers (`403`) while allowing the pinned UI (`200`):
 
@@ -130,9 +130,14 @@ Next, running the standalone probe script inside `lab-n01` contrasts a naive `12
 * **Local OS processes bypass `Origin` and `Host`:** Another process on the same host (such as `curl` or a malicious `postinstall` script) can omit or forge headers; `Origin` and `Host` only govern browser tabs.
 * **Default `http://localhost:*` trusts sibling dev servers:** When `allow_stdio_spawn=False`, default mode trusts any local port unless `--cors-origins` is pinned.
 * **Read-only scan routes omit token auth:** `/health` (version, OS, `24` supported clients as of `2026-12-27`) and `/api/v1/scan` (secret values redacted, server names/paths visible) rely on `Origin` + `Host` rather than `X-MCP-Bridge-Token`.
-* **`mcp-vuln serve` is a separate surface:** `ApiRequestHandler` (`src/mcp_vulnerabilities/api/middleware.py`) echoes `cors_origins` without `Host`, tuple `Origin`, or token gates—do not expose it as a command bridge.
+* **`mcp-vuln serve` is a separate surface:** `ApiRequestHandler` ([src/mcp_vulnerabilities/api/middleware.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/api/middleware.py)) echoes `cors_origins` without `Host`, tuple `Origin`, or token gates—do not expose it as a command bridge.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Hardened daemon bridge & API middleware (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/daemon/bridge.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/daemon/bridge.py), [src/mcp_vulnerabilities/api/middleware.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/api/middleware.py), and [tests/test_protocol_debugger_and_fuzzer.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_protocol_debugger_and_fuzzer.py)
+* **Standalone localhost bridge probe labs (`security_articles`):** [lab/bridge_probe_lab.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/39-hardening-localhost-ai-bridges/lab/bridge_probe_lab.py) and [lab/run_n01_scenario.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/39-hardening-localhost-ai-bridges/lab/run_n01_scenario.py)
 
 ## 5. Defenses & What to Do on Monday
 
