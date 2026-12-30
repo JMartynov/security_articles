@@ -88,7 +88,7 @@ Quoting fixes syntax at one sink. It cannot fix bad inputs or bad policy.
 
 ## 3. Layered Architecture for Safe Install Recipes
 
-To close those gaps uniformly, `src/mcp_vulnerabilities/audit/recipes.py` (in `JMartynov/mcp-vulnerabilities`, `v1.8.40` as of `2026-12-29`) separates input validation, vulnerability gating, and sink formatting into four fail-closed stages.
+To close those gaps uniformly, [src/mcp_vulnerabilities/audit/recipes.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/recipes.py) (in `JMartynov/mcp-vulnerabilities`, `v1.8.40` as of `2026-12-29`) separates input validation, vulnerability gating, and sink formatting into four fail-closed stages.
 
 ![Four-stage injection-safe MCP install recipe pipeline from untrusted catalog entry through character gate, ecosystem pinning, vulnerability policy gate, and sink-separated formatters](img/safe-recipe-pipeline.png)
 
@@ -134,7 +134,7 @@ In `docs/app.js`, the Web Security Explorer mirrors this pipeline client-side vi
 
 A validator only earns trust when you watch it reject ugly inputs in a clean environment.
 
-To verify the released package cleanly, I ran a standalone script ([`lab/demo_safe_recipes.py`](lab/demo_safe_recipes.py)) inside an isolated zero-mount Lima VM (`lab-n08`, Ubuntu 24.04, `mounts: []`) with `mcp-vulnerabilities==1.8.40` (matching commit `ca16124c` as of `2026-12-29`) installed directly from PyPI:
+To verify the released package cleanly, I ran a standalone script ([lab/demo_safe_recipes.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/43-injection-safe-install-recipes/lab/demo_safe_recipes.py)) inside an isolated zero-mount Lima VM (`lab-n08`, Ubuntu 24.04, `mounts: []`) with `mcp-vulnerabilities==1.8.40` (matching commit `ca16124c` as of `2026-12-29`) installed directly from PyPI:
 
 ```bash
 /tmp/venv/bin/python /tmp/work/demo_safe_recipes.py | sed -n "1,24p"
@@ -181,6 +181,11 @@ Those boundaries are explicit by design:
 - **Pinning vs. artifact integrity:** Pinning `0.6.2` or `sha256:...` stops floating-tag drift, but does not verify upstream tarball signatures without lockfiles or Sigstore verification. Similarly, `html.escape(..., quote=True)` protects text and attribute sinks, not `javascript:` URL schemes.
 
 ---
+
+### Source Code & Reproducible Demo
+
+* **Install-recipe validator & unit tests (`mcp-vulnerabilities`):** [src/mcp_vulnerabilities/audit/recipes.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/src/mcp_vulnerabilities/audit/recipes.py) and [tests/test_install_recipes.py](https://github.com/JMartynov/mcp-vulnerabilities/blob/main/tests/test_install_recipes.py)
+* **Standalone safe-recipes verification lab (`security_articles`):** [lab/demo_safe_recipes.py](https://github.com/JMartynov/security_articles/blob/main/mcp-vulnerabilities/43-injection-safe-install-recipes/lab/demo_safe_recipes.py)
 
 ## 5. Defenses and What to Do on Monday
 
