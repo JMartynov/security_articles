@@ -106,14 +106,17 @@ Inputs:
 
 Every rule below was verified directly against each subreddit's live `/submit/` composer and `/about/rules.json` on `2026-12-11`. Always check whether a subreddit allows repo links and inline images **before** drafting `reddit.md`.
 
-### 1. `r/mcp` — **YES (Best & Easiest for MCP Tooling + Repo Deep Dives)**
-- **Composer Capabilities:** Inline `Image`, `Video`, and `Link Embed` **enabled**; flair optional.
-- **Proofed Rules:**
+### 1. `r/mcp` — **YES (Best & Easiest for MCP Tooling + Repo Deep Dives, Re-Verified `2026-12-30`)**
+- **Composer Capabilities:** Inline `Image`, `Video`, and `Link Embed` **enabled**; flair list includes `showcase` (click **View all** in the flair modal to select `showcase`). No extra community-highlight posting restrictions on `/r/mcp/`.
+- **Proofed Rules (verified live on `/r/mcp/submit/`):**
   - **Rule 1 (*No waitlists*):** *"If you are working on a service, you are welcome to share it with the community after its fully launched... we don't allow links to announcements of future-services."*
   - **Rule 2 (*No AI generated slop*):** *"AI-generated slop used to promote random services, usually disguised as sensational topics like MCP security... will result in a ban."*
   - **Rule 3 (*No astroturfing*):** *"Self-promotion is allowed with proper disclosure. Anyone caught promoting their product while pretending to be an unaffiliated user will be permanently banned."*
   - **Rule 4 (*Use showcase tag to share your work*):** *"If you've built something in the MCP ecosystem, use showcase tag to indicate authorship and intent of demonstrating your work to others."*
-- **How to Post:** Full self-contained article + inline PNG screenshots + direct GitHub links + explicit authorship + Showcase tag.
+- **How to Stage in Chrome (`shreddit-composer`):**
+  1. Fill `Title`, open **Add flair and tags** → **View all** → select **`showcase`** → **Add**.
+  2. Click **Switch to Markdown**, use `chrome-devtools-mcp:fill` on the Markdown textarea (avoid raw `HTMLTextAreaElement.value` setter, which desyncs Lit state), then click **Switch to Rich Text Editor** so Reddit renders Markdown cleanly.
+  3. Attach PNGs via macOS clipboard (`osascript` `«class PNGf»` + `key code 9 using command down`, avoiding `__...__` markers which parse as bold) and never click **Post** automatically.
 
 ### 2. `r/devops` — **YES (Self-Contained Discussion + Top Affiliation Disclaimer)**
 - **Composer Capabilities:** Inline `Image` and `Link Embed` **enabled**; flair **required** (`*`).
